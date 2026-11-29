@@ -120,27 +120,27 @@
   ];
 
   const BUILDINGS = [
-    { id: "escola", name: "ESCOLA MUNICIPAL", tag: "25 AULAS & DIPLOMA", x: -16, z: -15, width: 11, depth: 8, height: 5.5, color: "#e6b84c", roofColor: "#2b3a42", description: "Sente-se na carteira escolar, responda aos 3 níveis de quizzes e complete 25 presenças para emitir seu Diploma Oficial!" },
-    { id: "mercado", name: "SUPERMERCADO CENTRAL", tag: "COMÉRCIO & MANTIMENTOS", x: 16, z: -15, width: 11, depth: 8, height: 4.5, color: "#d96b43", roofColor: "#334155", description: "Compre cestas de mantimentos, água e ração para seu pet." },
-    { id: "restaurante", name: "RESTAURANTE & ÁGUA", tag: "ALIMENTAÇÃO & HIDRATAÇÃO", x: 16, z: 2, width: 9, depth: 7, height: 4.6, color: "#ea580c", roofColor: "#431407", description: "Pague pela sua refeição completa e água mineral pelo menos 1x por dia para não ficar fraco!" },
-    { id: "farmacia", name: "FARMÁCIA & DROGARIA", tag: "SAÚDE, ANTIGRIPAL & PET", x: 5, z: 16, width: 8, depth: 7, height: 4.8, color: "#10b981", roofColor: "#064e3b", description: "Compre antigripal contra a nuvem viral, máscara protetora, vitaminas ou trabalhe no balcão!" },
+    { id: "escola", name: "ESCOLA ESTADUAL PÉROLA", tag: "25 AULAS, DIPLOMA & DOCÊNCIA", x: -16, z: -15, width: 11, depth: 8, height: 5.5, color: "#e6b84c", roofColor: "#2b3a42", description: "Sente-se na carteira para estudar e conquistar seu Diploma Oficial, ou trabalhe como Professor(a) na lousa da Escola Estadual Pérola!" },
+    { id: "mercado", name: "SUPERMERCADO CENTRAL", tag: "CAIXA, ESTOQUE & CARRINHO", x: 16, z: -15, width: 11, depth: 8, height: 4.5, color: "#d96b43", roofColor: "#334155", description: "Compre com carrinho ou sacola, trabalhe carregando caixas de estoque ou opere a caixa registradora!" },
+    { id: "restaurante", name: "RESTAURANTE & ÁGUA", tag: "ALIMENTAÇÃO & HIDRATAÇÃO", x: 16, z: 2, width: 9, depth: 7, height: 4.6, color: "#ea580c", roofColor: "#431407", description: "Sente-se à mesa do restaurante para fazer sua refeição completa e beber água mineral diariamente!" },
+    { id: "farmacia", name: "FARMÁCIA & DROGARIA", tag: "SAÚDE, ANTIGRIPAL & VACINA", x: 5, z: 16, width: 8, depth: 7, height: 4.8, color: "#10b981", roofColor: "#064e3b", description: "Compre antigripal, máscara, tome injeção imunizante ou trabalhe no balcão!" },
     { id: "roupas", name: "LOJA DE ROUPAS & ESTILO", tag: "MODA, REPARO & EMPREGO", x: -5, z: 16, width: 8, depth: 7, height: 4.8, color: "#ec4899", roofColor: "#831843", description: "Renove roupas velhas/rasgadas, compre trajes executivos ou trabalhe na loja!" },
-    { id: "petshop", name: "PET SHOP & ADOÇÃO", tag: "ANIMAIS DE ESTIMAÇÃO", x: 26, z: 14, width: 8, depth: 7, height: 4.6, color: "#f97316", roofColor: "#7c2d12", description: "Adote um cachorro ou gato 3D que acompanha você pela cidade!" },
-    { id: "construtora", name: "CONSTRUTORA & ENGENHARIA", tag: "PROFISSÃO CONSTRUTOR & OBRAS", x: 34, z: -6, width: 10, depth: 7, height: 5.2, color: "#eab308", roofColor: "#422006", description: "Registre-se como Construtor(a) Civil para construir nos lotes de colegas mediante pagamento ou trabalhe em obras públicas!" },
+    { id: "petshop", name: "PET SHOP & PASSEADOR", tag: "ADOÇÃO & PASSEIO COM CÃES", x: 26, z: 14, width: 8, depth: 7, height: 4.6, color: "#f97316", roofColor: "#7c2d12", description: "Adote um pet 3D ou trabalhe como Passeador(a) de Cães levando o cãozinho na guia pela praça!" },
+    { id: "construtora", name: "CONSTRUTORA & ENGENHARIA", tag: "PROFISSÃO CONSTRUTOR & EPIs", x: 34, z: -6, width: 10, depth: 7, height: 5.2, color: "#eab308", roofColor: "#422006", description: "Registre-se como Construtor(a) Civil (com uso obrigatório de EPIs na obra) ou trabalhe em obras públicas!" },
     { id: "deposito", name: "DEPÓSITO & CONSTRUÇÃO", tag: "MATERIAIS DE OBRA (INV. 1)", x: 34, z: -18, width: 11, depth: 8, height: 4.8, color: "#f59e0b", roofColor: "#1e293b", description: "Compre tijolos, telhas, portas, janelas, cercas de segurança e tintas para sua casa." },
     { id: "moveis", name: "LOJA DE MÓVEIS & LAR", tag: "EMPREGO & MÓVEIS (INV. 2)", x: 34, z: -32, width: 11, depth: 8, height: 5.0, color: "#9333ea", roofColor: "#3b0764", description: "Trabalhe carregando móveis (2 vagas) ou compre cama, sofá, geladeira e TV!" },
     { id: "carros", name: "CONCESSIONÁRIA & AUTO", tag: "EMPREGO & VEÍCULOS", x: -34, z: -34, width: 12, depth: 8, height: 5.2, color: "#dc2626", roofColor: "#450a0a", description: "Lave carros (2 vagas), venda veículos (2 vagas com Diploma) ou compre seu carro!" },
-    { id: "fabrica", name: "FÁBRICA DE ELETRÔNICOS", tag: "INDÚSTRIA (3 VAGAS)", x: -34, z: -18, width: 12, depth: 9, height: 6.0, color: "#475569", roofColor: "#0f172a", description: "Linha de montagem com 3 postos de trabalho simultâneos." },
-    { id: "oficina", name: "OFICINA MECÂNICA", tag: "SERVIÇOS AUTOMOTIVOS (2 VAGAS)", x: 16, z: -32, width: 11, depth: 8, height: 4.8, color: "#0284c7", roofColor: "#0f172a", description: "Trabalhe como mecânico(a) trocando pneus (2 vagas disponíveis)." },
-    { id: "hotel", name: "HOTEL & POUSADA", tag: "HOSPEDAGEM, REFEIÇÃO & DESCANSO", x: -16, z: -32, width: 10, depth: 8, height: 6.2, color: "#8b5cf6", roofColor: "#1e1b4b", description: "Durma na cama do Hotel (seguro contra o ladrão noturno) ou peça café da manhã completo!" },
-    { id: "banco", name: "BANCO & CAIXA 24H", tag: "POUPANÇA, CRÉDITO & CARREIRA (2 VAGAS)", x: 34, z: 25, width: 11, depth: 8, height: 5.8, color: "#0f766e", roofColor: "#134e4a", description: "Guarde dinheiro na Poupança (+3%/dia), peça empréstimo ou trabalhe nos 2 guichês (exige roupa em bom estado)." },
-    { id: "escritorio", name: "ESCRITÓRIO ADMINISTRATIVO", tag: "GESTÃO & CONTABILIDADE (2 VAGAS)", x: -34, z: 18, width: 11, depth: 8, height: 5.6, color: "#334155", roofColor: "#0f172a", description: "Trabalhe digitando e carimbando documentos em 2 mesas simultâneas (cargos formais exigem roupa conservada)." },
-    { id: "cultura", name: "CENTRO CULTURAL & MÚSICA", tag: "ARTE, VIOLÃO & TEATRO", x: 0, z: 26, width: 11, depth: 7, height: 5.2, color: "#db2777", roofColor: "#831843", description: "Suba ao palco para tocar violão e celebrar a cultura comunitária." },
-    { id: "prefeitura", name: "PREFEITURA & ASSISTÊNCIA SOCIAL", tag: "CIDADANIA & CESTA BÁSICA", x: -17, z: 16, width: 10, depth: 8, height: 6, color: "#5b8fb9", roofColor: "#1e293b", description: "Organize seu aluguel ou solicite Cesta Básica gratuita caso tenha perdido todo o dinheiro!" },
-    { id: "hospital", name: "UNIDADE DE SAÚDE", tag: "SAÚDE & EMERGÊNCIA", x: 17, z: 25, width: 10, depth: 8, height: 5, color: "#e2e8f0", roofColor: "#b91c1c", description: "Check-up preventivo gratuito ou cura de virose. Atendimento de emergência por desmaio custa R$ 120,00." },
+    { id: "fabrica", name: "FÁBRICA DE ELETRÔNICOS", tag: "INDÚSTRIA & BANCADAS (3 VAGAS)", x: -34, z: -18, width: 12, depth: 9, height: 6.0, color: "#475569", roofColor: "#0f172a", description: "Opere a bancada eletrônica da linha de montagem com 3 postos de trabalho simultâneos." },
+    { id: "oficina", name: "OFICINA MECÂNICA", tag: "SERVIÇOS AUTOMOTIVOS (2 VAGAS)", x: 16, z: -32, width: 11, depth: 8, height: 4.8, color: "#0284c7", roofColor: "#0f172a", description: "Trabalhe como mecânico(a) trocando pneus e usando chave de roda (2 vagas disponíveis)." },
+    { id: "hotel", name: "HOTEL & POUSADA", tag: "HOSPEDAGEM, CAMA & REFEIÇÃO", x: -16, z: -32, width: 10, depth: 8, height: 6.2, color: "#8b5cf6", roofColor: "#1e1b4b", description: "Deite-se na cama do Hotel para dormir protegido do ladrão noturno!" },
+    { id: "banco", name: "BANCO & SEGURANÇA", tag: "POUPANÇA, CAIXA & VIGILÂNCIA", x: 34, z: 25, width: 11, depth: 8, height: 5.8, color: "#0f766e", roofColor: "#134e4a", description: "Guarde dinheiro na Poupança (+3%/dia), trabalhe nos guichês ou atue como Segurança Patrimonial!" },
+    { id: "escritorio", name: "ESCRITÓRIO ADMINISTRATIVO", tag: "GESTÃO & CONTABILIDADE (2 VAGAS)", x: -34, z: 18, width: 11, depth: 8, height: 5.6, color: "#334155", roofColor: "#0f172a", description: "Sente-se na mesa para digitar no computador e carimbar documentos em 2 postos simultâneos!" },
+    { id: "cultura", name: "CENTRO CULTURAL & MÚSICA", tag: "ARTE, VIOLÃO & PALCO", x: 0, z: 26, width: 11, depth: 7, height: 5.2, color: "#db2777", roofColor: "#831843", description: "Suba ao palco cultural para tocar violão e celebrar a cultura comunitária." },
+    { id: "prefeitura", name: "PREFEITURA MUNICIPAL", tag: "AUXILIAR ADM., SEGURANÇA & CESTA", x: -17, z: 16, width: 10, depth: 8, height: 6, color: "#5b8fb9", roofColor: "#1e293b", description: "Trabalhe como Auxiliar Administrativo (2 vagas), Segurança Municipal ou solicite Cesta Básica de emergência!" },
+    { id: "hospital", name: "UNIDADE DE SAÚDE", tag: "SAÚDE, INJEÇÃO & EMERGÊNCIA", x: 17, z: 25, width: 10, depth: 8, height: 5, color: "#e2e8f0", roofColor: "#b91c1c", description: "Check-up gratuito, aplicação de Injeção/Vacina imunizante ou atendimento de emergência." },
     { id: "igreja", name: "IGREJA & AÇÃO SOCIAL", tag: "FÉ, VALORES & CONVIVÊNCIA", x: -34, z: 2, width: 8, depth: 11, height: 6.5, color: "#f8fafc", roofColor: "#7c2d12", description: "Espaço voluntário de espiritualidade, oração, reflexão e solidariedade comunitária." },
     { id: "esporte", name: "ARENA ESPORTE & LAZER", tag: "ESPORTE & FUTEBOL", x: 34, z: 5, width: 10, depth: 10, height: 0.12, isFlatArena: true, color: "#16a34a", roofColor: "#15803d", description: "Entre em campo livremente para chutar a bola no gol e recuperar sua disposição física!" },
-    { id: "fazenda", name: "FAZENDA & AGRICULTURA", tag: "AGRICULTURA (3 VAGAS)", x: 0, z: -32, width: 10, depth: 7, height: 5.0, color: "#b91c1c", roofColor: "#fefce8", description: "Trabalhe capinando nos 3 canteiros disponíveis ou colha hortaliças frescas." }
+    { id: "fazenda", name: "FAZENDA & AGRICULTURA", tag: "AGRICULTURA & MANEJO (3 VAGAS)", x: 0, z: -32, width: 10, depth: 7, height: 5.0, color: "#b91c1c", roofColor: "#fefce8", description: "Trabalhe capinando com enxada nos 3 canteiros disponíveis ou colha hortaliças frescas." }
   ];
 
   const FOUNTAIN_DRINKER = {
@@ -206,12 +206,12 @@
         { text: "Pegar empréstimos sem planejamento de pagamento", correct: false }
       ],
       rewardPoints: 120,
-      cert: "Diploma Técnico & Gestão"
+      cert: "Diploma Oficial — Escola Estadual Pérola"
     }
   ];
 
   // =========================================================================
-  // 3. ÁUDIO SINTÉTICO (SFX ORIGINAIS PRESERVADOS)
+  // 3. ÁUDIO SINTÉTICO (INCLUINDO BIP DE CAIXA REGISTRADORA)
   // =========================================================================
   let audioCtx = null;
   function playTone(freq, duration = 0.15, type = "sine", delay = 0) {
@@ -235,6 +235,7 @@
 
   const sfx = {
     coin() { playTone(987, 0.1, "triangle", 0); playTone(1318, 0.2, "triangle", 0.08); },
+    cashBeep() { playTone(1450, 0.08, "square", 0); },
     build() { playTone(260, 0.08, "square", 0); playTone(390, 0.1, "triangle", 0.05); },
     paint() { playTone(620, 0.1, "sine", 0); playTone(740, 0.12, "sine", 0.06); },
     success() { playTone(523, 0.12, "sine", 0); playTone(659, 0.12, "sine", 0.1); playTone(784, 0.25, "sine", 0.2); },
@@ -318,19 +319,15 @@
     return Math.round((2 * V * P) / (V + P));
   }
 
-  // Nota Avaliativa de 0 a 100 para o Professor (5 pilares)
   function calculateFinalGrade() {
-    // 1. Educação & Evolução Escolar (20 pts)
     const attPts = Math.min(12, (playerState.schoolAttendance / GAME_CONFIG.requiredSchoolDays) * 12);
     const quizPts = Math.min(8, (playerState.completedMissions.length / 3) * 8);
     const eduScore = Math.min(20, attPts + quizPts);
 
-    // 2. Vivência no Jogo: Dias Sobrevividos & Rotina (20 pts)
     const daysPts = Math.min(14, ((playerState.dayCount - 1) / GAME_CONFIG.targetSurvivedDays) * 14);
     const routineBonus = (playerState.ateToday ? 3 : 0) + (playerState.drankToday ? 3 : 0);
     const lifeTimeScore = Math.min(20, daysPts + routineBonus);
 
-    // 3. Saúde, Bem-Estar & Pet (15 pts)
     let healthScore = (playerState.life / 100) * 12;
     if (playerState.isSick) healthScore -= 3;
     healthScore -= Math.min(4, (playerState.faintCount || 0) * 2);
@@ -341,13 +338,11 @@
     }
     healthScore = Math.max(0, Math.min(15, healthScore));
 
-    // 4. Finanças & Responsabilidade sem Dívidas (25 pts)
     const netWorth = (playerState.money + playerState.savings) - (playerState.loanDebt + playerState.peerDebt);
     let finScore = Math.max(0, Math.min(20, (netWorth / 3500) * 20));
     if (playerState.loanDebt === 0 && playerState.peerDebt === 0) finScore += 5;
     finScore = Math.max(0, Math.min(25, finScore));
 
-    // 5. Moradia, Bens & Colaboração (20 pts)
     let propScore = 0;
     const myLotData = playerState.ownedLotId ? roomWorldState.lots[playerState.ownedLotId] : null;
     if (myLotData && myLotData.ownerUid === playerState.uid) {
@@ -402,7 +397,6 @@
     }, 1000);
   }
 
-  // Painel superior direito (preservado do original + alertas de vírus e contrato)
   const statusStrip = document.createElement("div");
   statusStrip.style.cssText = `
     position: fixed; top: 82px; right: 16px; z-index: 15;
@@ -416,7 +410,7 @@
     <div style="display:flex;align-items:center;gap:8px;font-weight:700;">
       <span id="time-icon">☀️</span><span id="time-clock">Dia 1 • 08:00</span>
     </div>
-    <div id="hud-school-freq" style="color:#93c5fd;">🎓 Escola: 0/25 aulas (Sem Diploma)</div>
+    <div id="hud-school-freq" style="color:#93c5fd;">🎓 E.E. Pérola: 0/25 aulas</div>
     <div id="hud-bank-info" style="color:#6ee7b7;">🏦 Poupança: R$ 0,00</div>
     <div id="hud-meal-reminder" style="color:#fbbf24;">🍽️ Comida & Água: Pendente</div>
     <div id="hud-virus-alert" style="color:#f472b6;display:none;">🦠 Alerta Viral na Cidade!</div>
@@ -474,8 +468,8 @@
     if (freqEl) {
       freqEl.style.color = playerState.hasDiploma ? "#4ade80" : "#93c5fd";
       freqEl.textContent = playerState.hasDiploma
-        ? `🎓 Diploma Conquistado! (${playerState.schoolAttendance}/25)`
-        : `🎓 Escola: ${playerState.schoolAttendance}/25 aulas`;
+        ? `🎓 Diploma E.E. Pérola! (${playerState.schoolAttendance}/25)`
+        : `🎓 E.E. Pérola: ${playerState.schoolAttendance}/25 aulas`;
     }
 
     const bankEl = document.getElementById("hud-bank-info");
@@ -499,13 +493,13 @@
     if (virusEl) {
       if (playerState.isSick) {
         virusEl.style.display = "block";
-        virusEl.textContent = "🤧 VOCÊ ESTÁ GRIPADO! Compre Antigripal na Farmácia.";
+        virusEl.textContent = "🤧 VOCÊ ESTÁ GRIPADO! Vá à Farmácia ou Saúde.";
       } else if (playerState.hasMask) {
         virusEl.style.display = "block";
-        virusEl.textContent = "😷 Protegido com Máscara/Imunidade!";
+        virusEl.textContent = "😷 Protegido com Máscara/Vacina!";
       } else if (virusCloudActive) {
         virusEl.style.display = "block";
-        virusEl.textContent = "🦠 Nuvem viral circulando! Proteja-se na Farmácia.";
+        virusEl.textContent = "🦠 Nuvem viral circulando! Proteja-se na Farmácia/Saúde.";
       } else {
         virusEl.style.display = "none";
       }
@@ -534,7 +528,7 @@
   }
 
   // =========================================================================
-  // 5. MOTOR 3D BABYLON.JS & CENÁRIO ORIGINAL COMPLETO + NOVOS PRÉDIOS
+  // 5. MOTOR 3D BABYLON.JS & ADEREÇOS DINÂMICOS DO MUNDO
   // =========================================================================
   if (typeof BABYLON === "undefined") {
     notify("⚠️ Erro ao carregar motor 3D Babylon.js.");
@@ -560,7 +554,7 @@
     ctx.strokeStyle = "#334155";
     ctx.lineWidth = 10;
     ctx.strokeRect(5, 5, 502, 118);
-    ctx.font = "bold 28px Inter, Arial, sans-serif";
+    ctx.font = "bold 26px Inter, Arial, sans-serif";
     ctx.fillStyle = "#1e293b";
     ctx.textAlign = "center";
     ctx.textBaseline = "middle";
@@ -625,7 +619,7 @@
   const water = BABYLON.MeshBuilder.CreateCylinder("water", { diameter: 3.8, height: 0.7 }, scene);
   water.position.y = 0.35; water.material = makeMat("waterMat", "#38bdf8", "#ffffff");
 
-  // BEBEDOURO PÚBLICO NA PRAÇA (x = 0, z = -3.2)
+  // BEBEDOURO PÚBLICO NA PRAÇA
   const drinkerGroup = new BABYLON.TransformNode("publicDrinker", scene);
   drinkerGroup.position.set(FOUNTAIN_DRINKER.x, 0, FOUNTAIN_DRINKER.z);
   const drinkerCol = BABYLON.MeshBuilder.CreateCylinder("drinkerCol", { height: 1.05, diameter: 0.36 }, scene);
@@ -642,6 +636,7 @@
   const roadEW = BABYLON.MeshBuilder.CreateBox("roadEW", { width: 145, height: 0.06, depth: 7.5 }, scene);
   roadEW.position.y = 0.035; roadEW.material = roadMat; roadEW.receiveShadows = true;
 
+  // 4 BANCOS DA PRAÇA + POSTES DE LUZ
   const benchMat = makeMat("benchMat", "#78350f");
   const lampPostMat = makeMat("lampPostMat", "#1e293b");
   const lampBulbMat = new BABYLON.StandardMaterial("lampBulbMat", scene);
@@ -669,6 +664,7 @@
     bulb.position.set(bInfo.x * 1.42, 4.25, bInfo.z * 1.42); bulb.material = lampBulbMat;
   });
 
+  // PRÉDIOS DA CIDADE
   const windowMat = new BABYLON.StandardMaterial("winMat", scene);
   windowMat.diffuseColor = BABYLON.Color3.FromHexString("#bae6fd");
   windowMat.emissiveColor = new BABYLON.Color3(0.15, 0.28, 0.38);
@@ -699,7 +695,7 @@
         win.material = windowMat;
       });
 
-      const sign = BABYLON.MeshBuilder.CreateBox(`${b.id}-sign`, { width: Math.min(b.width * 0.85, 5.6), height: 0.9, depth: 0.14 }, scene);
+      const sign = BABYLON.MeshBuilder.CreateBox(`${b.id}-sign`, { width: Math.min(b.width * 0.88, 6.2), height: 0.9, depth: 0.14 }, scene);
       sign.position.set(b.x, Math.min(b.height - 0.75, 4.1), frontZ);
       if (facingCenter > 0) sign.rotation.y = Math.PI;
       const signMat = new BABYLON.StandardMaterial(`${b.id}-signMat`, scene);
@@ -708,14 +704,60 @@
     }
   });
 
-  // Carteira Escolar 3D, Carro Exposição, Carro Próprio, Caixa 24h, Mesa Escritório
+  // =========================================================================
+  // ADEREÇOS 3D DINÂMICOS NOS LOCAIS DE TRABALHO, ESTUDO, LAZER E DESCANSO
+  // =========================================================================
+
+  // 1. Carteira Escolar + Quadro Negro do Professor na Escola Estadual Pérola (-16, 0, -9.6)
   const schoolDeskGroup = new BABYLON.TransformNode("schoolDesk", scene);
   schoolDeskGroup.position.set(-16, 0, -9.6);
   const sChairSeat = BABYLON.MeshBuilder.CreateBox("sChairSeat", { width: 0.65, height: 0.1, depth: 0.65 }, scene);
   sChairSeat.parent = schoolDeskGroup; sChairSeat.position.set(0, 0.45, 0.45); sChairSeat.material = makeMat("sWood", "#92400e");
+  const sChairBack = BABYLON.MeshBuilder.CreateBox("sChairBack", { width: 0.65, height: 0.5, depth: 0.08 }, scene);
+  sChairBack.parent = schoolDeskGroup; sChairBack.position.set(0, 0.72, 0.75); sChairBack.material = makeMat("sWood2", "#92400e");
   const sTableTop = BABYLON.MeshBuilder.CreateBox("sTableTop", { width: 0.95, height: 0.08, depth: 0.65 }, scene);
   sTableTop.parent = schoolDeskGroup; sTableTop.position.set(0, 0.76, -0.2); sTableTop.material = makeMat("sTop", "#fef3c7");
+  const sTableLeg = BABYLON.MeshBuilder.CreateBox("sTableLeg", { width: 0.85, height: 0.74, depth: 0.12 }, scene);
+  sTableLeg.parent = schoolDeskGroup; sTableLeg.position.set(0, 0.37, -0.2); sTableLeg.material = makeMat("sLeg", "#334155");
 
+  const blackboard = BABYLON.MeshBuilder.CreateBox("blackboardPerola", { width: 2.6, height: 1.25, depth: 0.1 }, scene);
+  blackboard.position.set(-19.2, 1.5, -10.8); blackboard.material = makeMat("bbMat", "#064e3b");
+
+  // 2. Supermercado Central: Caixas Registradoras + Pilha de Caixas de Estoque (16, 0, -9.8)
+  const marketCashCounter = BABYLON.MeshBuilder.CreateBox("marketCashCounter", { width: 3.4, height: 0.85, depth: 0.9 }, scene);
+  marketCashCounter.position.set(14.5, 0.42, -9.8); marketCashCounter.material = makeMat("mCashMat", "#1e293b"); marketCashCounter.checkCollisions = true;
+  [13.5, 15.5].forEach((cx, ci) => {
+    const reg = BABYLON.MeshBuilder.CreateBox(`cashReg-${ci}`, { width: 0.45, height: 0.34, depth: 0.42 }, scene);
+    reg.position.set(cx, 1.02, -9.8); reg.material = makeMat(`regMat-${ci}`, "#cbd5e1");
+  });
+  const stockPallet = BABYLON.MeshBuilder.CreateBox("stockPallet", { width: 1.6, height: 0.55, depth: 1.2 }, scene);
+  stockPallet.position.set(19.2, 0.28, -9.8); stockPallet.material = makeMat("palletMat", "#b45309");
+
+  // 3. Pet Shop: Cãozinho 3D residente na loja (26, 0, 9.2)
+  const shopDog = new BABYLON.TransformNode("shopResidentDog", scene);
+  shopDog.position.set(24.5, 0, 9.4);
+  const sdBody = BABYLON.MeshBuilder.CreateBox("sdBody", { width: 0.34, height: 0.28, depth: 0.55 }, scene);
+  sdBody.parent = shopDog; sdBody.position.y = 0.24; sdBody.material = makeMat("sdMat", "#d97706");
+  const sdHead = BABYLON.MeshBuilder.CreateBox("sdHead", { width: 0.28, height: 0.26, depth: 0.26 }, scene);
+  sdHead.parent = shopDog; sdHead.position.set(0, 0.42, 0.28); sdHead.material = sdBody.material;
+  const sdTag = createFloatingLabelMesh("sdTag", "🐶 Totó (Pet Shop)", "rgba(234,88,12,0.88)");
+  sdTag.parent = shopDog; sdTag.position.y = 0.85;
+
+  // 4. Prefeitura Municipal: Balcão Administrativo & Carimbos (-17, 0, 10.8)
+  const prefDesk = BABYLON.MeshBuilder.CreateBox("prefDesk", { width: 3.4, height: 0.82, depth: 1.1 }, scene);
+  prefDesk.position.set(-17, 0.41, 10.8); prefDesk.material = makeMat("prefDeskMat", "#1e3a8a"); prefDesk.checkCollisions = true;
+  [-18, -16].forEach((px, pi) => {
+    const pMon = BABYLON.MeshBuilder.CreateBox(`prefMon-${pi}`, { width: 0.8, height: 0.52, depth: 0.1 }, scene);
+    pMon.position.set(px - 0.2, 1.12, 11.0); pMon.material = makeMat(`pMonMat-${pi}`, "#0f172a");
+    const pDocs = BABYLON.MeshBuilder.CreateBox(`prefDocs-${pi}`, { width: 0.48, height: 0.08, depth: 0.6 }, scene);
+    pDocs.position.set(px + 0.35, 0.86, 10.7); pDocs.material = makeMat(`pDocMat-${pi}`, "#f8fafc");
+  });
+
+  // 5. Unidade de Saúde: Maca/Cadeira de Vacinação & Injeção (17, 0, 19.6)
+  const clinicChair = BABYLON.MeshBuilder.CreateBox("clinicChair", { width: 0.85, height: 0.5, depth: 1.1 }, scene);
+  clinicChair.position.set(17, 0.25, 19.6); clinicChair.material = makeMat("clinicMat", "#38bdf8");
+
+  // 6. Carro em Exposição na Concessionária (-34, 0, -27.8) e Carro Próprio
   const dealerCar = new BABYLON.TransformNode("dealerCar", scene);
   dealerCar.position.set(-34, 0, -27.8);
   const dCarBody = BABYLON.MeshBuilder.CreateBox("dCarBody", { width: 2.0, height: 0.72, depth: 3.6 }, scene);
@@ -730,11 +772,94 @@
   oCarCabin.parent = ownedCarNode; oCarCabin.position.set(0, 1.3, -0.15); oCarCabin.material = makeMat("oCabMat", "#fecaca");
   ownedCarNode.setEnabled(false);
 
+  // 7. Sofá na Loja de Móveis
+  const storeSofaDemo = BABYLON.MeshBuilder.CreateBox("storeSofaDemo", { width: 2.0, height: 0.75, depth: 0.9 }, scene);
+  storeSofaDemo.position.set(34, 0.38, -26.5); storeSofaDemo.material = makeMat("sofaDemoMat", "#0284c7"); storeSofaDemo.checkCollisions = true;
+
+  // 8. Mesa e Banqueta do Restaurante (10.3, 0, 2)
+  const restTable = BABYLON.MeshBuilder.CreateCylinder("restTable", { height: 0.08, diameter: 1.4 }, scene);
+  restTable.position.set(10.3, 0.78, 2); restTable.material = makeMat("restTabMat", "#fef3c7");
+  const restLeg = BABYLON.MeshBuilder.CreateCylinder("restLeg", { height: 0.78, diameter: 0.14 }, scene);
+  restLeg.position.set(10.3, 0.39, 2); restLeg.material = makeMat("restLegMat", "#451a03");
+  const restStool = BABYLON.MeshBuilder.CreateCylinder("restStool", { height: 0.48, diameter: 0.55 }, scene);
+  restStool.position.set(9.2, 0.24, 2); restStool.material = makeMat("restStoolMat", "#92400e");
+  const restPlate = BABYLON.MeshBuilder.CreateCylinder("restPlate", { height: 0.04, diameter: 0.42 }, scene);
+  restPlate.position.set(10.0, 0.84, 2); restPlate.material = makeMat("restPlateMat", "#ffffff");
+
+  // 9. Cama do Hotel (-16, 0, -26.2)
+  const hotelBedFrame = BABYLON.MeshBuilder.CreateBox("hotelBedFrame", { width: 1.6, height: 0.42, depth: 2.2 }, scene);
+  hotelBedFrame.position.set(-16, 0.21, -26.2); hotelBedFrame.material = makeMat("hBedFrame", "#451a03");
+  const hotelMattress = BABYLON.MeshBuilder.CreateBox("hotelMattress", { width: 1.48, height: 0.22, depth: 2.08 }, scene);
+  hotelMattress.position.set(-16, 0.52, -26.2); hotelMattress.material = makeMat("hMattress", "#f8fafc");
+  const hotelPillow = BABYLON.MeshBuilder.CreateBox("hotelPillow", { width: 0.9, height: 0.14, depth: 0.42 }, scene);
+  hotelPillow.position.set(-16, 0.68, -27.0); hotelPillow.material = makeMat("hPillow", "#ddd6fe");
+
+  // 10. Bancada da Fábrica de Eletrônicos (-34, 0, -11.5)
+  const factoryBench = BABYLON.MeshBuilder.CreateBox("factoryBench", { width: 5.5, height: 0.85, depth: 1.1 }, scene);
+  factoryBench.position.set(-34, 0.42, -11.5); factoryBench.material = makeMat("fBenchMat", "#334155"); factoryBench.checkCollisions = true;
+  [-36, -34, -32].forEach((bx, bi) => {
+    const circuitBox = BABYLON.MeshBuilder.CreateBox(`circuit-${bi}`, { width: 0.65, height: 0.16, depth: 0.5 }, scene);
+    circuitBox.position.set(bx, 0.92, -11.5); circuitBox.material = makeMat(`circMat-${bi}`, "#10b981");
+  });
+
+  // 11. Bancada & Pneus da Oficina Mecânica (16, 0, -26.5)
+  const garageBench = BABYLON.MeshBuilder.CreateBox("garageBench", { width: 4.5, height: 0.85, depth: 0.9 }, scene);
+  garageBench.position.set(16, 0.42, -26.5); garageBench.material = makeMat("gBenchMat", "#0369a1"); garageBench.checkCollisions = true;
+  [14, 18].forEach((tx, ti) => {
+    const tire = BABYLON.MeshBuilder.CreateTorus(`tire-${ti}`, { diameter: 0.78, thickness: 0.26, tessellation: 20 }, scene);
+    tire.position.set(tx, 0.4, -25.6); tire.material = makeMat(`tireMat-${ti}`, "#18181b");
+  });
+
+  // 12. Canteiros da Fazenda (0, 0, -37.2)
+  [-4.5, 0, 4.5].forEach((fx, fi) => {
+    const soil = BABYLON.MeshBuilder.CreateBox(`farmSoil-${fi}`, { width: 2.8, height: 0.16, depth: 1.8 }, scene);
+    soil.position.set(fx, 0.08, -37.2); soil.material = makeMat(`soilMat-${fi}`, "#451a03");
+    const crop = BABYLON.MeshBuilder.CreateBox(`farmCrop-${fi}`, { width: 2.4, height: 0.24, depth: 1.4 }, scene);
+    crop.position.set(fx, 0.22, -37.2); crop.material = makeMat(`cropMat-${fi}`, "#22c55e");
+  });
+
+  // 13. Caixa Eletrônico 3D (34, 0, 19.5)
   const atmBody = BABYLON.MeshBuilder.CreateBox("atmMachine", { width: 1.3, height: 2.1, depth: 0.8 }, scene);
   atmBody.position.set(34, 1.05, 19.5); atmBody.material = makeMat("atmMat", "#1e293b"); atmBody.checkCollisions = true;
+  const atmScreen = BABYLON.MeshBuilder.CreateBox("atmScreen", { width: 0.9, height: 0.65, depth: 0.08 }, scene);
+  atmScreen.position.set(34, 1.35, 19.08);
+  const atmScreenMat = new BABYLON.StandardMaterial("atmScreenMat", scene);
+  atmScreenMat.diffuseColor = new BABYLON.Color3(0.2, 0.9, 0.6);
+  atmScreenMat.emissiveColor = new BABYLON.Color3(0.1, 0.6, 0.35);
+  atmScreen.material = atmScreenMat;
 
-  const officeDesk = BABYLON.MeshBuilder.CreateBox("officeDesk", { width: 2.6, height: 0.82, depth: 1.2 }, scene);
+  // 14. Mesa de Escritório com Monitor, Cadeira e Carimbo (-34, 0, 12.6)
+  const officeDesk = BABYLON.MeshBuilder.CreateBox("officeDesk", { width: 3.2, height: 0.82, depth: 1.2 }, scene);
   officeDesk.position.set(-34, 0.41, 12.6); officeDesk.material = makeMat("deskMat", "#78350f"); officeDesk.checkCollisions = true;
+  [-35, -33].forEach((ox, oi) => {
+    const mon = BABYLON.MeshBuilder.CreateBox(`monStand-${oi}`, { width: 0.85, height: 0.56, depth: 0.1 }, scene);
+    mon.position.set(ox - 0.25, 1.15, 12.8); mon.material = makeMat(`monMat-${oi}`, "#0f172a");
+    const docs = BABYLON.MeshBuilder.CreateBox(`docStack-${oi}`, { width: 0.5, height: 0.08, depth: 0.65 }, scene);
+    docs.position.set(ox + 0.35, 0.86, 12.5); docs.material = makeMat(`docMat-${oi}`, "#f8fafc");
+    const chair = BABYLON.MeshBuilder.CreateBox(`offChair-${oi}`, { width: 0.6, height: 0.46, depth: 0.6 }, scene);
+    chair.position.set(ox, 0.23, 11.7); chair.material = makeMat(`offChairMat-${oi}`, "#1e293b");
+  });
+
+  // 15. Palco Cultural & Violão (0, 0, 21.2)
+  const cultureStage = BABYLON.MeshBuilder.CreateBox("cultureStage", { width: 6.4, height: 0.42, depth: 2.8 }, scene);
+  cultureStage.position.set(0, 0.21, 21.2); cultureStage.material = makeMat("stageMat", "#831843");
+  const stageMic = BABYLON.MeshBuilder.CreateCylinder("stageMic", { height: 1.45, diameter: 0.06 }, scene);
+  stageMic.position.set(0.8, 1.12, 20.6); stageMic.material = makeMat("micMat", "#cbd5e1");
+
+  // 16. Traves de Futebol e Bola na Arena Esportiva (34, 0, 5)
+  const goalMat = makeMat("goalMat", "#ffffff");
+  [-4.2, 4.2].forEach((gzOff, gi) => {
+    const crossbar = BABYLON.MeshBuilder.CreateBox(`goalTop-${gi}`, { width: 3.2, height: 0.14, depth: 0.14 }, scene);
+    crossbar.position.set(34, 1.8, 5 + gzOff); crossbar.material = goalMat;
+    [-1.55, 1.55].forEach((gxOff, pi) => {
+      const post = BABYLON.MeshBuilder.CreateBox(`goalPost-${gi}-${pi}`, { width: 0.14, height: 1.8, depth: 0.14 }, scene);
+      post.position.set(34 + gxOff, 0.9, 5 + gzOff); post.material = goalMat;
+    });
+  });
+  const soccerBall = BABYLON.MeshBuilder.CreateSphere("soccerBall", { diameter: 0.46, segments: 12 }, scene);
+  soccerBall.position.set(34, 0.23, 5);
+  soccerBall.material = makeMat("ballMat", "#ffffff", "#ffffff");
+  let ballVel = new BABYLON.Vector3(0, 0, 0);
 
   // Lotes Residenciais Vila Nova
   const lotMat = makeMat("lotMat", "#65a30d");
@@ -782,7 +907,7 @@
   let robberyCooldown = 0;
 
   // =========================================================================
-  // 6. AVATARES (3 MULHERES + 3 HOMENS), CAPACETE CONSTRUTOR E PET 3D
+  // 6. AVATARES (3 MULHERES + 3 HOMENS), EPIs E TODOS OS PROPS 3D DE AÇÃO
   // =========================================================================
   function buildHumanAvatarMesh(prefix, presetId) {
     const preset = AVATAR_PRESETS.find((p) => p.id === Number(presetId)) || AVATAR_PRESETS[0];
@@ -796,6 +921,12 @@
 
     const torso = BABYLON.MeshBuilder.CreateBox(`${prefix}-torso`, { width: preset.gender === "F" ? 0.5 : 0.58, height: 0.68, depth: 0.28 }, scene);
     torso.parent = root; torso.position.y = 1.12; torso.material = shirtMat;
+
+    // EPI: Colete Refletivo Laranja de Segurança do Trabalho
+    const safetyVest = BABYLON.MeshBuilder.CreateBox(`${prefix}-vest`, { width: preset.gender === "F" ? 0.54 : 0.62, height: 0.64, depth: 0.31 }, scene);
+    safetyVest.parent = root; safetyVest.position.y = 1.12;
+    safetyVest.material = makeMat(`${prefix}-vestMat`, "#f97316", "#ffffff");
+    safetyVest.isVisible = false;
 
     const head = BABYLON.MeshBuilder.CreateSphere(`${prefix}-head`, { diameter: 0.44, segments: 12 }, scene);
     head.parent = root; head.position.y = 1.72; head.material = skinMat;
@@ -811,6 +942,7 @@
       bun.parent = head; bun.position.set(0, 0.24, -0.14); bun.material = hairMat;
     }
 
+    // EPI: Capacete Amarelo de Segurança
     const hardHat = BABYLON.MeshBuilder.CreateSphere(`${prefix}-hat`, { diameter: 0.5, slice: 0.55 }, scene);
     hardHat.parent = head; hardHat.position.set(0, 0.09, 0);
     hardHat.material = makeMat(`${prefix}-hatMat`, "#eab308", "#ffffff");
@@ -838,7 +970,88 @@
       shoe.parent = legNode; shoe.position.set(0, -0.71, 0.04); shoe.material = shoeMat;
     });
 
-    return { root, head, leftArm, rightArm, leftLeg, rightLeg, shirtMat, pantsMat, hardHat };
+    // --- PROPS DE AÇÃO E PROFISSÕES ---
+    // 1. Violão
+    const guitarProp = new BABYLON.TransformNode(`${prefix}-guitar`, scene);
+    guitarProp.parent = root; guitarProp.position.set(0, 1.05, 0.26); guitarProp.rotation.z = 0.45;
+    const gBody = BABYLON.MeshBuilder.CreateCylinder(`${prefix}-gBody`, { height: 0.12, diameter: 0.46 }, scene);
+    gBody.parent = guitarProp; gBody.rotation.x = Math.PI / 2; gBody.material = makeMat(`${prefix}-gMat`, "#b45309");
+    const gNeck = BABYLON.MeshBuilder.CreateBox(`${prefix}-gNeck`, { width: 0.08, height: 0.65, depth: 0.06 }, scene);
+    gNeck.parent = guitarProp; gNeck.position.set(0, 0.45, 0); gNeck.material = makeMat(`${prefix}-gnMat`, "#451a03");
+    guitarProp.setEnabled(false);
+
+    // 2. Livro Aberto
+    const bookProp = BABYLON.MeshBuilder.CreateBox(`${prefix}-book`, { width: 0.36, height: 0.06, depth: 0.28 }, scene);
+    bookProp.parent = root; bookProp.position.set(0, 1.05, 0.38); bookProp.rotation.x = 0.45;
+    bookProp.material = makeMat(`${prefix}-bookMat`, "#2563eb");
+    bookProp.setEnabled(false);
+
+    // 3. Enxada da Fazenda
+    const hoeProp = new BABYLON.TransformNode(`${prefix}-hoe`, scene);
+    hoeProp.parent = rightArm; hoeProp.position.set(0, -0.48, 0.25);
+    const hoeHandle = BABYLON.MeshBuilder.CreateCylinder(`${prefix}-hoeH`, { height: 1.15, diameter: 0.05 }, scene);
+    hoeHandle.parent = hoeProp; hoeHandle.rotation.x = Math.PI / 2; hoeHandle.material = makeMat(`${prefix}-hoeMat`, "#78350f");
+    const hoeBlade = BABYLON.MeshBuilder.CreateBox(`${prefix}-hoeB`, { width: 0.24, height: 0.18, depth: 0.04 }, scene);
+    hoeBlade.parent = hoeProp; hoeBlade.position.set(0, -0.06, 0.55); hoeBlade.material = makeMat(`${prefix}-hoeBMat`, "#94a3b8");
+    hoeProp.setEnabled(false);
+
+    // 4. Carimbo / Chave
+    const stampProp = BABYLON.MeshBuilder.CreateCylinder(`${prefix}-stamp`, { height: 0.16, diameter: 0.1 }, scene);
+    stampProp.parent = rightArm; stampProp.position.set(0, -0.52, 0.06);
+    stampProp.material = makeMat(`${prefix}-stampMat`, "#dc2626");
+    stampProp.setEnabled(false);
+
+    // 5. Caixa de Papelão (Supermercado Estoque)
+    const cargoBoxProp = BABYLON.MeshBuilder.CreateBox(`${prefix}-cargoBox`, { width: 0.46, height: 0.36, depth: 0.38 }, scene);
+    cargoBoxProp.parent = root; cargoBoxProp.position.set(0, 1.15, 0.38);
+    cargoBoxProp.material = makeMat(`${prefix}-cargoMat`, "#d97706");
+    cargoBoxProp.setEnabled(false);
+
+    // 6. Carrinho de Compras & Sacola (Clientes do Supermercado)
+    const cartProp = new BABYLON.TransformNode(`${prefix}-cart`, scene);
+    cartProp.parent = root; cartProp.position.set(0, 0.45, 0.72);
+    const cartBasket = BABYLON.MeshBuilder.CreateBox(`${prefix}-cartB`, { width: 0.46, height: 0.34, depth: 0.56 }, scene);
+    cartBasket.parent = cartProp; cartBasket.position.y = 0.22; cartBasket.material = makeMat(`${prefix}-cartMat`, "#94a3b8", "#ffffff");
+    const cartHandle = BABYLON.MeshBuilder.CreateBox(`${prefix}-cartH`, { width: 0.46, height: 0.06, depth: 0.06 }, scene);
+    cartHandle.parent = cartProp; cartHandle.position.set(0, 0.44, -0.28); cartHandle.material = makeMat(`${prefix}-cartHMat`, "#ef4444");
+    cartProp.setEnabled(false);
+
+    const bagProp = BABYLON.MeshBuilder.CreateBox(`${prefix}-bag`, { width: 0.24, height: 0.3, depth: 0.14 }, scene);
+    bagProp.parent = rightArm; bagProp.position.set(0, -0.56, 0);
+    bagProp.material = makeMat(`${prefix}-bagMat`, "#16a34a");
+    bagProp.setEnabled(false);
+
+    // 7. Rádio / Lanterna (Segurança Patrimonial)
+    const securityGearProp = BABYLON.MeshBuilder.CreateCylinder(`${prefix}-secGear`, { height: 0.24, diameter: 0.08 }, scene);
+    securityGearProp.parent = rightArm; securityGearProp.position.set(0, -0.52, 0.08);
+    securityGearProp.material = makeMat(`${prefix}-secMat`, "#09090b", "#38bdf8");
+    securityGearProp.setEnabled(false);
+
+    // 8. Cãozinho na Guia (Passeador de Cães do Pet Shop)
+    const walkerDogProp = new BABYLON.TransformNode(`${prefix}-walkDog`, scene);
+    walkerDogProp.parent = root; walkerDogProp.position.set(0.55, 0, 0.85);
+    const wdBody = BABYLON.MeshBuilder.CreateBox(`${prefix}-wdBody`, { width: 0.28, height: 0.24, depth: 0.46 }, scene);
+    wdBody.parent = walkerDogProp; wdBody.position.y = 0.22; wdBody.material = makeMat(`${prefix}-wdMat`, "#b45309");
+    const wdHead = BABYLON.MeshBuilder.CreateBox(`${prefix}-wdHead`, { width: 0.24, height: 0.22, depth: 0.22 }, scene);
+    wdHead.parent = walkerDogProp; wdHead.position.set(0, 0.38, 0.24); wdHead.material = wdBody.material;
+    const wdLeash = BABYLON.MeshBuilder.CreateCylinder(`${prefix}-wdLeash`, { height: 0.9, diameter: 0.025 }, scene);
+    wdLeash.parent = walkerDogProp; wdLeash.position.set(-0.12, 0.65, -0.25); wdLeash.rotation.x = -0.55;
+    wdLeash.material = makeMat(`${prefix}-leashMat`, "#ef4444");
+    walkerDogProp.setEnabled(false);
+
+    // 9. Seringa de Vacina / Injeção
+    const syringeProp = BABYLON.MeshBuilder.CreateCylinder(`${prefix}-syringe`, { height: 0.24, diameter: 0.06 }, scene);
+    syringeProp.parent = rightArm; syringeProp.position.set(0, -0.45, 0.14); syringeProp.rotation.x = Math.PI / 2;
+    syringeProp.material = makeMat(`${prefix}-syrMat`, "#e0f2fe", "#ffffff");
+    syringeProp.setEnabled(false);
+
+    return {
+      root, head, leftArm, rightArm, leftLeg, rightLeg, shirtMat, pantsMat, hardHat, safetyVest,
+      props: {
+        guitarProp, bookProp, hoeProp, stampProp, cargoBoxProp,
+        cartProp, bagProp, securityGearProp, walkerDogProp, syringeProp
+      }
+    };
   }
 
   function buildPetMesh(prefix, petData) {
@@ -873,13 +1086,20 @@
   localChatBubble.isVisible = false;
 
   let localPetMesh = null;
+  let activeEditorMode = null;
+  let shoppingCarryType = ""; // "cart" ou "bag"
+  let shoppingCarryTimer = 0;
 
   function updateLocalAvatarAppearance() {
     if (!localAvatar) return;
-    localAvatar.hardHat.isVisible = Boolean(playerState.isBuilder);
+    const wearingEPI = activeEditorMode === "build";
+    localAvatar.hardHat.isVisible = Boolean(playerState.isBuilder || wearingEPI);
+    if (localAvatar.safetyVest) localAvatar.safetyVest.isVisible = wearingEPI;
+
     const worn = playerState.clothesDurability < 25;
-    const sHex = worn ? "#64748b" : (playerState.shirtColor || "#0284c7");
-    const pHex = worn ? "#475569" : (playerState.pantsColor || "#1e293b");
+    const isSec = activeJob && activeJob.type === "security_guard";
+    const sHex = isSec ? "#0f172a" : (worn ? "#64748b" : (playerState.shirtColor || "#0284c7"));
+    const pHex = isSec ? "#09090b" : (worn ? "#475569" : (playerState.pantsColor || "#1e293b"));
     localAvatar.shirtMat.diffuseColor = BABYLON.Color3.FromHexString(sHex);
     localAvatar.pantsMat.diffuseColor = BABYLON.Color3.FromHexString(pHex);
 
@@ -1017,7 +1237,8 @@
             rp.data = pData;
             rp.targetPos.set(pData.x || 0, 1.0, pData.z || 10);
             rp.targetRot = pData.ry || 0;
-            rp.avatar.hardHat.isVisible = Boolean(pData.isBuilder);
+            rp.avatar.hardHat.isVisible = Boolean(pData.isBuilder || pData.wearingEPI);
+            if (rp.avatar.safetyVest) rp.avatar.safetyVest.isVisible = Boolean(pData.wearingEPI);
             if (pData.shirtColor) rp.avatar.shirtMat.diffuseColor = BABYLON.Color3.FromHexString(pData.shirtColor);
             const badge = pData.hasDiploma ? " 🎓" : (pData.isBuilder ? " 👷" : "");
             rp.label.updateText(`${pData.name}${badge}`);
@@ -1040,8 +1261,10 @@
       avatarId: playerState.avatarId,
       shirtColor: playerState.clothesDurability < 25 ? "#64748b" : playerState.shirtColor,
       isBuilder: playerState.isBuilder,
+      wearingEPI: activeEditorMode === "build",
       hasDiploma: playerState.hasDiploma,
       pet: playerState.pet || null,
+      actionType: activeJob ? activeJob.type : (shoppingCarryType ? `carry_${shoppingCarryType}` : ""),
       x: Number(player.position.x.toFixed(2)),
       z: Number(player.position.z.toFixed(2)),
       ry: Number(player.rotation.y.toFixed(2)),
@@ -1080,11 +1303,10 @@
   }
 
   // =========================================================================
-  // 8. CONSTRUÇÃO COMPARTILHADA NA SALA (DONO + COLEGAS CONSTRUTORES)
+  // 8. CONSTRUÇÃO COMPARTILHADA NA SALA COM EPIs OBRIGATÓRIOS ([B])
   // =========================================================================
   const placedMeshesMap = new Map();
   const placedFurnitureMap = new Map();
-  let activeEditorMode = null;
 
   const BUILD_KEYS = ["tijolo", "telha", "porta", "janela", "cerca", "grama", "tinta"];
   const FURNITURE_KEYS = ["cama", "sofa", "mesa", "geladeira", "fogao", "tv"];
@@ -1109,6 +1331,7 @@
   document.body.appendChild(hotbar);
 
   function renderHotbar() {
+    updateLocalAvatarAppearance();
     if (!activeEditorMode) { hotbar.style.display = "none"; return; }
     hotbar.style.display = "flex";
 
@@ -1123,7 +1346,7 @@
           <span><strong>[${cat.key}]</strong> ${cat.name.split(" ")[0]} <b>(${count})</b></span>
         </div>`;
       }).join("");
-      hotbar.innerHTML = `<div style="width:100%;text-align:center;color:#38bdf8;font-weight:800;font-size:11px;">CONSTRUÇÃO (SEU LOTE OU OBRA CONTRATADA)</div>${itemsHtml}<div style="width:100%;text-align:center;font-size:11px;color:#cbd5e1;"><strong>[ESPAÇO]</strong> Colocar/Pintar • <strong>[X]</strong> Remover • <strong>[C]</strong> Cor • <strong>[B]</strong> Fechar</div>`;
+      hotbar.innerHTML = `<div style="width:100%;text-align:center;color:#fbbf24;font-weight:800;font-size:11px;">🦺 EPIs EQUIPADOS (CAPACETE + COLETE REFLETIVO) • MODO OBRA</div>${itemsHtml}<div style="width:100%;text-align:center;font-size:11px;color:#cbd5e1;"><strong>[ESPAÇO]</strong> Colocar/Pintar • <strong>[X]</strong> Remover • <strong>[C]</strong> Cor • <strong>[B]</strong> Fechar</div>`;
     } else {
       const itemsHtml = FURNITURE_KEYS.map((key, idx) => {
         const cat = FURNITURE_CATALOG[key];
@@ -1298,10 +1521,177 @@
   }
 
   // =========================================================================
-  // 9. POSTOS DE TRABALHO MÚLTIPLOS COM BLOQUEIO EM TEMPO REAL (MUTEX)
+  // 9. POSTOS DE TRABALHO MÚLTIPLOS + ANIMAÇÕES CORPORAIS E PROPS 3D
   // =========================================================================
   let activeJob = null;
   let currentLockedStationId = null;
+
+  function applyPoseAndPropsToAvatar(av, act, t, isMoving, carryType = "") {
+    if (!av) return;
+    const p = av.props;
+    if (p) {
+      p.guitarProp.setEnabled(act === "guitar_play");
+      p.bookProp.setEnabled(act === "sit_read" || act === "teach_class");
+      p.hoeProp.setEnabled(act === "farm_hoe");
+      p.stampProp.setEnabled(act === "office_type_stamp" || act === "prefecture_admin" || act === "mechanic_tire");
+      p.cargoBoxProp.setEnabled(act === "market_carry_box");
+      p.cartProp.setEnabled(carryType === "cart");
+      p.bagProp.setEnabled(carryType === "bag");
+      p.securityGearProp.setEnabled(act === "security_guard");
+      p.walkerDogProp.setEnabled(act === "dog_walker");
+      p.syringeProp.setEnabled(act === "vaccine_injection");
+    }
+
+    if (act === "sleep_bed") {
+      av.root.position.set(0, -0.32, 0);
+      av.root.rotation.x = -Math.PI / 2;
+      av.leftArm.rotation.x = 0.15;
+      av.rightArm.rotation.x = 0.15;
+      return;
+    }
+
+    av.root.rotation.x = act === "farm_harvest" ? 0.35 : 0;
+    const isSitting = ["sit_study", "sit_eat", "sit_read", "office_type_stamp", "prefecture_admin", "pray_kneel"].includes(act);
+    av.root.position.y = isSitting ? -1.22 : (act === "farm_harvest" ? -1.28 : -0.95);
+
+    if (isSitting) {
+      av.leftLeg.rotation.x = -1.45;
+      av.rightLeg.rotation.x = -1.45;
+    } else if (act === "dog_walker") {
+      av.leftLeg.rotation.x = Math.sin(t * 9) * 0.55;
+      av.rightLeg.rotation.x = -Math.sin(t * 9) * 0.55;
+    } else if (isMoving) {
+      av.leftLeg.rotation.x = Math.sin(t * 10) * 0.6;
+      av.rightLeg.rotation.x = -Math.sin(t * 10) * 0.6;
+    } else {
+      av.leftLeg.rotation.x = 0;
+      av.rightLeg.rotation.x = 0;
+    }
+
+    switch (act) {
+      case "sit_study":
+        av.rightArm.rotation.x = -0.95 + Math.sin(t * 9) * 0.22;
+        av.leftArm.rotation.x = -0.85;
+        av.head.rotation.x = 0.25 + Math.sin(t * 4) * 0.06;
+        break;
+      case "teach_class": // Professor na Escola Estadual Pérola
+        av.leftArm.rotation.x = -0.95;
+        av.rightArm.rotation.x = -1.35 + Math.sin(t * 10) * 0.35;
+        av.head.rotation.y = Math.sin(t * 3) * 0.2;
+        break;
+      case "sit_eat":
+        av.rightArm.rotation.x = -1.1 + Math.sin(t * 7) * 0.55;
+        av.leftArm.rotation.x = -0.7;
+        av.head.rotation.x = 0.15 + Math.sin(t * 7) * 0.12;
+        break;
+      case "sit_read":
+        av.leftArm.rotation.x = -0.95;
+        av.rightArm.rotation.x = -0.95;
+        av.head.rotation.x = 0.35;
+        break;
+      case "office_type_stamp":
+      case "prefecture_admin":
+        if (Math.floor(t) % 2 === 0) {
+          av.leftArm.rotation.x = -1.05 + Math.sin(t * 22) * 0.18;
+          av.rightArm.rotation.x = -1.05 + Math.cos(t * 22) * 0.18;
+        } else {
+          av.rightArm.rotation.x = -0.65 - Math.abs(Math.sin(t * 8)) * 0.75;
+        }
+        break;
+      case "market_carry_box": // Carregando caixas no Supermercado
+        av.leftArm.rotation.x = -1.15;
+        av.rightArm.rotation.x = -1.15;
+        av.leftLeg.rotation.x = Math.sin(t * 8) * 0.45;
+        av.rightLeg.rotation.x = -Math.sin(t * 8) * 0.45;
+        break;
+      case "market_cashier": // Caixa Registradora do Supermercado
+        av.rightArm.rotation.x = -1.0 + Math.sin(t * 14) * 0.4;
+        av.leftArm.rotation.x = -0.85;
+        break;
+      case "security_guard": // Segurança Patrimonial com rádio/lanterna
+        av.rightArm.rotation.x = -0.95;
+        av.leftArm.rotation.x = 0.1;
+        av.head.rotation.y = Math.sin(t * 2.5) * 0.35;
+        break;
+      case "dog_walker": // Passeando com cãozinho na guia
+        av.rightArm.rotation.x = -0.65;
+        av.leftArm.rotation.x = -Math.sin(t * 9) * 0.45;
+        if (p && p.walkerDogProp) p.walkerDogProp.position.y = Math.abs(Math.sin(t * 12)) * 0.08;
+        break;
+      case "vaccine_injection": // Recebendo ou aplicando injeção/vacina
+        av.rightArm.rotation.x = -1.25 + Math.sin(t * 6) * 0.2;
+        av.leftArm.rotation.x = -0.45;
+        break;
+      case "farm_hoe":
+        av.rightArm.rotation.x = -0.5 - Math.abs(Math.sin(t * 6.5)) * 1.1;
+        av.leftArm.rotation.x = -0.4 - Math.abs(Math.sin(t * 6.5)) * 0.8;
+        av.root.rotation.x = Math.abs(Math.sin(t * 6.5)) * 0.18;
+        break;
+      case "farm_harvest":
+        av.leftArm.rotation.x = -1.1 + Math.sin(t * 8) * 0.35;
+        av.rightArm.rotation.x = -1.1 + Math.cos(t * 8) * 0.35;
+        break;
+      case "guitar_play":
+        av.leftArm.rotation.x = -1.15;
+        av.leftArm.rotation.z = -0.25;
+        av.rightArm.rotation.x = -0.95 + Math.sin(t * 14) * 0.38;
+        av.head.rotation.z = Math.sin(t * 4) * 0.12;
+        break;
+      case "factory_bench":
+        av.leftArm.rotation.x = -1.05 + Math.sin(t * 15) * 0.25;
+        av.rightArm.rotation.x = -1.05 + Math.cos(t * 15) * 0.25;
+        break;
+      case "mechanic_tire":
+        av.root.position.y = -1.12;
+        av.rightArm.rotation.x = -1.2 + Math.sin(t * 16) * 0.45;
+        av.leftArm.rotation.x = -0.9;
+        break;
+      case "car_wash":
+        av.rightArm.rotation.x = -1.3 + Math.sin(t * 11) * 0.5;
+        av.leftArm.rotation.x = -1.0 + Math.cos(t * 11) * 0.4;
+        break;
+      case "pray_kneel":
+        av.leftArm.rotation.x = -1.15;
+        av.rightArm.rotation.x = -1.15;
+        av.head.rotation.x = 0.28;
+        break;
+      default:
+        if (carryType === "cart") {
+          av.leftArm.rotation.x = -0.95;
+          av.rightArm.rotation.x = -0.95;
+        } else if (act === "work") {
+          av.rightArm.rotation.x = -1.1 + Math.sin(t * 12) * 0.45;
+          av.leftArm.rotation.x = -0.9 + Math.cos(t * 12) * 0.35;
+        } else if (isMoving) {
+          av.leftArm.rotation.x = -Math.sin(t * 10) * 0.5;
+          av.rightArm.rotation.x = Math.sin(t * 10) * 0.5;
+        } else {
+          av.leftArm.rotation.x *= 0.8;
+          av.rightArm.rotation.x *= 0.8;
+        }
+        break;
+    }
+  }
+
+  function resetAvatarPose() {
+    localAvatar.root.rotation.set(0, 0, 0);
+    localAvatar.root.position.set(0, -0.95, 0);
+    localAvatar.head.rotation.set(0, 0, 0);
+    localAvatar.rightArm.rotation.set(0, 0, 0);
+    localAvatar.leftArm.rotation.set(0, 0, 0);
+    localAvatar.rightLeg.rotation.set(0, 0, 0);
+    localAvatar.leftLeg.rotation.set(0, 0, 0);
+    applyPoseAndPropsToAvatar(localAvatar, "", 0, false, shoppingCarryType);
+    updateLocalAvatarAppearance();
+  }
+
+  function startInstantAction({ type, targetPos, faceAngle, duration = 3.2, startMsg, onComplete }) {
+    document.getElementById("action-modal").classList.add("hidden");
+    if (targetPos) player.position.set(targetPos.x, 1.0, targetPos.z);
+    if (typeof faceAngle === "number") player.rotation.y = faceAngle;
+    activeJob = { type, elapsed: 0, duration, tickTimer: 0, onComplete };
+    if (startMsg) notify(startMsg);
+  }
 
   async function tryLockAndStartWork({ stationId, stationLabel, type, targetPos, faceAngle, duration = 4.0, requiresFormalClothes = false, requiresDiploma = false, startMsg, onComplete }) {
     if (playerState.life < 20 || playerState.isWeak) {
@@ -1310,17 +1700,17 @@
     }
     if (requiresDiploma && !playerState.hasDiploma) {
       sfx.alert();
-      return notify("🎓 Este cargo exige o Diploma Oficial (25 aulas + 3º Quiz na Escola)!");
+      return notify("🎓 Este cargo exige o Diploma Oficial da Escola Estadual Pérola (25 aulas + 3º Quiz)!");
     }
     if (requiresFormalClothes && playerState.clothesDurability < 25) {
       sfx.alert();
-      return notify("👕 Sua roupa está velha/rasgada! Compre ou repare sua roupa na Loja de Roupas para cargos formais.");
+      return notify("👕 Sua roupa está velha/rasgada! Compre ou repare sua roupa na Loja de Roupas.");
     }
 
     const existing = roomWorldState.stations[stationId];
     if (existing && existing.uid !== playerState.uid && (Date.now() - existing.ts) < 12000) {
       sfx.alert();
-      return notify(`⚠️ O posto "${stationLabel}" está ocupado por ${existing.name} no momento! Escolha outra vaga ou outro local.`);
+      return notify(`⚠️ O posto "${stationLabel}" está ocupado por ${existing.name} no momento!`);
     }
 
     currentLockedStationId = stationId;
@@ -1336,6 +1726,7 @@
     player.position.set(targetPos.x, 1.0, targetPos.z);
     player.rotation.y = faceAngle;
     activeJob = { type, elapsed: 0, duration, tickTimer: 0, onComplete };
+    updateLocalAvatarAppearance();
     notify(startMsg);
   }
 
@@ -1349,15 +1740,6 @@
         stations: { [sid]: firebase.firestore.FieldValue.delete() }
       }, { merge: true }).catch(() => {});
     }
-  }
-
-  function resetAvatarPose() {
-    localAvatar.root.rotation.set(0, 0, 0);
-    localAvatar.root.position.set(0, -0.95, 0);
-    localAvatar.rightArm.rotation.set(0, 0, 0);
-    localAvatar.leftArm.rotation.set(0, 0, 0);
-    localAvatar.rightLeg.rotation.set(0, 0, 0);
-    localAvatar.leftLeg.rotation.set(0, 0, 0);
   }
 
   triggerFaintCallback = () => {
@@ -1381,6 +1763,53 @@
       }
     };
   };
+
+  function updateActiveJobAnimation(delta) {
+    activeJob.elapsed += delta;
+    activeJob.tickTimer += delta;
+    const t = activeJob.elapsed;
+
+    // Movimento especial de caminhada durante o turno (Passeador de Cães e Carregar Caixas)
+    if (activeJob.type === "dog_walker") {
+      const ang = t * 0.9;
+      player.position.x = 22 + Math.cos(ang) * 4.5;
+      player.position.z = 7 + Math.sin(ang) * 4.5;
+      player.rotation.y = Math.atan2(-Math.sin(ang), Math.cos(ang));
+      if (activeJob.tickTimer >= 1.4) { activeJob.tickTimer = 0; sfx.petSound(); }
+    } else if (activeJob.type === "market_carry_box") {
+      player.position.z = -9.8 + Math.sin(t * 2.5) * 1.4;
+      player.rotation.y = Math.cos(t * 2.5) >= 0 ? 0 : Math.PI;
+      if (activeJob.tickTimer >= 0.9) { activeJob.tickTimer = 0; sfx.workTick(); }
+    } else if (activeJob.type === "market_cashier") {
+      if (activeJob.tickTimer >= 0.75) { activeJob.tickTimer = 0; sfx.cashBeep(); }
+    } else if (activeJob.type === "office_type_stamp" || activeJob.type === "prefecture_admin") {
+      if (Math.floor(t) % 2 === 0) {
+        if (activeJob.tickTimer >= 0.25) { activeJob.tickTimer = 0; sfx.typeKey(); }
+      } else {
+        if (activeJob.tickTimer >= 0.75) { activeJob.tickTimer = 0; sfx.stamp(); }
+      }
+    } else if (activeJob.type === "farm_hoe") {
+      if (activeJob.tickTimer >= 0.65) { activeJob.tickTimer = 0; sfx.hoeHit(); }
+    } else if (activeJob.type === "guitar_play") {
+      if (activeJob.tickTimer >= 0.9) { activeJob.tickTimer = 0; sfx.guitarStrum(); }
+    } else if (activeJob.type === "sit_study" || activeJob.type === "sit_read" || activeJob.type === "teach_class") {
+      if (activeJob.tickTimer >= 1.0) { activeJob.tickTimer = 0; sfx.pageTurn(); }
+    } else if (activeJob.type === "sleep_bed") {
+      if (activeJob.tickTimer >= 1.6) { activeJob.tickTimer = 0; sfx.snore(); }
+    } else if (activeJob.type === "soccer_kick") {
+      if (t >= 1.1 && ballVel.lengthSquared() < 0.01) {
+        ballVel = new BABYLON.Vector3((Math.random() - 0.5) * 3.5, 2.2, 11.5);
+        sfx.kick();
+      }
+    } else if (activeJob.type === "car_wash") {
+      if (activeJob.tickTimer >= 0.7) { activeJob.tickTimer = 0; sfx.washSound(); }
+    } else if (activeJob.tickTimer >= 0.85) {
+      activeJob.tickTimer = 0;
+      sfx.workTick();
+    }
+
+    applyPoseAndPropsToAvatar(localAvatar, activeJob.type, t, false, shoppingCarryType);
+  }
 
   // =========================================================================
   // 10. CICLO DIA/NOITE, NUVEM VIRAL E LADRÃO NOTURNO
@@ -1407,7 +1836,7 @@
 
     if (playerState.isSick) {
       modifyStats({ life: -10 });
-      notify("🤧 Sua gripe piorou por falta de remédio (-10 VIDA). Vá à Farmácia!");
+      notify("🤧 Sua gripe piorou por falta de remédio (-10 VIDA). Vá à Farmácia ou Unidade de Saúde!");
     }
 
     if (playerState.pet) {
@@ -1441,7 +1870,7 @@
         virusCloudActive = true;
         virusCloud.setEnabled(true);
         sfx.alert();
-        notify("🦠 ALERTA SANITÁRIO: Uma nuvem viral surgiu na cidade! Proteja-se com máscara na Farmácia.");
+        notify("🦠 ALERTA SANITÁRIO: Uma nuvem viral surgiu na cidade! Tome vacina/injeção na Saúde ou compre máscara na Farmácia.");
       } else if (curIntHour === 16) {
         virusCloudActive = false;
         virusCloud.setEnabled(false);
@@ -1458,6 +1887,14 @@
       if (virusImmunityTimer <= 0) {
         playerState.hasMask = false;
         updateHUD();
+      }
+    }
+
+    if (shoppingCarryTimer > 0) {
+      shoppingCarryTimer -= delta;
+      if (shoppingCarryTimer <= 0) {
+        shoppingCarryType = "";
+        resetAvatarPose();
       }
     }
 
@@ -1508,6 +1945,7 @@
             type: opts.animType || "work",
             targetPos: pos,
             faceAngle: opts.faceAngle || 0,
+            duration: opts.duration || 4.2,
             requiresFormalClothes: Boolean(opts.formal),
             requiresDiploma: Boolean(opts.diploma),
             startMsg: `💼 Trabalhando em ${roleTitle} (Vaga #${idx + 1})...`,
@@ -1535,123 +1973,16 @@
 
     if (target.isWaterFountain) {
       addActionBtn(body, "Beber Água Potável na Praça", "Hidratação pública gratuita!", "GRATUITO | Água OK | +6 VIDA", () => {
-        playerState.drankToday = true;
-        modifyStats({ life: 6 }); sfx.drinkWater();
-        notify("💧 Hidratação concluída! (+6 VIDA).");
-        modal.classList.add("hidden");
-      });
-      modal.classList.remove("hidden");
-      return;
-    }
-
-    if (target.id === "farmacia") {
-      addActionBtn(body, "💊 Comprar Antigripal / Xarope (Cura Virose)", "Cura imediatamente o contágio da nuvem viral", "-R$ 45 | Cura Gripe | +12 VIDA", () => {
-        if (playerState.money < 45) { sfx.alert(); return notify("⚠️ Saldo insuficiente."); }
-        playerState.isSick = false;
-        modifyStats({ money: -45, life: 12 }); sfx.heal();
-        notify("💊 Antigripal tomado! Você está curado da virose.");
-        modal.classList.add("hidden");
-      });
-      addActionBtn(body, "😷 Máscara & Kit Imunidade (Protege contra Nuvem Viral)", "Garante imunidade contra nuvens virais na cidade", "-R$ 30 | Imunidade Ativa", () => {
-        if (playerState.money < 30) { sfx.alert(); return notify("⚠️ Saldo insuficiente."); }
-        playerState.hasMask = true;
-        virusImmunityTimer = 180;
-        modifyStats({ money: -30, life: 5 }); sfx.heal();
-        notify("😷 Proteção ativada! Você está imune à nuvem viral.");
-        modal.classList.add("hidden");
-      });
-      addActionBtn(body, "🩹 Kit Primeiros Socorros", "Restaura +25 VIDA instantaneamente", "-R$ 55 | +25 VIDA", () => {
-        if (playerState.money < 55) { sfx.alert(); return notify("⚠️ Saldo insuficiente."); }
-        modifyStats({ money: -55, life: 25 }); sfx.heal();
-        notify("🩹 Primeiros socorros aplicados! +25 VIDA.");
-        modal.classList.add("hidden");
-      });
-      if (playerState.pet) {
-        addActionBtn(body, `🧴 Vitamina & Vermífugo para ${playerState.pet.name}`, "Mantém seu pet saudável", "-R$ 35 | Pet Saudável", () => {
-          if (playerState.money < 35) { sfx.alert(); return notify("⚠️ Saldo insuficiente."); }
-          playerState.pet.healthy = true;
-          modifyStats({ money: -35, econPoints: 10 }); sfx.petSound();
-          notify(`🐾 ${playerState.pet.name} está saudável e feliz!`);
-          modal.classList.add("hidden");
-        });
-      }
-      renderStationWorkButtons(body, "farmacia_balcao", "Atendente / Farmacêutico", [{ x: 4, z: 11.5 }, { x: 6, z: 11.5 }], 220, 35, 4, { formal: true, lifeCost: -8 });
-      modal.classList.remove("hidden");
-      return;
-    }
-
-    if (target.id === "roupas") {
-      addActionBtn(body, "🪡 Costura & Reparo Rápido da Roupa Atual", "Restaura a durabilidade da sua roupa atual para 85%", "-R$ 35 | Durabilidade 85%", () => {
-        if (playerState.money < 35) { sfx.alert(); return notify("⚠️ Saldo insuficiente."); }
-        playerState.clothesDurability = 85;
-        modifyStats({ money: -35, life: 5 }); sfx.success();
-        notify("🪡 Roupa costurada e limpa! Durabilidade em 85%.");
-        modal.classList.add("hidden");
-      });
-
-      CLOTHING_CATALOG.forEach((c) => {
-        addActionBtn(body, `Comprar ${c.name}`, `${c.formal ? "Traje Formal (aceito em todos os empregos)" : "Traje Casual"} • Restaura roupa para 100%`, `-R$ ${c.price} | +${c.lifeBonus} VIDA`, () => {
-          if (playerState.money < c.price) { sfx.alert(); return notify("⚠️ Saldo insuficiente."); }
-          playerState.shirtColor = c.shirt;
-          playerState.pantsColor = c.pants;
-          playerState.clothesDurability = 100;
-          modifyStats({ money: -c.price, life: c.lifeBonus });
-          sfx.success();
-          notify(`👔 Você vestiu ${c.name}! Todos na sala já veem seu novo visual.`);
-          modal.classList.add("hidden");
+        startInstantAction({
+          type: "sit_eat", targetPos: { x: 0, z: -2.4 }, faceAngle: Math.PI, duration: 2.0,
+          startMsg: "💧 Bebendo água fresca no bebedouro...",
+          onComplete: () => {
+            playerState.drankToday = true;
+            modifyStats({ life: 6 }); sfx.drinkWater();
+            notify("💧 Hidratação concluída! (+6 VIDA).");
+          }
         });
       });
-
-      renderStationWorkButtons(body, "loja_roupas", "Consultor(a) de Moda", [{ x: -6, z: 11.5 }, { x: -4, z: 11.5 }], 190, 30, 3, { formal: true, lifeCost: -8 });
-      modal.classList.remove("hidden");
-      return;
-    }
-
-    if (target.id === "petshop") {
-      if (!playerState.pet) {
-        PET_CATALOG.forEach((p) => {
-          addActionBtn(body, `Adotar ${p.name}`, "Segue seu avatar 3D pela cidade e soma pontos de bem-estar!", `-R$ ${p.price}`, () => {
-            if (playerState.money < p.price) { sfx.alert(); return notify("⚠️ Saldo insuficiente."); }
-            const petName = prompt(`Qual nome você quer dar para seu ${p.name}?`, "Rex") || "Amigão";
-            playerState.pet = { typeId: p.id, name: petName.slice(0, 16), fedToday: true, healthy: true };
-            modifyStats({ money: -p.price, life: 10, econPoints: 20 });
-            sfx.petSound();
-            sendRoomChat(`adotou um pet chamado ${playerState.pet.name}! 🐾`, true);
-            modal.classList.add("hidden");
-          });
-        });
-      } else {
-        addActionBtn(body, `🍖 Alimentar e Dar Água para ${playerState.pet.name}`, "Garante o cuidado diário do seu pet", "-R$ 20 | Pet Alimentado", () => {
-          if (playerState.money < 20) { sfx.alert(); return notify("⚠️ Saldo insuficiente."); }
-          playerState.pet.fedToday = true;
-          modifyStats({ money: -20, life: 6, econPoints: 8 });
-          sfx.petSound();
-          notify(`🐾 ${playerState.pet.name} comeu e bebeu água!`);
-          modal.classList.add("hidden");
-        });
-      }
-      modal.classList.remove("hidden");
-      return;
-    }
-
-    if (target.id === "construtora") {
-      addActionBtn(
-        body,
-        playerState.isBuilder ? "✅ Você já é Construtor(a) Civil Registrado(a)" : "👷 Registrar-se como Construtor(a) Civil",
-        "Habilita você a ser contratado(a) por colegas para construir nos terrenos deles!",
-        playerState.isBuilder ? "ATIVO" : "GRATUITO | Crachá 👷",
-        () => {
-          if (playerState.isBuilder) return notify("👷 Você já possui registro de Construtor(a)!");
-          playerState.isBuilder = true;
-          updateHUD();
-          sfx.success();
-          sendRoomChat("registrou-se como Construtor(a) Civil e está aceitando obras! 👷", true);
-          openInteractionModal(target);
-        }
-      );
-
-      renderStationWorkButtons(body, "construtora_obra", "Obra Pública Municipal", [{ x: 32, z: -11 }, { x: 36, z: -11 }], 240, 40, 12, { lifeCost: -12 });
-      renderStationWorkButtons(body, "construtora_eng", "Engenheiro(a) Projetista (Com Diploma)", [{ x: 34, z: -11 }], 410, 65, 5, { diploma: true, formal: true, lifeCost: -8 });
       modal.classList.remove("hidden");
       return;
     }
@@ -1659,16 +1990,35 @@
     if (target.id === "escola") {
       const info = document.createElement("div");
       info.className = "quiz-box";
-      info.innerHTML = `<strong>📊 Frequência Escolar: ${playerState.schoolAttendance} / 25 aulas</strong><br><small>${playerState.hasDiploma ? "🎓 Diploma Conquistado! Clique em 'Ver Diploma' no topo." : "Assista às 25 aulas e conclua os 3 Quizzes para emitir seu Diploma Oficial!"}</small>`;
+      info.innerHTML = `<strong>📊 Escola Estadual Pérola — Frequência: ${playerState.schoolAttendance} / 25 aulas</strong><br><small>${playerState.hasDiploma ? "🎓 Diploma Oficial Conquistado! Você já pode lecionar como Professor(a) na Escola Estadual Pérola." : "Sente-se na carteira para assistir às 25 aulas e conclua os 3 Quizzes para emitir seu Diploma Oficial!"}</small>`;
       body.appendChild(info);
 
-      addActionBtn(body, "Sentar na Carteira e Assistir Aula (+1 Presença)", "Conta presença rumo às 25 aulas do Diploma", "+1 Aula | +15 pts", () => {
-        playerState.schoolAttendance += 1;
-        modifyStats({ econPoints: 15, life: 2 });
-        sfx.success();
-        notify(`🎓 Aula assistida! Frequência: ${playerState.schoolAttendance}/25 aulas.`);
-        openInteractionModal(target);
+      addActionBtn(body, "Sentar na Carteira e Estudar (+1 Presença)", "Senta na carteira escolar 3D e registra presença", "+1 Aula | +15 pts", () => {
+        startInstantAction({
+          type: "sit_study",
+          targetPos: { x: -16, z: -9.15 },
+          faceAngle: Math.PI,
+          duration: 3.2,
+          startMsg: "📚 Estudando na Escola Estadual Pérola...",
+          onComplete: () => {
+            playerState.schoolAttendance += 1;
+            modifyStats({ econPoints: 15, life: 2 });
+            sfx.success();
+            notify(`🎓 Aula assistida na Escola Estadual Pérola! Frequência: ${playerState.schoolAttendance}/25.`);
+          }
+        });
       });
+
+      renderStationWorkButtons(
+        body,
+        "escola_perola_prof",
+        "Professor(a) — Escola Estadual Pérola (Exige Diploma)",
+        [{ x: -19.2, z: -10.1 }, { x: -18.0, z: -10.1 }],
+        420,
+        70,
+        3,
+        { animType: "teach_class", diploma: true, formal: true, lifeCost: -8, faceAngle: Math.PI }
+      );
 
       SCHOOL_QUIZZES.forEach((qz) => {
         const done = playerState.completedMissions.includes(qz.id);
@@ -1700,7 +2050,7 @@
                     playerState.diplomaDate = new Date().toLocaleDateString("pt-BR");
                     updateHUD();
                     modal.classList.add("hidden");
-                    sendRoomChat("conquistou o DIPLOMA OFICIAL da cidade! 🎓🎉", true);
+                    sendRoomChat("conquistou o DIPLOMA OFICIAL da Escola Estadual Pérola! 🎓🎉", true);
                     openDiplomaModal();
                   } else {
                     notify(`✅ Parabéns! Você conquistou: ${qz.cert}!`);
@@ -1717,6 +2067,247 @@
           locked
         );
       });
+      modal.classList.remove("hidden");
+      return;
+    }
+
+    if (target.id === "prefeitura") {
+      renderStationWorkButtons(
+        body,
+        "prefeitura_aux_adm",
+        "Auxiliar Administrativo — Prefeitura Municipal",
+        [{ x: -18, z: 10.1 }, { x: -16, z: 10.1 }],
+        215,
+        35,
+        3,
+        { animType: "prefecture_admin", formal: true, lifeCost: -8, faceAngle: 0 }
+      );
+      renderStationWorkButtons(
+        body,
+        "prefeitura_seguranca",
+        "Segurança / Guarda Municipal",
+        [{ x: -14.5, z: 10.5 }],
+        225,
+        35,
+        6,
+        { animType: "security_guard", lifeCost: -9, faceAngle: Math.PI }
+      );
+
+      const total = playerState.money + playerState.savings;
+      addActionBtn(body, "Solicitar Cesta Básica de Emergência", total < 50 ? "Disponível pois seu saldo está abaixo de R$ 50" : "Exclusivo para quem ficou sem recursos", total < 50 ? "GRATUITO | +28 VIDA" : "BLOQUEADO", () => {
+        playerState.ateToday = true; playerState.drankToday = true; playerState.isWeak = false;
+        modifyStats({ life: 28 }); sfx.success(); modal.classList.add("hidden");
+      }, total >= 50);
+      modal.classList.remove("hidden");
+      return;
+    }
+
+    if (target.id === "mercado") {
+      addActionBtn(body, "🛒 Comprar Cesta de Mantimentos (Sair com Carrinho de Compras)", "Abastece alimentação/água e você sai empurrando um carrinho 3D", "-R$ 65 | +18 VIDA", () => {
+        if (playerState.money < 65) return notify("⚠️ Saldo insuficiente.");
+        playerState.ateToday = true; playerState.drankToday = true; playerState.isWeak = false;
+        shoppingCarryType = "cart";
+        shoppingCarryTimer = 25;
+        modifyStats({ money: -65, life: 18 }); sfx.cashBeep();
+        notify("🛒 Compras realizadas! Você está empurrando o carrinho de compras.");
+        modal.classList.add("hidden");
+      });
+      addActionBtn(body, "🛍️ Comprar Lanche & Água Rápida (Sair com Sacola)", "Abastece alimentação/água com sacola de compras na mão", "-R$ 35 | +12 VIDA", () => {
+        if (playerState.money < 35) return notify("⚠️ Saldo insuficiente.");
+        playerState.ateToday = true; playerState.drankToday = true; playerState.isWeak = false;
+        shoppingCarryType = "bag";
+        shoppingCarryTimer = 25;
+        modifyStats({ money: -35, life: 12 }); sfx.cashBeep();
+        notify("🛍️ Compra rápida concluída! Você está carregando a sacola.");
+        modal.classList.add("hidden");
+      });
+
+      renderStationWorkButtons(
+        body,
+        "mercado_caixa",
+        "Operador(a) de Caixa Registradora",
+        [{ x: 13.5, z: -9.1 }, { x: 15.5, z: -9.1 }],
+        195,
+        30,
+        4,
+        { animType: "market_cashier", lifeCost: -8, faceAngle: Math.PI }
+      );
+      renderStationWorkButtons(
+        body,
+        "mercado_estoque",
+        "Repositor(a) — Carregar Caixas de Estoque",
+        [{ x: 18.8, z: -9.8 }, { x: 19.6, z: -9.8 }],
+        185,
+        28,
+        10,
+        { animType: "market_carry_box", lifeCost: -11, faceAngle: 0 }
+      );
+      modal.classList.remove("hidden");
+      return;
+    }
+
+    if (target.id === "petshop") {
+      renderStationWorkButtons(
+        body,
+        "petshop_walker",
+        "🐶 Passeador(a) de Cães (Leva o cãozinho na guia pela praça)",
+        [{ x: 24.5, z: 9.2 }, { x: 26.5, z: 9.2 }],
+        175,
+        32,
+        6,
+        { animType: "dog_walker", lifeCost: -7, duration: 5.5 }
+      );
+
+      if (!playerState.pet) {
+        PET_CATALOG.forEach((p) => {
+          addActionBtn(body, `Adotar ${p.name}`, "Segue seu avatar 3D pela cidade e soma pontos de bem-estar!", `-R$ ${p.price}`, () => {
+            if (playerState.money < p.price) { sfx.alert(); return notify("⚠️ Saldo insuficiente."); }
+            const petName = prompt(`Qual nome você quer dar para seu ${p.name}?`, "Rex") || "Amigão";
+            playerState.pet = { typeId: p.id, name: petName.slice(0, 16), fedToday: true, healthy: true };
+            modifyStats({ money: -p.price, life: 10, econPoints: 20 });
+            sfx.petSound();
+            sendRoomChat(`adotou um pet chamado ${playerState.pet.name}! 🐾`, true);
+            modal.classList.add("hidden");
+          });
+        });
+      } else {
+        addActionBtn(body, `🍖 Alimentar e Dar Água para ${playerState.pet.name}`, "Garante o cuidado diário do seu pet", "-R$ 20 | Pet Alimentado", () => {
+          if (playerState.money < 20) { sfx.alert(); return notify("⚠️ Saldo insuficiente."); }
+          playerState.pet.fedToday = true;
+          modifyStats({ money: -20, life: 6, econPoints: 8 });
+          sfx.petSound();
+          notify(`🐾 ${playerState.pet.name} comeu e bebeu água!`);
+          modal.classList.add("hidden");
+        });
+      }
+      modal.classList.remove("hidden");
+      return;
+    }
+
+    if (target.id === "hospital") {
+      addActionBtn(body, "💉 Tomar Injeção / Vacina Imunizante", "Recebe aplicação de seringa 3D, cura virose e garante imunidade prolongada", "-R$ 25 | Cura + Imunidade", () => {
+        if (playerState.money < 25) { sfx.alert(); return notify("⚠️ Saldo insuficiente."); }
+        startInstantAction({
+          type: "vaccine_injection", targetPos: { x: 17, z: 19.6 }, faceAngle: Math.PI, duration: 3.0,
+          startMsg: "💉 Aplicando injeção/vacina imunizante na Unidade de Saúde...",
+          onComplete: () => {
+            playerState.isSick = false;
+            playerState.hasMask = true;
+            virusImmunityTimer = 240;
+            modifyStats({ money: -25, life: 20 }); sfx.heal();
+            notify("💉 Vacina aplicada! Você está curado e imunizado contra a nuvem viral.");
+          }
+        });
+      });
+      addActionBtn(body, "Check-up Preventivo Gratuito", "Consulta clínica e cura de virose", "GRATUITO | +15 VIDA", () => {
+        playerState.isSick = false; modifyStats({ life: 15 }); sfx.heal(); modal.classList.add("hidden");
+      });
+      modal.classList.remove("hidden");
+      return;
+    }
+
+    if (target.id === "farmacia") {
+      addActionBtn(body, "💊 Comprar Antigripal / Xarope (Cura Virose)", "Cura imediatamente o contágio da nuvem viral", "-R$ 45 | Cura Gripe | +12 VIDA", () => {
+        if (playerState.money < 45) { sfx.alert(); return notify("⚠️ Saldo insuficiente."); }
+        playerState.isSick = false;
+        modifyStats({ money: -45, life: 12 }); sfx.heal();
+        notify("💊 Antigripal tomado! Você está curado da virose.");
+        modal.classList.add("hidden");
+      });
+      addActionBtn(body, "💉 Injeção Antiviral Rápida na Farmácia", "Aplicação intramuscular para imunidade e recuperação rápida", "-R$ 40 | Imunidade +18 VIDA", () => {
+        if (playerState.money < 40) { sfx.alert(); return notify("⚠️ Saldo insuficiente."); }
+        startInstantAction({
+          type: "vaccine_injection", targetPos: { x: 5, z: 11.5 }, faceAngle: 0, duration: 2.8,
+          startMsg: "💉 Aplicando injeção antiviral na Farmácia...",
+          onComplete: () => {
+            playerState.isSick = false;
+            playerState.hasMask = true;
+            virusImmunityTimer = 200;
+            modifyStats({ money: -40, life: 18 }); sfx.heal();
+            notify("💉 Injeção aplicada com sucesso!");
+          }
+        });
+      });
+      addActionBtn(body, "😷 Máscara & Kit Imunidade", "Protege contra a nuvem viral circulante", "-R$ 30 | Imunidade Ativa", () => {
+        if (playerState.money < 30) { sfx.alert(); return notify("⚠️ Saldo insuficiente."); }
+        playerState.hasMask = true;
+        virusImmunityTimer = 180;
+        modifyStats({ money: -30, life: 5 }); sfx.heal();
+        notify("😷 Proteção ativada!");
+        modal.classList.add("hidden");
+      });
+      renderStationWorkButtons(body, "farmacia_balcao", "Atendente / Farmacêutico", [{ x: 4, z: 11.5 }, { x: 6, z: 11.5 }], 220, 35, 4, { formal: true, lifeCost: -8 });
+      modal.classList.remove("hidden");
+      return;
+    }
+
+    if (target.id === "banco") {
+      addActionBtn(body, "Depositar R$ 200 na Poupança", "Rende +3%/dia e protege contra assalto noturno", "Depositar R$ 200", () => {
+        const amt = Math.min(200, playerState.money);
+        if (amt <= 0) return notify("⚠️ Sem saldo na carteira.");
+        modifyStats({ money: -amt, econPoints: 8 });
+        playerState.savings = Math.round((playerState.savings + amt) * 100) / 100;
+        sfx.coin(); updateHUD(); openInteractionModal(target);
+      });
+      addActionBtn(body, "Sacar R$ 200 da Poupança", `Saldo Poupança: R$ ${playerState.savings.toFixed(2)}`, "Sacar R$ 200", () => {
+        const amt = Math.min(200, playerState.savings);
+        if (amt <= 0) return notify("⚠️ Poupança zerada.");
+        playerState.savings = Math.round((playerState.savings - amt) * 100) / 100;
+        modifyStats({ money: amt });
+        sfx.coin(); updateHUD(); openInteractionModal(target);
+      });
+      renderStationWorkButtons(body, "banco_seguranca", "Segurança Patrimonial do Banco", [{ x: 31.5, z: 20.2 }, { x: 36.5, z: 20.2 }], 230, 36, 5, { animType: "security_guard", lifeCost: -9, faceAngle: Math.PI });
+      renderStationWorkButtons(body, "banco_guiche", "Atendimento Bancário (Traje Formal)", [{ x: 33, z: 20 }, { x: 35, z: 20 }], 200, 30, 3, { formal: true, lifeCost: -8 });
+      renderStationWorkButtons(body, "banco_analista", "Analista Financeiro (Diploma + Traje Formal)", [{ x: 34, z: 20 }], 380, 60, 3, { diploma: true, formal: true, lifeCost: -7 });
+      modal.classList.remove("hidden");
+      return;
+    }
+
+    if (target.id === "roupas") {
+      addActionBtn(body, "🪡 Costura & Reparo Rápido da Roupa Atual", "Restaura a durabilidade da sua roupa atual para 85%", "-R$ 35 | Durabilidade 85%", () => {
+        if (playerState.money < 35) { sfx.alert(); return notify("⚠️ Saldo insuficiente."); }
+        playerState.clothesDurability = 85;
+        modifyStats({ money: -35, life: 5 }); sfx.success();
+        notify("🪡 Roupa costurada e limpa! Durabilidade em 85%.");
+        modal.classList.add("hidden");
+      });
+
+      CLOTHING_CATALOG.forEach((c) => {
+        addActionBtn(body, `Comprar ${c.name}`, `${c.formal ? "Traje Formal (aceito em todos os empregos)" : "Traje Casual"} • Restaura roupa para 100%`, `-R$ ${c.price} | +${c.lifeBonus} VIDA`, () => {
+          if (playerState.money < c.price) { sfx.alert(); return notify("⚠️ Saldo insuficiente."); }
+          playerState.shirtColor = c.shirt;
+          playerState.pantsColor = c.pants;
+          playerState.clothesDurability = 100;
+          modifyStats({ money: -c.price, life: c.lifeBonus });
+          sfx.success();
+          notify(`👔 Você vestiu ${c.name}!`);
+          modal.classList.add("hidden");
+        });
+      });
+
+      renderStationWorkButtons(body, "loja_roupas", "Consultor(a) de Moda", [{ x: -6, z: 11.5 }, { x: -4, z: 11.5 }], 190, 30, 3, { formal: true, lifeCost: -8 });
+      modal.classList.remove("hidden");
+      return;
+    }
+
+    if (target.id === "construtora") {
+      addActionBtn(
+        body,
+        playerState.isBuilder ? "✅ Você já é Construtor(a) Civil Registrado(a)" : "👷 Registrar-se como Construtor(a) Civil",
+        "Habilita você a ser contratado(a) por colegas para construir nos terrenos deles (com EPIs)!",
+        playerState.isBuilder ? "ATIVO" : "GRATUITO | Crachá 👷",
+        () => {
+          if (playerState.isBuilder) return notify("👷 Você já possui registro de Construtor(a)!");
+          playerState.isBuilder = true;
+          updateHUD();
+          sfx.success();
+          sendRoomChat("registrou-se como Construtor(a) Civil e está aceitando obras! 👷", true);
+          openInteractionModal(target);
+        }
+      );
+
+      renderStationWorkButtons(body, "construtora_obra", "Obra Pública Municipal", [{ x: 32, z: -11 }, { x: 36, z: -11 }], 240, 40, 12, { lifeCost: -12 });
+      renderStationWorkButtons(body, "construtora_eng", "Engenheiro(a) Projetista (Com Diploma)", [{ x: 34, z: -11 }], 410, 65, 5, { diploma: true, formal: true, lifeCost: -8 });
       modal.classList.remove("hidden");
       return;
     }
@@ -1741,15 +2332,22 @@
             furniture: []
           });
           sfx.coin();
-          notify("📜 Terreno adquirido! Use [B] para construir ou contrate um colega Construtor!");
+          notify("📜 Terreno adquirido! Use [B] para vestir os EPIs e construir!");
           modal.classList.add("hidden");
         });
       } else if (isMine) {
-        addActionBtn(body, "Construir no Meu Terreno [Tecla B]", "Abre o inventário de blocos, telhas, cercas e tintas", "Tecla [B]", () => {
+        addActionBtn(body, "Construir no Meu Terreno [Tecla B] (Veste EPIs)", "Equipa capacete e colete refletivo para assentar blocos", "Tecla [B]", () => {
           activeEditorMode = "build"; renderHotbar(); modal.classList.add("hidden");
         });
         addActionBtn(body, "Mobiliar Minha Casa [Tecla M]", "Posiciona cama, sofá, geladeira, fogão e TV", "Tecla [M]", () => {
           activeEditorMode = "furniture"; renderHotbar(); modal.classList.add("hidden");
+        });
+        addActionBtn(body, "Descansar / Dormir na Minha Casa", "Passa a noite protegido do ladrão noturno", "Gratuito | +25 VIDA", () => {
+          startInstantAction({
+            type: "sleep_bed", targetPos: { x: target.x, z: target.z }, faceAngle: 0, duration: 3.4,
+            startMsg: "😴 Descansando na sua residência...",
+            onComplete: () => { simHour = 7.0; modifyStats({ life: 25 }); sfx.heal(); }
+          });
         });
 
         const builders = Array.from(remotePlayers.values()).map((r) => r.data).filter((d) => d.isBuilder);
@@ -1799,7 +2397,7 @@
         };
       } else {
         if (playerState.isBuilder && lData.contractorUid === playerState.uid) {
-          addActionBtn(body, "👷 Abrir Ferramentas de Obra (Contrato Ativo)", "Você foi contratado para construir neste terreno!", "Tecla [B]", () => {
+          addActionBtn(body, "👷 Abrir Ferramentas de Obra (Contrato Ativo + EPIs)", "Você foi contratado para construir neste terreno!", "Tecla [B]", () => {
             activeEditorMode = "build"; renderHotbar(); modal.classList.add("hidden");
           });
         }
@@ -1831,16 +2429,20 @@
     }
 
     if (target.id === "fabrica") {
-      renderStationWorkButtons(body, "fabrica_linha", "Linha de Montagem Eletrônica", [{ x: -36, z: -11 }, { x: -34, z: -11 }, { x: -32, z: -11 }], 210, 35, 10);
+      renderStationWorkButtons(body, "fabrica_linha", "Bancada da Linha de Montagem", [{ x: -36, z: -10.5 }, { x: -34, z: -10.5 }, { x: -32, z: -10.5 }], 210, 35, 10, { animType: "factory_bench", faceAngle: Math.PI });
     } else if (target.id === "fazenda") {
-      renderStationWorkButtons(body, "fazenda_canteiro", "Canteiro Agrícola", [{ x: -5, z: -38 }, { x: 0, z: -38 }, { x: 5, z: -38 }], 185, 30, 10);
-      addActionBtn(body, "Colher Hortaliças Frescas", "Alimentação natural gratuita", "Gratuito | Comida OK | +10 VIDA", () => {
-        playerState.ateToday = true; modifyStats({ life: 10 }); sfx.heal(); modal.classList.add("hidden");
+      renderStationWorkButtons(body, "fazenda_canteiro", "Capinar Canteiro com Enxada", [{ x: -4.5, z: -38.3 }, { x: 0, z: -38.3 }, { x: 4.5, z: -38.3 }], 185, 30, 10, { animType: "farm_hoe", faceAngle: 0 });
+      addActionBtn(body, "Colher Hortaliças Frescas", "Agacha no canteiro e colhe alimentos gratuitos", "Gratuito | Comida OK | +10 VIDA", () => {
+        startInstantAction({
+          type: "farm_harvest", targetPos: { x: 0, z: -38.3 }, faceAngle: 0, duration: 3.0,
+          startMsg: "🥬 Colhendo hortaliças frescas no canteiro...",
+          onComplete: () => { playerState.ateToday = true; modifyStats({ life: 10 }); sfx.heal(); }
+        });
       });
     } else if (target.id === "oficina") {
-      renderStationWorkButtons(body, "oficina_box", "Box de Manutenção Mecânica", [{ x: 14, z: -26 }, { x: 18, z: -26 }], 235, 38, 12);
+      renderStationWorkButtons(body, "oficina_box", "Trocar Pneus & Manutenção", [{ x: 14, z: -25.0 }, { x: 18, z: -25.0 }], 235, 38, 12, { animType: "mechanic_tire", faceAngle: Math.PI });
     } else if (target.id === "moveis") {
-      renderStationWorkButtons(body, "moveis_doca", "Entrega de Móveis", [{ x: 32, z: -26 }, { x: 36, z: -26 }], 180, 28, 9);
+      renderStationWorkButtons(body, "moveis_doca", "Entrega de Móveis", [{ x: 32, z: -25.5 }, { x: 36, z: -25.5 }], 180, 28, 9, { faceAngle: Math.PI });
       Object.values(FURNITURE_CATALOG).forEach((item) => {
         const owned = (playerState.furnitureInventory && playerState.furnitureInventory[item.id]) || 0;
         addActionBtn(body, `Comprar ${item.name} (Mochila: ${owned})`, "Use [M] no seu terreno", `-R$ ${item.price}`, () => {
@@ -1851,8 +2453,8 @@
         });
       });
     } else if (target.id === "carros") {
-      renderStationWorkButtons(body, "carros_lava", "Lavagem Automotiva", [{ x: -36, z: -28 }, { x: -32, z: -28 }], 160, 24, 9);
-      renderStationWorkButtons(body, "carros_vendas", "Consultor(a) de Vendas (Com Diploma)", [{ x: -35, z: -26 }, { x: -33, z: -26 }], 360, 55, 4, { diploma: true, formal: true, lifeCost: -8 });
+      renderStationWorkButtons(body, "carros_lava", "Lavagem Automotiva", [{ x: -35.3, z: -27.8 }, { x: -32.7, z: -27.8 }], 160, 24, 9, { animType: "car_wash", faceAngle: Math.PI / 2 });
+      renderStationWorkButtons(body, "carros_vendas", "Consultor(a) de Vendas (Com Diploma)", [{ x: -35, z: -25.5 }, { x: -33, z: -25.5 }], 360, 55, 4, { diploma: true, formal: true, lifeCost: -8, faceAngle: Math.PI });
       if (!playerState.hasCar) {
         addActionBtn(body, "Comprar Carro Próprio", "Estaciona na frente do seu terreno", "-R$ 3.500 | +120 pts", () => {
           if (!playerState.ownedLotId) return notify("⚠️ Compre um terreno primeiro!");
@@ -1861,26 +2463,9 @@
           syncWorldVisualsFromRoom(); sfx.success(); modal.classList.add("hidden");
         });
       }
-    } else if (target.id === "banco") {
-      addActionBtn(body, "Depositar R$ 200 na Poupança", "Rende +3%/dia e protege contra assalto noturno", "Depositar R$ 200", () => {
-        const amt = Math.min(200, playerState.money);
-        if (amt <= 0) return notify("⚠️ Sem saldo na carteira.");
-        modifyStats({ money: -amt, econPoints: 8 });
-        playerState.savings = Math.round((playerState.savings + amt) * 100) / 100;
-        sfx.coin(); updateHUD(); openInteractionModal(target);
-      });
-      addActionBtn(body, "Sacar R$ 200 da Poupança", `Saldo Poupança: R$ ${playerState.savings.toFixed(2)}`, "Sacar R$ 200", () => {
-        const amt = Math.min(200, playerState.savings);
-        if (amt <= 0) return notify("⚠️ Poupança zerada.");
-        playerState.savings = Math.round((playerState.savings - amt) * 100) / 100;
-        modifyStats({ money: amt });
-        sfx.coin(); updateHUD(); openInteractionModal(target);
-      });
-      renderStationWorkButtons(body, "banco_guiche", "Atendimento Bancário (Traje Formal)", [{ x: 33, z: 20 }, { x: 35, z: 20 }], 200, 30, 3, { formal: true, lifeCost: -8 });
-      renderStationWorkButtons(body, "banco_analista", "Analista Financeiro (Diploma + Traje Formal)", [{ x: 34, z: 20 }], 380, 60, 3, { diploma: true, formal: true, lifeCost: -7 });
     } else if (target.id === "escritorio") {
-      renderStationWorkButtons(body, "escritorio_mesa", "Assistente Administrativo (Traje Formal)", [{ x: -35, z: 12 }, { x: -33, z: 12 }], 200, 30, 3, { formal: true, lifeCost: -8 });
-      renderStationWorkButtons(body, "escritorio_gestor", "Gestor(a) Contábil (Diploma + Traje Formal)", [{ x: -34, z: 12 }], 390, 65, 3, { diploma: true, formal: true, lifeCost: -7 });
+      renderStationWorkButtons(body, "escritorio_mesa", "Digitar & Carimbar Documentos (Traje Formal)", [{ x: -35, z: 11.7 }, { x: -33, z: 11.7 }], 200, 30, 3, { animType: "office_type_stamp", formal: true, lifeCost: -8, faceAngle: 0 });
+      renderStationWorkButtons(body, "escritorio_gestor", "Gestor(a) Contábil (Diploma + Traje Formal)", [{ x: -34, z: 11.7 }], 390, 65, 3, { animType: "office_type_stamp", diploma: true, formal: true, lifeCost: -7, faceAngle: 0 });
     } else if (target.id === "deposito") {
       Object.values(MATERIALS_CATALOG).forEach((item) => {
         const owned = playerState.inventory[item.id] || 0;
@@ -1891,48 +2476,60 @@
         });
       });
     } else if (target.id === "restaurante") {
-      addActionBtn(body, "Prato Feito + Água Mineral", "Garante comida e água do dia", "-R$ 45 | +22 VIDA", () => {
+      addActionBtn(body, "Sentar à Mesa: Prato Feito + Água Mineral", "Senta na mesa do restaurante e faz a refeição do dia", "-R$ 45 | +22 VIDA", () => {
         if (playerState.money < 45) return notify("⚠️ Saldo insuficiente.");
-        playerState.ateToday = true; playerState.drankToday = true; playerState.isWeak = false;
-        modifyStats({ money: -45, life: 22 }); sfx.heal(); modal.classList.add("hidden");
-      });
-    } else if (target.id === "mercado") {
-      addActionBtn(body, "Cesta de Mantimentos + Água", "Abastece alimentação e hidratação", "-R$ 65 | +18 VIDA", () => {
-        if (playerState.money < 65) return notify("⚠️ Saldo insuficiente.");
-        playerState.ateToday = true; playerState.drankToday = true; playerState.isWeak = false;
-        modifyStats({ money: -65, life: 18 }); sfx.heal(); modal.classList.add("hidden");
+        startInstantAction({
+          type: "sit_eat", targetPos: { x: 9.2, z: 2 }, faceAngle: Math.PI / 2, duration: 3.4,
+          startMsg: "🍽️ Sentado(a) à mesa almoçando e bebendo água...",
+          onComplete: () => {
+            playerState.ateToday = true; playerState.drankToday = true; playerState.isWeak = false;
+            modifyStats({ money: -45, life: 22 }); sfx.heal();
+          }
+        });
       });
     } else if (target.id === "hotel") {
-      addActionBtn(body, "Dormir no Hotel (Protegido do Ladrão Noturno)", "Amanhece com energia renovada", "-R$ 60 | +25 VIDA", () => {
+      addActionBtn(body, "Deitar na Cama e Dormir (Protegido do Ladrão Noturno)", "Deita na cama 3D do Hotel e amanhece renovado", "-R$ 60 | +25 VIDA", () => {
         if (playerState.money < 60) return notify("⚠️ Saldo insuficiente.");
-        simHour = 7.0; modifyStats({ money: -60, life: 25 }); sfx.heal(); modal.classList.add("hidden");
+        startInstantAction({
+          type: "sleep_bed", targetPos: { x: -16, z: -26.2 }, faceAngle: 0, duration: 3.8,
+          startMsg: "😴 Deitado(a) na cama do Hotel dormindo...",
+          onComplete: () => { simHour = 7.0; modifyStats({ money: -60, life: 25 }); sfx.heal(); }
+        });
       });
-    } else if (target.id === "hospital") {
-      addActionBtn(body, "Check-up Preventivo Gratuito", "Consulta clínica e cura de virose", "GRATUITO | +15 VIDA", () => {
-        playerState.isSick = false; modifyStats({ life: 15 }); sfx.heal(); modal.classList.add("hidden");
-      });
-    } else if (target.id === "prefeitura") {
-      const total = playerState.money + playerState.savings;
-      addActionBtn(body, "Solicitar Cesta Básica de Emergência", total < 50 ? "Disponível pois seu saldo está abaixo de R$ 50" : "Exclusivo para quem ficou sem recursos", total < 50 ? "GRATUITO | +28 VIDA" : "BLOQUEADO", () => {
-        playerState.ateToday = true; playerState.drankToday = true; playerState.isWeak = false;
-        modifyStats({ life: 28 }); sfx.success(); modal.classList.add("hidden");
-      }, total >= 50);
     } else if (target.id === "cultura") {
-      addActionBtn(body, "Tocar Violão no Palco", "Recupera bem-estar e alegria", "Gratuito | +18 VIDA", () => {
-        modifyStats({ life: 18, econPoints: 15 }); sfx.guitarStrum(); modal.classList.add("hidden");
+      addActionBtn(body, "Subir ao Palco e Tocar Violão", "Sobe no palco cultural e toca acordes ao vivo", "Gratuito | +18 VIDA", () => {
+        startInstantAction({
+          type: "guitar_play", targetPos: { x: 0, z: 21.0 }, faceAngle: Math.PI, duration: 4.0,
+          startMsg: "🎸 Tocando violão no palco do Centro Cultural...",
+          onComplete: () => { modifyStats({ life: 18, econPoints: 15 }); }
+        });
       });
     } else if (target.id === "igreja") {
-      addActionBtn(body, "Momento de Oração e Reflexão", "Paz interior e renovação", "Voluntário | +16 VIDA", () => {
-        modifyStats({ life: 16 }); sfx.chime(); modal.classList.add("hidden");
+      addActionBtn(body, "Momento de Oração e Reflexão", "Ajoelha-se em reflexão e renovação interior", "Voluntário | +16 VIDA", () => {
+        startInstantAction({
+          type: "pray_kneel", targetPos: { x: -29.2, z: 2 }, faceAngle: -Math.PI / 2, duration: 3.2,
+          startMsg: "🙏 Em momento de oração e paz...",
+          onComplete: () => { modifyStats({ life: 16 }); sfx.chime(); }
+        });
       });
     } else if (target.id === "esporte") {
-      addActionBtn(body, "Jogar Futebol na Arena", "Atividade física gratuita", "Gratuito | +20 VIDA", () => {
-        modifyStats({ life: 20 }); sfx.kick(); modal.classList.add("hidden");
+      addActionBtn(body, "Chutar Bola no Gol na Arena", "Corre em campo e chuta a bola em direção ao gol", "Gratuito | +20 VIDA", () => {
+        soccerBall.position.set(34, 0.23, 5);
+        ballVel = new BABYLON.Vector3(0, 0, 0);
+        startInstantAction({
+          type: "soccer_kick", targetPos: { x: 34, z: 3.4 }, faceAngle: 0, duration: 2.6,
+          startMsg: "⚽ Batendo uma bola na Arena Esportiva...",
+          onComplete: () => { modifyStats({ life: 20 }); }
+        });
       });
     } else if (target.isBench) {
       const book = BOOK_TITLES[Math.floor(Math.random() * BOOK_TITLES.length)];
-      addActionBtn(body, `Ler "${book}" no Banco`, "Leitura tranquila na praça", "Gratuito | +14 VIDA", () => {
-        modifyStats({ life: 14, econPoints: 10 }); sfx.pageTurn(); modal.classList.add("hidden");
+      addActionBtn(body, `Sentar e Ler "${book}" no Banco`, "Senta-se no banco da praça com livro na mão", "Gratuito | +14 VIDA", () => {
+        startInstantAction({
+          type: "sit_read", targetPos: { x: target.x, z: target.z }, faceAngle: target.sitAngle, duration: 3.4,
+          startMsg: `📖 Lendo "${book}" no banco da praça...`,
+          onComplete: () => { modifyStats({ life: 14, econPoints: 10 }); }
+        });
       });
     }
 
@@ -2059,7 +2656,7 @@
     const body = document.getElementById("modal-body");
     document.getElementById("modal-tag").textContent = "AVALIAÇÃO DAS 3 AULAS";
     document.getElementById("modal-title").textContent = "🏆 Ranking da Sala (Nota 0 a 100)";
-    document.getElementById("modal-desc").textContent = "Pontuação composta por Educação (20), Vivência/Dias (20), Saúde/Pet (15), Finanças (25) e Moradia/Colaboração (20).";
+    document.getElementById("modal-desc").textContent = "Pontuação composta por Educação na E.E. Pérola (20), Vivência/Dias (20), Saúde/Pet (15), Finanças (25) e Moradia/Colaboração (20).";
     body.innerHTML = `<div class="quiz-box">Carregando classificação...</div>`;
     modal.classList.remove("hidden");
 
@@ -2084,7 +2681,7 @@
 
   function openDiplomaModal() {
     document.getElementById("diploma-student-name").textContent = playerState.name;
-    document.getElementById("diploma-room").textContent = currentRoomName || "Turma Oficial";
+    document.getElementById("diploma-room").textContent = `${currentRoomName || "Turma Oficial"} — Escola Estadual Pérola`;
     document.getElementById("diploma-date").textContent = playerState.diplomaDate || new Date().toLocaleDateString("pt-BR");
     document.getElementById("diploma-grade").textContent = `${playerState.finalGrade} / 100 pontos`;
     document.getElementById("diploma-modal").classList.remove("hidden");
@@ -2229,7 +2826,7 @@
   };
 
   // =========================================================================
-  // 14. CONTROLES DE TECLADO E LOOP PRINCIPAL 3D
+  // 14. CONTROLES DE TECLADO E LOOP PRINCIPAL 3D (MULTIPLAYER SINCRONIZADO)
   // =========================================================================
   const keys = Object.create(null);
   let nearbyTarget = null;
@@ -2252,6 +2849,7 @@
     if (k === "b") {
       activeEditorMode = activeEditorMode === "build" ? null : "build";
       renderHotbar();
+      if (activeEditorMode === "build") notify("🦺 EPIs vestidos (Capacete + Colete Refletivo)! Obra liberada.");
     }
     if (k === "m") {
       activeEditorMode = activeEditorMode === "furniture" ? null : "furniture";
@@ -2281,10 +2879,42 @@
   engine.runRenderLoop(() => {
     const delta = Math.min(engine.getDeltaTime() / 1000, 0.05);
     const isModalOpen = !document.getElementById("action-modal").classList.contains("hidden");
+    const nowSec = performance.now() / 1000;
 
+    // Física da Bola de Futebol na Arena Esportiva
+    if (ballVel.lengthSquared() > 0.001) {
+      soccerBall.position.addInPlace(ballVel.scale(delta));
+      ballVel.y -= 9.8 * delta;
+      if (soccerBall.position.y <= 0.23) {
+        soccerBall.position.y = 0.23;
+        ballVel.y = Math.abs(ballVel.y) * 0.45;
+        ballVel.x *= 0.88;
+        ballVel.z *= 0.88;
+      }
+      if (soccerBall.position.z > 9.1 && Math.abs(soccerBall.position.x - 34) < 1.5) {
+        sfx.success();
+        notify("⚽ GOOOL NA ARENA ESPORTIVA!");
+        ballVel = new BABYLON.Vector3(0, 0, -4);
+      }
+    } else if (started && Math.hypot(player.position.x - soccerBall.position.x, player.position.z - soccerBall.position.z) < 0.85) {
+      const pushDir = soccerBall.position.subtract(player.position);
+      pushDir.y = 0;
+      if (pushDir.lengthSquared() > 0.001) {
+        pushDir.normalize();
+        ballVel = new BABYLON.Vector3(pushDir.x * 7.5, 1.8, pushDir.z * 7.5);
+        sfx.kick();
+      }
+    }
+
+    // Sincronização visual de poses, props e EPIs dos colegas online
     remotePlayers.forEach((rp) => {
       rp.root.position = BABYLON.Vector3.Lerp(rp.root.position, rp.targetPos, 0.2);
       rp.root.rotation.y = rp.targetRot;
+      const act = (rp.data && rp.data.actionType) || "";
+      const carry = act.startsWith("carry_") ? act.replace("carry_", "") : "";
+      const cleanAct = act.startsWith("carry_") ? "" : act;
+      applyPoseAndPropsToAvatar(rp.avatar, cleanAct, nowSec, Boolean(rp.data && rp.data.moving), carry);
+
       if (rp.petMesh) {
         const petTarget = rp.root.position.add(new BABYLON.Vector3(-0.9, -1.0, -0.7));
         rp.petMesh.position = BABYLON.Vector3.Lerp(rp.petMesh.position, petTarget, 0.12);
@@ -2303,7 +2933,7 @@
           playerState.isSick = true;
           sfx.alert();
           updateHUD();
-          notify("🤧 Você atravessou a nuvem viral e pegou gripe! Vá à Farmácia comprar Antigripal.");
+          notify("🤧 Você atravessou a nuvem viral e pegou gripe! Vá à Unidade de Saúde (Vacina) ou Farmácia.");
         }
       }
 
@@ -2324,11 +2954,8 @@
     }
 
     if (started && activeJob) {
-      activeJob.elapsed += delta;
-      walkCycle += delta * 12;
-      localAvatar.rightArm.rotation.x = -1.1 + Math.sin(walkCycle) * 0.45;
-      localAvatar.leftArm.rotation.x = -0.9 + Math.cos(walkCycle) * 0.35;
-      broadcastMyPosition(false);
+      updateActiveJobAnimation(delta);
+      broadcastMyPosition(activeJob.type === "dog_walker" || activeJob.type === "market_carry_box");
 
       if (activeJob.elapsed >= activeJob.duration) {
         const fin = activeJob;
@@ -2360,19 +2987,10 @@
         player.moveWithCollisions(vel);
         player.position.y = 1.0;
         player.rotation.y = Math.atan2(move.x, move.z);
-
-        walkCycle += delta * (running ? 14 : 9);
-        const swing = Math.sin(walkCycle) * (weakState ? 0.25 : 0.65);
-        localAvatar.leftLeg.rotation.x = swing;
-        localAvatar.rightLeg.rotation.x = -swing;
-        localAvatar.leftArm.rotation.x = -swing * 0.8;
-        localAvatar.rightArm.rotation.x = swing * 0.8;
-      } else {
-        localAvatar.leftLeg.rotation.x *= 0.8;
-        localAvatar.rightLeg.rotation.x *= 0.8;
-        localAvatar.leftArm.rotation.x *= 0.8;
-        localAvatar.rightArm.rotation.x *= 0.8;
+        walkCycle += delta * (running ? 1.4 : 0.9);
       }
+
+      applyPoseAndPropsToAvatar(localAvatar, "", walkCycle, isMoving, shoppingCarryType);
 
       if (localPetMesh) {
         const petGoal = new BABYLON.Vector3(
