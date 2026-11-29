@@ -1,0 +1,208 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>VIDA NA TERRA | Simulador Educacional Multiplayer 3D</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <main id="game">
+    <canvas id="renderCanvas" aria-label="Mundo 3D VIDA NA TERRA"></canvas>
+
+    <!-- HUD Superior (Indicadores do Aluno + Ações Multiplayer) -->
+    <header id="hud" class="hud">
+      <div class="hud-profile">
+        <div class="profile-row">
+          <img id="hud-avatar-photo" src="" alt="" class="avatar-thumb hidden">
+          <div>
+            <strong id="hud-nome">Novo Habitante</strong>
+            <span id="hud-formacao">Formação: Estudante (Sem Diploma)</span>
+            <span id="hud-sala-badge" class="sala-badge">Sala: —</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="hud-stats">
+        <div class="stat-card">
+          <span class="stat-label">❤️ VIDA & SAÚDE</span>
+          <strong id="val-vida">80 / 100</strong>
+          <div class="progress-bar"><div id="bar-vida" style="width: 80%"></div></div>
+        </div>
+
+        <div class="stat-card">
+          <span class="stat-label">💵 DINHEIRO</span>
+          <strong id="val-dinheiro">R$ 1.000,00</strong>
+        </div>
+
+        <div class="stat-card">
+          <span class="stat-label">👕 ROUPA & PET</span>
+          <strong id="val-roupa">Boa (100%)</strong>
+          <small id="val-pet" class="stat-sub">🐾 Sem Pet</small>
+        </div>
+
+        <div class="stat-card">
+          <span class="stat-label">⚖️ EQUILÍBRIO</span>
+          <strong id="val-equilibrio">18%</strong>
+        </div>
+
+        <div class="stat-card highlight-card">
+          <span class="stat-label">🎓 NOTA (0–100)</span>
+          <strong id="val-nota">0 / 100</strong>
+          <small id="val-pontos" class="stat-sub">10 pts • Dia 1</small>
+        </div>
+
+        <div class="stat-card fps-card">
+          <span class="stat-label">🖥️ DESEMPENHO</span>
+          <strong id="fps">60 FPS</strong>
+        </div>
+      </div>
+
+      <div class="hud-actions">
+        <button id="btn-ranking" class="hud-btn">🏆 Ranking</button>
+        <button id="btn-social" class="hud-btn">🤝 Colegas / PIX</button>
+        <button id="btn-diploma-view" class="hud-btn hidden">🎓 Ver Diploma</button>
+        <button id="btn-sair-sala" class="hud-btn danger">🚪 Salas</button>
+      </div>
+    </header>
+
+    <!-- Chat Multiplayer Rápido com Balão 3D -->
+    <aside class="chat-panel">
+      <div class="chat-header">
+        <span>💬 Chat da Sala (<span id="online-count">1</span> online)</span>
+      </div>
+      <div id="chat-messages" class="chat-messages"></div>
+      <form id="chat-form" class="chat-form">
+        <input id="chat-input" type="text" maxlength="90" placeholder="Falar com a turma..." autocomplete="off">
+        <button type="submit">Enviar</button>
+      </form>
+    </aside>
+
+    <!-- Aviso de Interação ao Aproximar-se de Locais -->
+    <div id="interact-prompt" class="interact-prompt hidden">
+      Pressione <strong>[E]</strong> para interagir com <span id="interact-target">Local</span>
+    </div>
+
+    <!-- Controles Rápidos no Rodapé -->
+    <footer class="controls-bar">
+      <span><strong>WASD:</strong> Andar</span>
+      <span><strong>Shift:</strong> Correr</span>
+      <span><strong>E:</strong> Interagir</span>
+      <span><strong>B:</strong> Construir</span>
+      <span><strong>M:</strong> Móveis</span>
+      <span><strong>P:</strong> Pet</span>
+      <span><strong>Mouse:</strong> Câmera</span>
+    </footer>
+
+    <!-- Modal de Ações e Quizzes -->
+    <div id="action-modal" class="modal hidden" role="dialog" aria-modal="true">
+      <div class="modal-card">
+        <div class="modal-header">
+          <div>
+            <span id="modal-tag" class="modal-tag">LOCAL</span>
+            <h2 id="modal-title">Título do Local</h2>
+          </div>
+          <button id="modal-close" class="close-btn" aria-label="Fechar janela">✕</button>
+        </div>
+        <p id="modal-desc" class="modal-desc"></p>
+        <div id="modal-body" class="modal-body"></div>
+      </div>
+    </div>
+
+    <!-- Modal do Diploma Oficial Imprimível -->
+    <div id="diploma-modal" class="modal hidden" role="dialog" aria-modal="true">
+      <div class="diploma-card" id="diploma-printable">
+        <div class="diploma-border">
+          <span class="diploma-seal">🎓 CERTIFICADO OFICIAL DE GRADUAÇÃO</span>
+          <h1>DIPLOMA DE CIDADANIA & GESTÃO</h1>
+          <p class="diploma-text">Certificamos que</p>
+          <h2 id="diploma-student-name" class="diploma-name">Nome do Aluno</h2>
+          <p class="diploma-text">
+            concluiu com êxito as <strong>25 aulas presenciais</strong> e todas as avaliações de
+            Algoritmos, Educação Financeira, Saúde e Convivência Social na cidade virtual
+            <strong>VIDA NA TERRA</strong>.
+          </p>
+          <div class="diploma-meta">
+            <div><span>Turma / Sala</span><strong id="diploma-room">—</strong></div>
+            <div><span>Data de Conclusão</span><strong id="diploma-date">—</strong></div>
+            <div><span>Nota Atual</span><strong id="diploma-grade">0 / 100</strong></div>
+          </div>
+          <div class="diploma-sign">
+            <div>___________________________<br><small>Direção • Escola Municipal Vida na Terra</small></div>
+            <div>___________________________<br><small>Coordenação Pedagógica</small></div>
+          </div>
+        </div>
+        <div class="diploma-actions no-print">
+          <button id="btn-print-diploma" class="primary-btn">🖨️ Imprimir / Salvar PDF</button>
+          <button id="btn-close-diploma" class="secondary-btn">Continuar na Cidade</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Tela Inicial: Login Google, Escolha de Avatar (3M/3H) e Lobby de Salas -->
+    <div id="welcome" class="welcome-overlay">
+      <div class="welcome-card">
+        <span class="welcome-badge">SIMULADOR EDUCACIONAL MULTIPLAYER 3D • 3 AULAS</span>
+        <h1>VIDA NA TERRA</h1>
+        <p>Construa sua história em turma: estude até conquistar seu Diploma, trabalhe, cuide da saúde, adote um pet, negocie com colegas e construa sua casa própria.</p>
+
+        <!-- Passo 1: Login Google -->
+        <div id="auth-step" class="welcome-form">
+          <button id="google-login-btn" type="button" class="google-btn">
+            <span class="g-icon">G</span> Entrar com Conta Google
+          </button>
+          <small class="hint-text">Seu progresso, terreno, pet e nota (0–100) ficam salvos para as 3 aulas.</small>
+        </div>
+
+        <!-- Passo 2: Avatar (3 Mulheres + 3 Homens) & Salas Persistentes -->
+        <div id="lobby-step" class="lobby-step hidden">
+          <div class="logged-user-bar">
+            <img id="lobby-user-photo" src="" alt="" class="avatar-thumb">
+            <div>
+              <strong id="lobby-user-name">Aluno</strong>
+              <small id="lobby-user-email">email@escola.com</small>
+            </div>
+            <button id="logout-btn" type="button" class="mini-btn">Sair</button>
+          </div>
+
+          <div class="avatar-picker-section">
+            <label>Escolha seu Avatar (3 Femininos • 3 Masculinos):</label>
+            <div id="avatar-grid" class="avatar-grid"></div>
+          </div>
+
+          <div class="rooms-section">
+            <div class="rooms-header">
+              <label>Salas Persistentes da Turma (3 Aulas):</label>
+              <button id="refresh-rooms-btn" type="button" class="mini-btn">↻ Atualizar</button>
+            </div>
+            <div id="rooms-list" class="rooms-list">
+              <div class="empty-rooms">Carregando salas...</div>
+            </div>
+
+            <div class="create-room-box">
+              <input id="new-room-name" type="text" maxlength="32" placeholder="Nome da sala (ex: Turma 9A)">
+              <input id="new-room-pass" type="text" maxlength="16" placeholder="Senha opcional">
+              <button id="create-room-btn" type="button" class="primary-btn">+ Criar & Entrar</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="welcome-footer">
+          <a href="professor.html" target="_blank" rel="noopener">🎓 Acesso ao Painel Avaliativo do Professor (0–100)</a>
+        </div>
+      </div>
+    </div>
+
+    <!-- Notificações Flutuantes -->
+    <div id="message" class="message" role="status"></div>
+  </main>
+
+  <!-- Motor 3D + Firebase Auth, Firestore e Realtime Database -->
+  <script src="https://cdn.babylonjs.com/babylon.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-database-compat.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
