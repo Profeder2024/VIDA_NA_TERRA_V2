@@ -81,7 +81,8 @@
     initialEconPoints: 10,
     worldLimit: 72,
     requiredSchoolDays: 25,
-    targetSurvivedDays: 12
+    targetSurvivedDays: 12,
+    maxWorkShiftsPerDay: 3
   };
 
   const MATERIALS_CATALOG = {
@@ -121,26 +122,26 @@
 
   const BUILDINGS = [
     { id: "escola", name: "ESCOLA ESTADUAL PÉROLA", tag: "1 AULA/DIA, DIPLOMA & DOCÊNCIA", x: -16, z: -15, width: 11, depth: 8, height: 5.5, color: "#e6b84c", roofColor: "#2b3a42", description: "Assista a 1 aula por ciclo Dia/Noite para somar 25 presenças e conquistar seu Diploma Oficial, ou trabalhe como Professor(a)!" },
-    { id: "mercado", name: "SUPERMERCADO CENTRAL", tag: "CAIXA, ESTOQUE & CARRINHO", x: 16, z: -15, width: 11, depth: 8, height: 4.5, color: "#d96b43", roofColor: "#334155", description: "Compre com carrinho ou sacola, trabalhe carregando caixas de estoque ou opere a caixa registradora (1 turno/dia)!" },
+    { id: "mercado", name: "SUPERMERCADO CENTRAL", tag: "CAIXA, ESTOQUE & CARRINHO", x: 16, z: -15, width: 11, depth: 8, height: 4.5, color: "#d96b43", roofColor: "#334155", description: "Compre com carrinho ou sacola, trabalhe carregando caixas de estoque ou opere a caixa registradora (até 3 empregos diferentes/dia)!" },
     { id: "restaurante", name: "RESTAURANTE & ÁGUA", tag: "ALIMENTAÇÃO & HIDRATAÇÃO", x: 16, z: 2, width: 9, depth: 7, height: 4.6, color: "#ea580c", roofColor: "#431407", description: "Sente-se à mesa do restaurante para fazer sua refeição completa e beber água mineral diariamente!" },
-    { id: "farmacia", name: "FARMÁCIA & DROGARIA", tag: "SAÚDE, ANTIGRIPAL & VACINA", x: 5, z: 16, width: 8, depth: 7, height: 4.8, color: "#10b981", roofColor: "#064e3b", description: "Compre antigripal, máscara, tome injeção imunizante ou trabalhe no balcão (1 turno/dia)!" },
-    { id: "roupas", name: "LOJA DE ROUPAS & ESTILO", tag: "MODA, REPARO & EMPREGO", x: -5, z: 16, width: 8, depth: 7, height: 4.8, color: "#ec4899", roofColor: "#831843", description: "Renove roupas velhas/rasgadas, compre trajes executivos ou trabalhe na loja (1 turno/dia)!" },
-    { id: "petshop", name: "PET SHOP & PASSEADOR", tag: "ADOÇÃO & PASSEIO COM CÃES", x: 26, z: 14, width: 8, depth: 7, height: 4.6, color: "#f97316", roofColor: "#7c2d12", description: "Adote um pet 3D ou trabalhe como Passeador(a) de Cães levando o cãozinho na guia pela praça (1 turno/dia)!" },
+    { id: "farmacia", name: "FARMÁCIA & DROGARIA", tag: "SAÚDE, ANTIGRIPAL & VACINA", x: 5, z: 16, width: 8, depth: 7, height: 4.8, color: "#10b981", roofColor: "#064e3b", description: "Compre antigripal, máscara, tome injeção imunizante ou trabalhe no balcão!" },
+    { id: "roupas", name: "LOJA DE ROUPAS & ESTILO", tag: "MODA, REPARO & EMPREGO", x: -5, z: 16, width: 8, depth: 7, height: 4.8, color: "#ec4899", roofColor: "#831843", description: "Renove roupas velhas/rasgadas, compre trajes executivos ou trabalhe na loja!" },
+    { id: "petshop", name: "PET SHOP & PASSEADOR", tag: "ADOÇÃO & PASSEIO COM CÃES", x: 26, z: 14, width: 8, depth: 7, height: 4.6, color: "#f97316", roofColor: "#7c2d12", description: "Adote um pet 3D ou trabalhe como Passeador(a) de Cães levando o cãozinho na guia pela praça!" },
     { id: "construtora", name: "CONSTRUTORA & ENGENHARIA", tag: "PROFISSÃO CONSTRUTOR & EPIs", x: 34, z: -6, width: 10, depth: 7, height: 5.2, color: "#eab308", roofColor: "#422006", description: "Registre-se como Construtor(a) Civil (com uso obrigatório de EPIs na obra) ou trabalhe em obras públicas!" },
     { id: "deposito", name: "DEPÓSITO & CONSTRUÇÃO", tag: "MATERIAIS DE OBRA (INV. 1)", x: 34, z: -18, width: 11, depth: 8, height: 4.8, color: "#f59e0b", roofColor: "#1e293b", description: "Compre tijolos, telhas, portas, janelas, cercas de segurança e tintas para sua casa." },
-    { id: "moveis", name: "LOJA DE MÓVEIS & LAR", tag: "EMPREGO & MÓVEIS (INV. 2)", x: 34, z: -32, width: 11, depth: 8, height: 5.0, color: "#9333ea", roofColor: "#3b0764", description: "Trabalhe carregando móveis (1 turno/dia) ou compre cama, sofá, geladeira e TV!" },
+    { id: "moveis", name: "LOJA DE MÓVEIS & LAR", tag: "EMPREGO & MÓVEIS (INV. 2)", x: 34, z: -32, width: 11, depth: 8, height: 5.0, color: "#9333ea", roofColor: "#3b0764", description: "Trabalhe carregando móveis ou compre cama, sofá, geladeira e TV!" },
     { id: "carros", name: "CONCESSIONÁRIA & AUTO", tag: "3 CARROS EM EXPOSIÇÃO & VENDAS", x: -34, z: -34, width: 12, depth: 8, height: 5.2, color: "#dc2626", roofColor: "#450a0a", description: "Lave os 3 carros em exposição, venda veículos (com Diploma) ou compre seu carro próprio!" },
-    { id: "fabrica", name: "FÁBRICA DE ELETRÔNICOS", tag: "INDÚSTRIA & BANCADAS (3 VAGAS)", x: -34, z: -18, width: 12, depth: 9, height: 6.0, color: "#475569", roofColor: "#0f172a", description: "Opere a bancada eletrônica da linha de montagem com 3 postos de trabalho simultâneos (1 turno/dia)." },
-    { id: "oficina", name: "OFICINA MECÂNICA", tag: "TROCA DE PNEU NO CARRO (2 VAGAS)", x: 16, z: -32, width: 11, depth: 8, height: 4.8, color: "#0284c7", roofColor: "#0f172a", description: "Trabalhe como mecânico(a) trocando os pneus do carro no box com chave de roda (1 turno/dia)." },
+    { id: "fabrica", name: "FÁBRICA DE ELETRÔNICOS", tag: "INDÚSTRIA & BANCADAS (3 VAGAS)", x: -34, z: -18, width: 12, depth: 9, height: 6.0, color: "#475569", roofColor: "#0f172a", description: "Opere a bancada eletrônica da linha de montagem com 3 postos de trabalho simultâneos." },
+    { id: "oficina", name: "OFICINA MECÂNICA", tag: "TROCA DE PNEU NO CARRO (2 VAGAS)", x: 16, z: -32, width: 11, depth: 8, height: 4.8, color: "#0284c7", roofColor: "#0f172a", description: "Trabalhe como mecânico(a) trocando os pneus do carro no box com chave de roda." },
     { id: "hotel", name: "HOTEL & POUSADA", tag: "HOSPEDAGEM, CAMA & REFEIÇÃO", x: -16, z: -32, width: 10, depth: 8, height: 6.2, color: "#8b5cf6", roofColor: "#1e1b4b", description: "Deite-se na cama do Hotel para dormir protegido do ladrão noturno e amanhecer no próximo dia!" },
     { id: "banco", name: "BANCO & SEGURANÇA", tag: "POUPANÇA, CAIXA & VIGILÂNCIA", x: 34, z: 25, width: 11, depth: 8, height: 5.8, color: "#0f766e", roofColor: "#134e4a", description: "Guarde dinheiro na Poupança (+3%/dia), trabalhe nos guichês ou atue como Segurança Patrimonial!" },
-    { id: "escritorio", name: "ESCRITÓRIO ADMINISTRATIVO", tag: "GESTÃO & CONTABILIDADE (2 VAGAS)", x: -34, z: 18, width: 11, depth: 8, height: 5.6, color: "#334155", roofColor: "#0f172a", description: "Sente-se na mesa para digitar no computador e carimbar documentos (1 turno/dia)!" },
+    { id: "escritorio", name: "ESCRITÓRIO ADMINISTRATIVO", tag: "GESTÃO & CONTABILIDADE (2 VAGAS)", x: -34, z: 18, width: 11, depth: 8, height: 5.6, color: "#334155", roofColor: "#0f172a", description: "Sente-se na mesa para digitar no computador e carimbar documentos!" },
     { id: "cultura", name: "CENTRO CULTURAL & MÚSICA", tag: "ARTE, VIOLÃO & PALCO", x: 0, z: 26, width: 11, depth: 7, height: 5.2, color: "#db2777", roofColor: "#831843", description: "Suba ao palco cultural para tocar violão e celebrar a cultura comunitária." },
-    { id: "prefeitura", name: "PREFEITURA MUNICIPAL", tag: "AUXILIAR ADM., SEGURANÇA & CESTA", x: -17, z: 16, width: 10, depth: 8, height: 6, color: "#5b8fb9", roofColor: "#1e293b", description: "Trabalhe como Auxiliar Administrativo, Segurança Municipal (1 turno/dia) ou solicite Cesta Básica de emergência!" },
+    { id: "prefeitura", name: "PREFEITURA MUNICIPAL", tag: "AUXILIAR ADM., SEGURANÇA & CESTA", x: -17, z: 16, width: 10, depth: 8, height: 6, color: "#5b8fb9", roofColor: "#1e293b", description: "Trabalhe como Auxiliar Administrativo, Segurança Municipal ou solicite Cesta Básica de emergência!" },
     { id: "hospital", name: "UNIDADE DE SAÚDE", tag: "SAÚDE, INJEÇÃO & EMERGÊNCIA", x: 17, z: 25, width: 10, depth: 8, height: 5, color: "#e2e8f0", roofColor: "#b91c1c", description: "Check-up gratuito, aplicação de Injeção/Vacina imunizante ou atendimento de emergência." },
     { id: "igreja", name: "IGREJA & AÇÃO SOCIAL", tag: "FÉ, VALORES & CONVIVÊNCIA", x: -34, z: 2, width: 8, depth: 11, height: 6.5, color: "#f8fafc", roofColor: "#7c2d12", description: "Espaço voluntário de espiritualidade, oração, reflexão e solidariedade comunitária." },
     { id: "esporte", name: "ARENA ESPORTE & LAZER", tag: "ESPORTE & FUTEBOL", x: 34, z: 5, width: 10, depth: 10, height: 0.12, isFlatArena: true, color: "#16a34a", roofColor: "#15803d", description: "Entre em campo livremente para chutar a bola no gol e recuperar sua disposição física!" },
-    { id: "fazenda", name: "FAZENDA & AGRICULTURA", tag: "GRANDE LAVOURA & HORTALIÇAS (3 VAGAS)", x: 0, z: -32, width: 10, depth: 7, height: 5.0, color: "#b91c1c", roofColor: "#fefce8", description: "Trabalhe capinando com enxada na grande lavoura (1 turno/dia) ou agache-se para colher hortaliças frescas." }
+    { id: "fazenda", name: "FAZENDA & AGRICULTURA", tag: "GRANDE LAVOURA & HORTALIÇAS (3 VAGAS)", x: 0, z: -32, width: 10, depth: 7, height: 5.0, color: "#b91c1c", roofColor: "#fefce8", description: "Trabalhe capinando com enxada na grande lavoura ou agache-se para colher hortaliças frescas." }
   ];
 
   const FOUNTAIN_DRINKER = {
@@ -296,7 +297,8 @@
     faintCount: 0,
     dayCount: 1,
     lastSchoolDay: 0,
-    lastWorkDay: 0,
+    workShiftsDay: 1,
+    workedJobsToday: [],
     sessionsAttended: 1,
     life: GAME_CONFIG.initialLife,
     econPoints: GAME_CONFIG.initialEconPoints,
@@ -310,6 +312,17 @@
     completedMissions: [],
     finalGrade: 0
   };
+
+  function getWorkedJobsToday() {
+    if (playerState.workShiftsDay !== playerState.dayCount) {
+      playerState.workShiftsDay = playerState.dayCount;
+      playerState.workedJobsToday = [];
+    }
+    if (!Array.isArray(playerState.workedJobsToday)) {
+      playerState.workedJobsToday = [];
+    }
+    return playerState.workedJobsToday;
+  }
 
   let roomWorldState = {
     lots: {},
@@ -407,13 +420,13 @@
     padding: 9px 14px; border-radius: 12px; color: #f8fafc;
     font-family: Inter, sans-serif; font-size: 12px; font-weight: 600;
     display: flex; flex-direction: column; gap: 4px; backdrop-filter: blur(8px);
-    box-shadow: 0 8px 20px rgba(0,0,0,0.3); max-width: 295px;
+    box-shadow: 0 8px 20px rgba(0,0,0,0.3); max-width: 310px;
   `;
   statusStrip.innerHTML = `
     <div style="display:flex;align-items:center;gap:8px;font-weight:700;">
       <span id="time-icon">☀️</span><span id="time-clock">Dia 1 • 08:00</span>
     </div>
-    <div id="hud-school-freq" style="color:#93c5fd;">🎓 Aula hoje: ⏳ (0/25) | Trab. hoje: ⏳</div>
+    <div id="hud-school-freq" style="color:#93c5fd;">🎓 Aula: ⏳ (0/25) | Empregos: 0/3</div>
     <div id="hud-bank-info" style="color:#6ee7b7;">🏦 Poupança: R$ 0,00</div>
     <div id="hud-meal-reminder" style="color:#fbbf24;">🍽️ Comida & Água: Pendente</div>
     <div id="hud-virus-alert" style="color:#f472b6;display:none;">🦠 Alerta Viral na Cidade!</div>
@@ -470,11 +483,11 @@
     const freqEl = document.getElementById("hud-school-freq");
     if (freqEl) {
       const aulaHoje = playerState.lastSchoolDay >= playerState.dayCount ? "✅" : "⏳";
-      const trabHoje = playerState.lastWorkDay >= playerState.dayCount ? "✅" : "⏳";
+      const trabHoje = getWorkedJobsToday().length;
       freqEl.style.color = playerState.hasDiploma ? "#4ade80" : "#93c5fd";
       freqEl.textContent = playerState.hasDiploma
-        ? `🎓 Diploma Oficial! | Trab. hoje: ${trabHoje}`
-        : `🎓 Aula hoje: ${aulaHoje} (${playerState.schoolAttendance}/25) | Trab: ${trabHoje}`;
+        ? `🎓 Diploma Oficial! | Empregos: ${trabHoje}/${GAME_CONFIG.maxWorkShiftsPerDay}`
+        : `🎓 Aula: ${aulaHoje} (${playerState.schoolAttendance}/25) | Empregos: ${trabHoje}/${GAME_CONFIG.maxWorkShiftsPerDay}`;
     }
 
     const bankEl = document.getElementById("hud-bank-info");
@@ -739,7 +752,7 @@
     bulb.position.set(bInfo.x * 1.42, 4.25, bInfo.z * 1.42); bulb.material = lampBulbMat;
   });
 
-  // PRÉDIOS DA CIDADE
+  // PRÉDIOS DA CIDADE (INCLUINDO CRUZ E PLACA DA IGREJA VOLTADAS PARA A PRAÇA)
   const windowMat = new BABYLON.StandardMaterial("winMat", scene);
   windowMat.diffuseColor = BABYLON.Color3.FromHexString("#bae6fd");
   windowMat.emissiveColor = new BABYLON.Color3(0.15, 0.28, 0.38);
@@ -757,25 +770,62 @@
       roof.position.set(b.x, b.height + 0.2, b.z);
       roof.material = makeMat(`${b.id}-roofMat`, b.roofColor);
 
-      const facingCenter = b.z > 0 ? -1 : 1;
-      const frontZ = b.z + facingCenter * (b.depth / 2 + 0.07);
+      if (b.id === "igreja") {
+        // Fachada Leste voltada diretamente para a Praça (x = -34 + 4 = -30, olhando para +X)
+        const eastFaceX = b.x + (b.width / 2) + 0.08;
 
-      const door = BABYLON.MeshBuilder.CreateBox(`${b.id}-door`, { width: 1.7, height: 2.4, depth: 0.14 }, scene);
-      door.position.set(b.x, 1.2, frontZ);
-      door.material = makeMat(`${b.id}-doorMat`, "#1e293b");
+        const door = BABYLON.MeshBuilder.CreateBox("igreja-door", { width: 0.14, height: 2.5, depth: 1.8 }, scene);
+        door.position.set(eastFaceX, 1.25, b.z);
+        door.material = makeMat("igreja-doorMat", "#451a03");
 
-      [-b.width * 0.28, b.width * 0.28].forEach((offsetX, wIdx) => {
-        const win = BABYLON.MeshBuilder.CreateBox(`${b.id}-win-${wIdx}`, { width: 1.5, height: 1.3, depth: 0.12 }, scene);
-        win.position.set(b.x + offsetX, 2.2, frontZ);
-        win.material = windowMat;
-      });
+        [-3.0, 3.0].forEach((offsetZ, wIdx) => {
+          const win = BABYLON.MeshBuilder.CreateBox(`igreja-win-${wIdx}`, { width: 0.12, height: 1.6, depth: 1.2 }, scene);
+          win.position.set(eastFaceX, 2.3, b.z + offsetZ);
+          win.material = windowMat;
+        });
 
-      const sign = BABYLON.MeshBuilder.CreateBox(`${b.id}-sign`, { width: Math.min(b.width * 0.88, 6.2), height: 0.9, depth: 0.14 }, scene);
-      sign.position.set(b.x, Math.min(b.height - 0.75, 4.1), frontZ);
-      if (facingCenter > 0) sign.rotation.y = Math.PI;
-      const signMat = new BABYLON.StandardMaterial(`${b.id}-signMat`, scene);
-      signMat.diffuseTexture = createSignTexture(b.name);
-      sign.material = signMat;
+        // Placa "IGREJA & AÇÃO SOCIAL" voltada para a Praça (+X) com texto legível
+        const sign = BABYLON.MeshBuilder.CreateBox("igreja-sign", { width: 5.8, height: 0.95, depth: 0.14 }, scene);
+        sign.position.set(eastFaceX + 0.05, 4.3, b.z);
+        sign.rotation.y = -Math.PI / 2;
+        const signMat = new BABYLON.StandardMaterial("igreja-signMat", scene);
+        signMat.diffuseTexture = createSignTexture("IGREJA");
+        sign.material = signMat;
+
+        // Cruz 3D dourada no topo da fachada voltada para a Praça (+X)
+        const crossGroup = new BABYLON.TransformNode("igreja-cross", scene);
+        crossGroup.position.set(eastFaceX - 0.1, b.height + 1.5, b.z);
+        const crossMat = makeMat("crossGoldMat", "#eab308", "#ffffff");
+
+        const crossVertical = BABYLON.MeshBuilder.CreateBox("crossV", { width: 0.22, height: 2.3, depth: 0.22 }, scene);
+        crossVertical.parent = crossGroup;
+        crossVertical.material = crossMat;
+
+        const crossHorizontal = BABYLON.MeshBuilder.CreateBox("crossH", { width: 0.22, height: 0.22, depth: 1.4 }, scene);
+        crossHorizontal.parent = crossGroup;
+        crossHorizontal.position.y = 0.45;
+        crossHorizontal.material = crossMat;
+      } else {
+        const facingCenter = b.z > 0 ? -1 : 1;
+        const frontZ = b.z + facingCenter * (b.depth / 2 + 0.07);
+
+        const door = BABYLON.MeshBuilder.CreateBox(`${b.id}-door`, { width: 1.7, height: 2.4, depth: 0.14 }, scene);
+        door.position.set(b.x, 1.2, frontZ);
+        door.material = makeMat(`${b.id}-doorMat`, "#1e293b");
+
+        [-b.width * 0.28, b.width * 0.28].forEach((offsetX, wIdx) => {
+          const win = BABYLON.MeshBuilder.CreateBox(`${b.id}-win-${wIdx}`, { width: 1.5, height: 1.3, depth: 0.12 }, scene);
+          win.position.set(b.x + offsetX, 2.2, frontZ);
+          win.material = windowMat;
+        });
+
+        const sign = BABYLON.MeshBuilder.CreateBox(`${b.id}-sign`, { width: Math.min(b.width * 0.88, 6.2), height: 0.9, depth: 0.14 }, scene);
+        sign.position.set(b.x, Math.min(b.height - 0.75, 4.1), frontZ);
+        if (facingCenter > 0) sign.rotation.y = Math.PI;
+        const signMat = new BABYLON.StandardMaterial(`${b.id}-signMat`, scene);
+        signMat.diffuseTexture = createSignTexture(b.name);
+        sign.material = signMat;
+      }
     }
   });
 
@@ -1794,10 +1844,15 @@
     if (startMsg) notify(startMsg);
   }
 
-  async function tryLockAndStartWork({ stationId, stationLabel, type, targetPos, faceAngle, duration = 4.0, requiresFormalClothes = false, requiresDiploma = false, startMsg, onComplete }) {
-    if (playerState.lastWorkDay >= playerState.dayCount) {
+  async function tryLockAndStartWork({ jobTypeId, stationId, stationLabel, type, targetPos, faceAngle, duration = 12.6, requiresFormalClothes = false, requiresDiploma = false, startMsg, onComplete }) {
+    const workedToday = getWorkedJobsToday();
+    if (workedToday.length >= GAME_CONFIG.maxWorkShiftsPerDay) {
       sfx.alert();
-      return notify(`⚠️ Você já cumpriu seu turno de trabalho do Dia ${playerState.dayCount}! Aguarde amanhecer o Dia ${playerState.dayCount + 1}.`);
+      return notify(`⚠️ Você já trabalhou em ${GAME_CONFIG.maxWorkShiftsPerDay} empregos no Dia ${playerState.dayCount}! Aguarde amanhecer o Dia ${playerState.dayCount + 1}.`);
+    }
+    if (workedToday.includes(jobTypeId)) {
+      sfx.alert();
+      return notify(`⚠️ Você já trabalhou neste emprego hoje! Escolha outro entre os ${GAME_CONFIG.maxWorkShiftsPerDay} empregos do período.`);
     }
     if (playerState.life < 20 || playerState.isWeak) {
       sfx.alert();
@@ -1813,7 +1868,7 @@
     }
 
     const existing = roomWorldState.stations[stationId];
-    if (existing && existing.uid !== playerState.uid && (Date.now() - existing.ts) < 12000) {
+    if (existing && existing.uid !== playerState.uid && (Date.now() - existing.ts) < 25000) {
       sfx.alert();
       return notify(`⚠️ O posto "${stationLabel}" está ocupado por ${existing.name} no momento!`);
     }
@@ -1925,13 +1980,15 @@
 
   function onNewDayStarts() {
     playerState.dayCount = (playerState.dayCount || 1) + 1;
+    playerState.workShiftsDay = playerState.dayCount;
+    playerState.workedJobsToday = [];
 
     if (!playerState.ateToday || !playerState.drankToday) {
       playerState.isWeak = true;
       modifyStats({ life: -15 });
-      notify(`🌅 Dia ${playerState.dayCount} começou, mas você não comeu/bebeu ontem (-15 VIDA)! Aula e Trabalho diários liberados.`);
+      notify(`🌅 Dia ${playerState.dayCount} começou, mas você não comeu/bebeu ontem (-15 VIDA)! Aula e 3 empregos liberados.`);
     } else {
-      notify(`🌅 Amanheceu o Dia ${playerState.dayCount}! Sua aula diária e seu turno de trabalho foram liberados.`);
+      notify(`🌅 Amanheceu o Dia ${playerState.dayCount}! Sua aula diária e seus 3 empregos do período foram liberados.`);
     }
     playerState.ateToday = false;
     playerState.drankToday = false;
@@ -2042,40 +2099,57 @@
   }
 
   function renderStationWorkButtons(body, baseId, roleTitle, posList, rewardMoney, rewardPts, clothesWear, opts = {}) {
-    const jaTrabalhouHoje = playerState.lastWorkDay >= playerState.dayCount;
+    const workedToday = getWorkedJobsToday();
+    const turnosHoje = workedToday.length;
+    const jaFezEsteEmpregoHoje = workedToday.includes(baseId);
+    const atingiuLimiteDiario = turnosHoje >= GAME_CONFIG.maxWorkShiftsPerDay;
+    const baseDuration = opts.duration || 4.2;
+    const tripledDuration = Math.round(baseDuration * 3 * 10) / 10;
 
     posList.forEach((pos, idx) => {
       const sid = `${baseId}_${idx}`;
       const occ = roomWorldState.stations[sid];
-      const isBusy = occ && occ.uid !== playerState.uid && (Date.now() - occ.ts) < 12000;
-      const locked = isBusy || jaTrabalhouHoje;
+      const isBusy = occ && occ.uid !== playerState.uid && (Date.now() - occ.ts) < 25000;
+      const locked = isBusy || atingiuLimiteDiario || jaFezEsteEmpregoHoje;
+
+      let subText = `Turno longo de ${tripledDuration.toFixed(0)}s • Restam ${GAME_CONFIG.maxWorkShiftsPerDay - turnosHoje} emprego(s) hoje`;
+      let badgeText = `+R$ ${rewardMoney} | +${rewardPts} pts`;
+
+      if (jaFezEsteEmpregoHoje) {
+        subText = `Você já cumpriu este emprego hoje (escolha outro diferente!)`;
+        badgeText = "CONCLUÍDO HOJE";
+      } else if (atingiuLimiteDiario) {
+        subText = `Limite de ${GAME_CONFIG.maxWorkShiftsPerDay} empregos no Dia ${playerState.dayCount} atingido`;
+        badgeText = `${turnosHoje}/${GAME_CONFIG.maxWorkShiftsPerDay} HOJE`;
+      } else if (isBusy) {
+        subText = `Ocupado agora por ${occ.name}`;
+        badgeText = `OCUPADO (${occ.name.split(" ")[0]})`;
+      }
 
       addActionBtn(
         body,
         `${roleTitle} — Vaga #${idx + 1}`,
-        jaTrabalhouHoje
-          ? `Limite de 1 turno por ciclo Dia/Noite atingido (volte no Dia ${playerState.dayCount + 1})`
-          : (isBusy ? `Ocupado agora por ${occ.name}` : "Posto livre! Clique para iniciar seu turno diário"),
-        jaTrabalhouHoje
-          ? "1/1 HOJE"
-          : (isBusy ? `OCUPADO (${occ.name.split(" ")[0]})` : `+R$ ${rewardMoney} | +${rewardPts} pts`),
+        subText,
+        badgeText,
         () => {
           tryLockAndStartWork({
+            jobTypeId: baseId,
             stationId: sid,
             stationLabel: `${roleTitle} #${idx + 1}`,
             type: opts.animType || "work",
             targetPos: pos,
             faceAngle: typeof pos.faceAngle === "number" ? pos.faceAngle : (opts.faceAngle || 0),
-            duration: opts.duration || 4.2,
+            duration: tripledDuration,
             requiresFormalClothes: Boolean(opts.formal),
             requiresDiploma: Boolean(opts.diploma),
-            startMsg: `💼 Trabalhando em ${roleTitle} (Vaga #${idx + 1})...`,
+            startMsg: `💼 Trabalhando em ${roleTitle} (Vaga #${idx + 1}) — Emprego ${turnosHoje + 1}/${GAME_CONFIG.maxWorkShiftsPerDay} (${tripledDuration.toFixed(0)}s)...`,
             onComplete: () => {
-              playerState.lastWorkDay = playerState.dayCount;
+              const list = getWorkedJobsToday();
+              if (!list.includes(baseId)) list.push(baseId);
               playerState.clothesDurability = Math.max(0, playerState.clothesDurability - clothesWear);
               modifyStats({ money: rewardMoney, econPoints: rewardPts, life: opts.lifeCost || -10 });
               sfx.coin();
-              notify(`💵 Turno do Dia ${playerState.dayCount} concluído: +R$ ${rewardMoney},00 e +${rewardPts} pts!`);
+              notify(`💵 Emprego ${list.length}/${GAME_CONFIG.maxWorkShiftsPerDay} do Dia ${playerState.dayCount} concluído: +R$ ${rewardMoney},00 e +${rewardPts} pts!`);
             }
           });
         },
