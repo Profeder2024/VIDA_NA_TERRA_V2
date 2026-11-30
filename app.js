@@ -129,9 +129,9 @@
     { id: "construtora", name: "CONSTRUTORA & ENGENHARIA", tag: "PROFISSÃO CONSTRUTOR & EPIs", x: 34, z: -6, width: 10, depth: 7, height: 5.2, color: "#eab308", roofColor: "#422006", description: "Registre-se como Construtor(a) Civil (com uso obrigatório de EPIs na obra) ou trabalhe em obras públicas!" },
     { id: "deposito", name: "DEPÓSITO & CONSTRUÇÃO", tag: "MATERIAIS DE OBRA (INV. 1)", x: 34, z: -18, width: 11, depth: 8, height: 4.8, color: "#f59e0b", roofColor: "#1e293b", description: "Compre tijolos, telhas, portas, janelas, cercas de segurança e tintas para sua casa." },
     { id: "moveis", name: "LOJA DE MÓVEIS & LAR", tag: "EMPREGO & MÓVEIS (INV. 2)", x: 34, z: -32, width: 11, depth: 8, height: 5.0, color: "#9333ea", roofColor: "#3b0764", description: "Trabalhe carregando móveis (2 vagas) ou compre cama, sofá, geladeira e TV!" },
-    { id: "carros", name: "CONCESSIONÁRIA & AUTO", tag: "EMPREGO & VEÍCULOS", x: -34, z: -34, width: 12, depth: 8, height: 5.2, color: "#dc2626", roofColor: "#450a0a", description: "Lave carros (2 vagas), venda veículos (2 vagas com Diploma) ou compre seu carro!" },
+    { id: "carros", name: "CONCESSIONÁRIA & AUTO", tag: "3 CARROS EM EXPOSIÇÃO & VENDAS", x: -34, z: -34, width: 12, depth: 8, height: 5.2, color: "#dc2626", roofColor: "#450a0a", description: "Lave os 3 carros em exposição, venda veículos (2 vagas com Diploma) ou compre seu carro próprio!" },
     { id: "fabrica", name: "FÁBRICA DE ELETRÔNICOS", tag: "INDÚSTRIA & BANCADAS (3 VAGAS)", x: -34, z: -18, width: 12, depth: 9, height: 6.0, color: "#475569", roofColor: "#0f172a", description: "Opere a bancada eletrônica da linha de montagem com 3 postos de trabalho simultâneos." },
-    { id: "oficina", name: "OFICINA MECÂNICA", tag: "SERVIÇOS AUTOMOTIVOS (2 VAGAS)", x: 16, z: -32, width: 11, depth: 8, height: 4.8, color: "#0284c7", roofColor: "#0f172a", description: "Trabalhe como mecânico(a) trocando pneus e usando chave de roda (2 vagas disponíveis)." },
+    { id: "oficina", name: "OFICINA MECÂNICA", tag: "TROCA DE PNEU NO CARRO (2 VAGAS)", x: 16, z: -32, width: 11, depth: 8, height: 4.8, color: "#0284c7", roofColor: "#0f172a", description: "Trabalhe como mecânico(a) trocando os pneus do carro no box com chave de roda (2 vagas disponíveis)." },
     { id: "hotel", name: "HOTEL & POUSADA", tag: "HOSPEDAGEM, CAMA & REFEIÇÃO", x: -16, z: -32, width: 10, depth: 8, height: 6.2, color: "#8b5cf6", roofColor: "#1e1b4b", description: "Deite-se na cama do Hotel para dormir protegido do ladrão noturno!" },
     { id: "banco", name: "BANCO & SEGURANÇA", tag: "POUPANÇA, CAIXA & VIGILÂNCIA", x: 34, z: 25, width: 11, depth: 8, height: 5.8, color: "#0f766e", roofColor: "#134e4a", description: "Guarde dinheiro na Poupança (+3%/dia), trabalhe nos guichês ou atue como Segurança Patrimonial!" },
     { id: "escritorio", name: "ESCRITÓRIO ADMINISTRATIVO", tag: "GESTÃO & CONTABILIDADE (2 VAGAS)", x: -34, z: 18, width: 11, depth: 8, height: 5.6, color: "#334155", roofColor: "#0f172a", description: "Sente-se na mesa para digitar no computador e carimbar documentos em 2 postos simultâneos!" },
@@ -140,7 +140,7 @@
     { id: "hospital", name: "UNIDADE DE SAÚDE", tag: "SAÚDE, INJEÇÃO & EMERGÊNCIA", x: 17, z: 25, width: 10, depth: 8, height: 5, color: "#e2e8f0", roofColor: "#b91c1c", description: "Check-up gratuito, aplicação de Injeção/Vacina imunizante ou atendimento de emergência." },
     { id: "igreja", name: "IGREJA & AÇÃO SOCIAL", tag: "FÉ, VALORES & CONVIVÊNCIA", x: -34, z: 2, width: 8, depth: 11, height: 6.5, color: "#f8fafc", roofColor: "#7c2d12", description: "Espaço voluntário de espiritualidade, oração, reflexão e solidariedade comunitária." },
     { id: "esporte", name: "ARENA ESPORTE & LAZER", tag: "ESPORTE & FUTEBOL", x: 34, z: 5, width: 10, depth: 10, height: 0.12, isFlatArena: true, color: "#16a34a", roofColor: "#15803d", description: "Entre em campo livremente para chutar a bola no gol e recuperar sua disposição física!" },
-    { id: "fazenda", name: "FAZENDA & AGRICULTURA", tag: "AGRICULTURA & MANEJO (3 VAGAS)", x: 0, z: -32, width: 10, depth: 7, height: 5.0, color: "#b91c1c", roofColor: "#fefce8", description: "Trabalhe capinando com enxada nos 3 canteiros disponíveis ou colha hortaliças frescas." }
+    { id: "fazenda", name: "FAZENDA & AGRICULTURA", tag: "GRANDE LAVOURA & HORTALIÇAS (3 VAGAS)", x: 0, z: -32, width: 10, depth: 7, height: 5.0, color: "#b91c1c", roofColor: "#fefce8", description: "Trabalhe capinando com enxada na grande lavoura (3 canteiros amplos) ou agache-se para colher hortaliças frescas." }
   ];
 
   const FOUNTAIN_DRINKER = {
@@ -211,7 +211,7 @@
   ];
 
   // =========================================================================
-  // 3. ÁUDIO SINTÉTICO (INCLUINDO BIP DE CAIXA REGISTRADORA)
+  // 3. ÁUDIO SINTÉTICO
   // =========================================================================
   let audioCtx = null;
   function playTone(freq, duration = 0.15, type = "sine", delay = 0) {
@@ -249,6 +249,7 @@
       playTone(392.00, 0.50, "triangle", 0.15);
     },
     washSound() { playTone(480, 0.12, "sine", 0); playTone(640, 0.12, "sine", 0.08); },
+    wrenchSound() { playTone(310, 0.06, "square", 0); playTone(420, 0.06, "square", 0.07); },
     workTick() { playTone(320, 0.06, "square", 0); },
     stamp() { playTone(160, 0.08, "square", 0); playTone(110, 0.1, "triangle", 0.04); },
     typeKey() { playTone(750 + Math.random() * 180, 0.03, "triangle", 0); },
@@ -528,7 +529,7 @@
   }
 
   // =========================================================================
-  // 5. MOTOR 3D BABYLON.JS & ADEREÇOS DINÂMICOS DO MUNDO
+  // 5. MOTOR 3D BABYLON.JS, CARROS 3D DETALHADOS E ADEREÇOS COM COLISÃO TOTAL
   // =========================================================================
   if (typeof BABYLON === "undefined") {
     notify("⚠️ Erro ao carregar motor 3D Babylon.js.");
@@ -544,6 +545,86 @@
     mat.diffuseColor = BABYLON.Color3.FromHexString(hex);
     mat.specularColor = BABYLON.Color3.FromHexString(spec);
     return mat;
+  }
+
+  // Função para construir carros 3D bem desenhados (chassi, cabine, para-brisas, 4 rodas com calotas, faróis e lanternas)
+  function buildDetailedCarMesh(prefix, bodyHex, glassHex = "#bae6fd") {
+    const carNode = new BABYLON.TransformNode(`${prefix}-root`, scene);
+    const bodyMat = makeMat(`${prefix}-bodyMat`, bodyHex, "#ffffff");
+    const darkMat = makeMat(`${prefix}-darkMat`, "#1e293b");
+    const tireMat = makeMat(`${prefix}-tireMat`, "#09090b");
+    const rimMat = makeMat(`${prefix}-rimMat`, "#e2e8f0", "#ffffff");
+    const glassMat = new BABYLON.StandardMaterial(`${prefix}-glassMat`, scene);
+    glassMat.diffuseColor = BABYLON.Color3.FromHexString(glassHex);
+    glassMat.specularColor = new BABYLON.Color3(1, 1, 1);
+    glassMat.alpha = 0.82;
+
+    const headLightMat = new BABYLON.StandardMaterial(`${prefix}-hlMat`, scene);
+    headLightMat.diffuseColor = new BABYLON.Color3(1, 0.98, 0.8);
+    headLightMat.emissiveColor = new BABYLON.Color3(0.7, 0.65, 0.35);
+
+    const tailLightMat = new BABYLON.StandardMaterial(`${prefix}-tlMat`, scene);
+    tailLightMat.diffuseColor = new BABYLON.Color3(0.95, 0.1, 0.1);
+    tailLightMat.emissiveColor = new BABYLON.Color3(0.55, 0.05, 0.05);
+
+    // Chassi principal inferior (com colisão)
+    const chassis = BABYLON.MeshBuilder.CreateBox(`${prefix}-chassis`, { width: 1.95, height: 0.56, depth: 3.9 }, scene);
+    chassis.parent = carNode; chassis.position.set(0, 0.58, 0); chassis.material = bodyMat; chassis.checkCollisions = true;
+
+    // Capô dianteiro levemente inclinado
+    const hood = BABYLON.MeshBuilder.CreateBox(`${prefix}-hood`, { width: 1.88, height: 0.16, depth: 1.15 }, scene);
+    hood.parent = carNode; hood.position.set(0, 0.88, 1.25); hood.rotation.x = 0.07; hood.material = bodyMat;
+
+    // Porta-malas traseiro
+    const trunk = BABYLON.MeshBuilder.CreateBox(`${prefix}-trunk`, { width: 1.88, height: 0.16, depth: 0.75 }, scene);
+    trunk.parent = carNode; trunk.position.set(0, 0.88, -1.45); trunk.material = bodyMat;
+
+    // Teto e colunas da cabine
+    const cabinRoof = BABYLON.MeshBuilder.CreateBox(`${prefix}-roof`, { width: 1.66, height: 0.12, depth: 1.75 }, scene);
+    cabinRoof.parent = carNode; cabinRoof.position.set(0, 1.42, -0.15); cabinRoof.material = bodyMat;
+
+    // Vidros / Cabine translúcida
+    const cabinGlass = BABYLON.MeshBuilder.CreateBox(`${prefix}-glass`, { width: 1.62, height: 0.52, depth: 1.85 }, scene);
+    cabinGlass.parent = carNode; cabinGlass.position.set(0, 1.12, -0.12); cabinGlass.material = glassMat;
+
+    // Para-choques dianteiro e traseiro
+    const frontBumper = BABYLON.MeshBuilder.CreateBox(`${prefix}-fBumper`, { width: 2.02, height: 0.22, depth: 0.2 }, scene);
+    frontBumper.parent = carNode; frontBumper.position.set(0, 0.42, 1.95); frontBumper.material = darkMat;
+    const rearBumper = BABYLON.MeshBuilder.CreateBox(`${prefix}-rBumper`, { width: 2.02, height: 0.22, depth: 0.2 }, scene);
+    rearBumper.parent = carNode; rearBumper.position.set(0, 0.42, -1.95); rearBumper.material = darkMat;
+
+    // Grade frontal + Faróis + Lanternas
+    const grille = BABYLON.MeshBuilder.CreateBox(`${prefix}-grille`, { width: 0.85, height: 0.22, depth: 0.06 }, scene);
+    grille.parent = carNode; grille.position.set(0, 0.62, 1.96); grille.material = darkMat;
+
+    [-0.68, 0.68].forEach((lx, i) => {
+      const hl = BABYLON.MeshBuilder.CreateBox(`${prefix}-hl-${i}`, { width: 0.36, height: 0.18, depth: 0.08 }, scene);
+      hl.parent = carNode; hl.position.set(lx, 0.66, 1.95); hl.material = headLightMat;
+
+      const tl = BABYLON.MeshBuilder.CreateBox(`${prefix}-tl-${i}`, { width: 0.42, height: 0.18, depth: 0.08 }, scene);
+      tl.parent = carNode; tl.position.set(lx, 0.68, -1.95); tl.material = tailLightMat;
+
+      // Retrovisores laterais
+      const mirror = BABYLON.MeshBuilder.CreateBox(`${prefix}-mir-${i}`, { width: 0.2, height: 0.12, depth: 0.14 }, scene);
+      mirror.parent = carNode; mirror.position.set(lx * 1.45, 0.96, 0.62); mirror.material = bodyMat;
+    });
+
+    // 4 Rodas (Pneus de borracha + Calotas metálicas)
+    const wheelCoords = [
+      { x: -0.96, z: 1.22 },
+      { x: 0.96, z: 1.22 },
+      { x: -0.96, z: -1.22 },
+      { x: 0.96, z: -1.22 }
+    ];
+    wheelCoords.forEach((wc, wi) => {
+      const tire = BABYLON.MeshBuilder.CreateCylinder(`${prefix}-tire-${wi}`, { height: 0.26, diameter: 0.72, tessellation: 18 }, scene);
+      tire.parent = carNode; tire.position.set(wc.x, 0.36, wc.z); tire.rotation.z = Math.PI / 2; tire.material = tireMat;
+
+      const rim = BABYLON.MeshBuilder.CreateCylinder(`${prefix}-rim-${wi}`, { height: 0.28, diameter: 0.42, tessellation: 14 }, scene);
+      rim.parent = carNode; rim.position.set(wc.x, 0.36, wc.z); rim.rotation.z = Math.PI / 2; rim.material = rimMat;
+    });
+
+    return carNode;
   }
 
   function createSignTexture(text) {
@@ -614,16 +695,16 @@
   plaza.position.y = 0.04; plaza.material = makeMat("plazaMat", "#e5dec9"); plaza.receiveShadows = true;
 
   const fountain = BABYLON.MeshBuilder.CreateCylinder("fountain", { diameter: 4.4, height: 0.65 }, scene);
-  fountain.position.y = 0.32; fountain.material = makeMat("stoneMat", "#94a3b8");
+  fountain.position.y = 0.32; fountain.material = makeMat("stoneMat", "#94a3b8"); fountain.checkCollisions = true;
 
   const water = BABYLON.MeshBuilder.CreateCylinder("water", { diameter: 3.8, height: 0.7 }, scene);
   water.position.y = 0.35; water.material = makeMat("waterMat", "#38bdf8", "#ffffff");
 
-  // BEBEDOURO PÚBLICO NA PRAÇA
+  // BEBEDOURO PÚBLICO NA PRAÇA (COM COLISÃO)
   const drinkerGroup = new BABYLON.TransformNode("publicDrinker", scene);
   drinkerGroup.position.set(FOUNTAIN_DRINKER.x, 0, FOUNTAIN_DRINKER.z);
   const drinkerCol = BABYLON.MeshBuilder.CreateCylinder("drinkerCol", { height: 1.05, diameter: 0.36 }, scene);
-  drinkerCol.parent = drinkerGroup; drinkerCol.position.y = 0.52; drinkerCol.material = makeMat("drinkerSteel", "#cbd5e1", "#ffffff");
+  drinkerCol.parent = drinkerGroup; drinkerCol.position.y = 0.52; drinkerCol.material = makeMat("drinkerSteel", "#cbd5e1", "#ffffff"); drinkerCol.checkCollisions = true;
   const drinkerBasin = BABYLON.MeshBuilder.CreateCylinder("drinkerBasin", { height: 0.14, diameter: 0.56 }, scene);
   drinkerBasin.parent = drinkerGroup; drinkerBasin.position.y = 1.06; drinkerBasin.material = makeMat("drinkerBasinMat", "#0284c7", "#ffffff");
   const drinkerJet = BABYLON.MeshBuilder.CreateCylinder("drinkerJet", { height: 0.22, diameter: 0.06 }, scene);
@@ -636,7 +717,7 @@
   const roadEW = BABYLON.MeshBuilder.CreateBox("roadEW", { width: 145, height: 0.06, depth: 7.5 }, scene);
   roadEW.position.y = 0.035; roadEW.material = roadMat; roadEW.receiveShadows = true;
 
-  // 4 BANCOS DA PRAÇA + POSTES DE LUZ
+  // 4 BANCOS DA PRAÇA + POSTES DE LUZ (COM COLISÃO)
   const benchMat = makeMat("benchMat", "#78350f");
   const lampPostMat = makeMat("lampPostMat", "#1e293b");
   const lampBulbMat = new BABYLON.StandardMaterial("lampBulbMat", scene);
@@ -649,7 +730,7 @@
     benchGroup.rotation.y = bInfo.sitAngle;
 
     const seat = BABYLON.MeshBuilder.CreateBox(`seat-${i}`, { width: 2.2, height: 0.14, depth: 0.7 }, scene);
-    seat.parent = benchGroup; seat.position.y = 0.48; seat.material = benchMat;
+    seat.parent = benchGroup; seat.position.y = 0.48; seat.material = benchMat; seat.checkCollisions = true;
     const backrest = BABYLON.MeshBuilder.CreateBox(`back-${i}`, { width: 2.2, height: 0.52, depth: 0.12 }, scene);
     backrest.parent = benchGroup; backrest.position.set(0, 0.78, -0.3); backrest.material = benchMat;
 
@@ -659,7 +740,7 @@
     });
 
     const pole = BABYLON.MeshBuilder.CreateCylinder(`pole-${i}`, { height: 4.2, diameter: 0.16 }, scene);
-    pole.position.set(bInfo.x * 1.42, 2.1, bInfo.z * 1.42); pole.material = lampPostMat;
+    pole.position.set(bInfo.x * 1.42, 2.1, bInfo.z * 1.42); pole.material = lampPostMat; pole.checkCollisions = true;
     const bulb = BABYLON.MeshBuilder.CreateSphere(`bulb-${i}`, { diameter: 0.45 }, scene);
     bulb.position.set(bInfo.x * 1.42, 4.25, bInfo.z * 1.42); bulb.material = lampBulbMat;
   });
@@ -705,47 +786,47 @@
   });
 
   // =========================================================================
-  // ADEREÇOS 3D DINÂMICOS NOS LOCAIS DE TRABALHO, ESTUDO, LAZER E DESCANSO
+  // ADEREÇOS 3D DINÂMICOS COM COLISÃO TOTAL, 3 CARROS NA CONCESSIONÁRIA & OFICINA
   // =========================================================================
 
   // 1. Carteira Escolar + Quadro Negro do Professor na Escola Estadual Pérola (-16, 0, -9.6)
   const schoolDeskGroup = new BABYLON.TransformNode("schoolDesk", scene);
   schoolDeskGroup.position.set(-16, 0, -9.6);
   const sChairSeat = BABYLON.MeshBuilder.CreateBox("sChairSeat", { width: 0.65, height: 0.1, depth: 0.65 }, scene);
-  sChairSeat.parent = schoolDeskGroup; sChairSeat.position.set(0, 0.45, 0.45); sChairSeat.material = makeMat("sWood", "#92400e");
+  sChairSeat.parent = schoolDeskGroup; sChairSeat.position.set(0, 0.45, 0.45); sChairSeat.material = makeMat("sWood", "#92400e"); sChairSeat.checkCollisions = true;
   const sChairBack = BABYLON.MeshBuilder.CreateBox("sChairBack", { width: 0.65, height: 0.5, depth: 0.08 }, scene);
   sChairBack.parent = schoolDeskGroup; sChairBack.position.set(0, 0.72, 0.75); sChairBack.material = makeMat("sWood2", "#92400e");
   const sTableTop = BABYLON.MeshBuilder.CreateBox("sTableTop", { width: 0.95, height: 0.08, depth: 0.65 }, scene);
-  sTableTop.parent = schoolDeskGroup; sTableTop.position.set(0, 0.76, -0.2); sTableTop.material = makeMat("sTop", "#fef3c7");
+  sTableTop.parent = schoolDeskGroup; sTableTop.position.set(0, 0.76, -0.2); sTableTop.material = makeMat("sTop", "#fef3c7"); sTableTop.checkCollisions = true;
   const sTableLeg = BABYLON.MeshBuilder.CreateBox("sTableLeg", { width: 0.85, height: 0.74, depth: 0.12 }, scene);
-  sTableLeg.parent = schoolDeskGroup; sTableLeg.position.set(0, 0.37, -0.2); sTableLeg.material = makeMat("sLeg", "#334155");
+  sTableLeg.parent = schoolDeskGroup; sTableLeg.position.set(0, 0.37, -0.2); sTableLeg.material = makeMat("sLeg", "#334155"); sTableLeg.checkCollisions = true;
 
-  const blackboard = BABYLON.MeshBuilder.CreateBox("blackboardPerola", { width: 2.6, height: 1.25, depth: 0.1 }, scene);
-  blackboard.position.set(-19.2, 1.5, -10.8); blackboard.material = makeMat("bbMat", "#064e3b");
+  const blackboard = BABYLON.MeshBuilder.CreateBox("blackboardPerola", { width: 2.6, height: 1.25, depth: 0.14 }, scene);
+  blackboard.position.set(-19.2, 1.5, -10.8); blackboard.material = makeMat("bbMat", "#064e3b"); blackboard.checkCollisions = true;
 
-  // 2. Supermercado Central: Caixas Registradoras + Pilha de Caixas de Estoque (16, 0, -9.8)
-  const marketCashCounter = BABYLON.MeshBuilder.CreateBox("marketCashCounter", { width: 3.4, height: 0.85, depth: 0.9 }, scene);
-  marketCashCounter.position.set(14.5, 0.42, -9.8); marketCashCounter.material = makeMat("mCashMat", "#1e293b"); marketCashCounter.checkCollisions = true;
+  // 2. Supermercado Central: Caixas Registradoras + Pilha de Caixas de Estoque (COM COLISÃO)
+  const marketCashCounter = BABYLON.MeshBuilder.CreateBox("marketCashCounter", { width: 3.4, height: 0.88, depth: 0.95 }, scene);
+  marketCashCounter.position.set(14.5, 0.44, -9.8); marketCashCounter.material = makeMat("mCashMat", "#1e293b"); marketCashCounter.checkCollisions = true;
   [13.5, 15.5].forEach((cx, ci) => {
     const reg = BABYLON.MeshBuilder.CreateBox(`cashReg-${ci}`, { width: 0.45, height: 0.34, depth: 0.42 }, scene);
-    reg.position.set(cx, 1.02, -9.8); reg.material = makeMat(`regMat-${ci}`, "#cbd5e1");
+    reg.position.set(cx, 1.05, -9.8); reg.material = makeMat(`regMat-${ci}`, "#cbd5e1"); reg.checkCollisions = true;
   });
-  const stockPallet = BABYLON.MeshBuilder.CreateBox("stockPallet", { width: 1.6, height: 0.55, depth: 1.2 }, scene);
-  stockPallet.position.set(19.2, 0.28, -9.8); stockPallet.material = makeMat("palletMat", "#b45309");
+  const stockPallet = BABYLON.MeshBuilder.CreateBox("stockPallet", { width: 1.6, height: 0.75, depth: 1.2 }, scene);
+  stockPallet.position.set(19.2, 0.38, -9.8); stockPallet.material = makeMat("palletMat", "#b45309"); stockPallet.checkCollisions = true;
 
-  // 3. Pet Shop: Cãozinho 3D residente na loja (26, 0, 9.2)
+  // 3. Pet Shop: Cãozinho 3D residente na loja (COM COLISÃO)
   const shopDog = new BABYLON.TransformNode("shopResidentDog", scene);
   shopDog.position.set(24.5, 0, 9.4);
-  const sdBody = BABYLON.MeshBuilder.CreateBox("sdBody", { width: 0.34, height: 0.28, depth: 0.55 }, scene);
-  sdBody.parent = shopDog; sdBody.position.y = 0.24; sdBody.material = makeMat("sdMat", "#d97706");
+  const sdBody = BABYLON.MeshBuilder.CreateBox("sdBody", { width: 0.42, height: 0.5, depth: 0.65 }, scene);
+  sdBody.parent = shopDog; sdBody.position.y = 0.28; sdBody.material = makeMat("sdMat", "#d97706"); sdBody.checkCollisions = true;
   const sdHead = BABYLON.MeshBuilder.CreateBox("sdHead", { width: 0.28, height: 0.26, depth: 0.26 }, scene);
-  sdHead.parent = shopDog; sdHead.position.set(0, 0.42, 0.28); sdHead.material = sdBody.material;
+  sdHead.parent = shopDog; sdHead.position.set(0, 0.56, 0.28); sdHead.material = sdBody.material;
   const sdTag = createFloatingLabelMesh("sdTag", "🐶 Totó (Pet Shop)", "rgba(234,88,12,0.88)");
-  sdTag.parent = shopDog; sdTag.position.y = 0.85;
+  sdTag.parent = shopDog; sdTag.position.y = 1.05;
 
-  // 4. Prefeitura Municipal: Balcão Administrativo & Carimbos (-17, 0, 10.8)
-  const prefDesk = BABYLON.MeshBuilder.CreateBox("prefDesk", { width: 3.4, height: 0.82, depth: 1.1 }, scene);
-  prefDesk.position.set(-17, 0.41, 10.8); prefDesk.material = makeMat("prefDeskMat", "#1e3a8a"); prefDesk.checkCollisions = true;
+  // 4. Prefeitura Municipal: Balcão Administrativo & Carimbos (-17, 0, 10.8) (COM COLISÃO)
+  const prefDesk = BABYLON.MeshBuilder.CreateBox("prefDesk", { width: 3.4, height: 0.85, depth: 1.1 }, scene);
+  prefDesk.position.set(-17, 0.42, 10.8); prefDesk.material = makeMat("prefDeskMat", "#1e3a8a"); prefDesk.checkCollisions = true;
   [-18, -16].forEach((px, pi) => {
     const pMon = BABYLON.MeshBuilder.CreateBox(`prefMon-${pi}`, { width: 0.8, height: 0.52, depth: 0.1 }, scene);
     pMon.position.set(px - 0.2, 1.12, 11.0); pMon.material = makeMat(`pMonMat-${pi}`, "#0f172a");
@@ -753,73 +834,102 @@
     pDocs.position.set(px + 0.35, 0.86, 10.7); pDocs.material = makeMat(`pDocMat-${pi}`, "#f8fafc");
   });
 
-  // 5. Unidade de Saúde: Maca/Cadeira de Vacinação & Injeção (17, 0, 19.6)
-  const clinicChair = BABYLON.MeshBuilder.CreateBox("clinicChair", { width: 0.85, height: 0.5, depth: 1.1 }, scene);
-  clinicChair.position.set(17, 0.25, 19.6); clinicChair.material = makeMat("clinicMat", "#38bdf8");
+  // 5. Unidade de Saúde: Maca/Cadeira de Vacinação & Injeção (17, 0, 19.6) (COM COLISÃO)
+  const clinicChair = BABYLON.MeshBuilder.CreateBox("clinicChair", { width: 0.9, height: 0.65, depth: 1.2 }, scene);
+  clinicChair.position.set(17, 0.32, 19.6); clinicChair.material = makeMat("clinicMat", "#38bdf8"); clinicChair.checkCollisions = true;
 
-  // 6. Carro em Exposição na Concessionária (-34, 0, -27.8) e Carro Próprio
-  const dealerCar = new BABYLON.TransformNode("dealerCar", scene);
-  dealerCar.position.set(-34, 0, -27.8);
-  const dCarBody = BABYLON.MeshBuilder.CreateBox("dCarBody", { width: 2.0, height: 0.72, depth: 3.6 }, scene);
-  dCarBody.parent = dealerCar; dCarBody.position.y = 0.68; dCarBody.material = makeMat("dCarMat", "#2563eb", "#ffffff"); dCarBody.checkCollisions = true;
-  const dCarCabin = BABYLON.MeshBuilder.CreateBox("dCarCabin", { width: 1.75, height: 0.62, depth: 1.9 }, scene);
-  dCarCabin.parent = dealerCar; dCarCabin.position.set(0, 1.3, -0.15); dCarCabin.material = makeMat("dCabMat", "#93c5fd");
+  // 6. 3 CARROS BEM DESENHADOS NA CONCESSIONÁRIA (-34, 0, -27.4) + CARRO PRÓPRIO
+  const dealerShowcaseCars = [
+    { x: -37.2, z: -27.4, color: "#2563eb" },
+    { x: -34.0, z: -27.4, color: "#e2e8f0" },
+    { x: -30.8, z: -27.4, color: "#eab308" }
+  ];
+  dealerShowcaseCars.forEach((dc, idx) => {
+    const car = buildDetailedCarMesh(`dealerCar-${idx}`, dc.color);
+    car.position.set(dc.x, 0, dc.z);
+    car.rotation.y = Math.PI / 10;
+  });
 
-  const ownedCarNode = new BABYLON.TransformNode("ownedCarNode", scene);
-  const oCarBody = BABYLON.MeshBuilder.CreateBox("oCarBody", { width: 2.0, height: 0.72, depth: 3.6 }, scene);
-  oCarBody.parent = ownedCarNode; oCarBody.position.y = 0.68; oCarBody.material = makeMat("oCarMat", "#dc2626", "#ffffff");
-  const oCarCabin = BABYLON.MeshBuilder.CreateBox("oCarCabin", { width: 1.75, height: 0.62, depth: 1.9 }, scene);
-  oCarCabin.parent = ownedCarNode; oCarCabin.position.set(0, 1.3, -0.15); oCarCabin.material = makeMat("oCabMat", "#fecaca");
+  const ownedCarNode = buildDetailedCarMesh("ownedCarNode", "#dc2626");
   ownedCarNode.setEnabled(false);
 
-  // 7. Sofá na Loja de Móveis
-  const storeSofaDemo = BABYLON.MeshBuilder.CreateBox("storeSofaDemo", { width: 2.0, height: 0.75, depth: 0.9 }, scene);
-  storeSofaDemo.position.set(34, 0.38, -26.5); storeSofaDemo.material = makeMat("sofaDemoMat", "#0284c7"); storeSofaDemo.checkCollisions = true;
+  // 7. Sofá na Loja de Móveis (COM COLISÃO)
+  const storeSofaDemo = BABYLON.MeshBuilder.CreateBox("storeSofaDemo", { width: 2.0, height: 0.85, depth: 0.95 }, scene);
+  storeSofaDemo.position.set(34, 0.42, -26.5); storeSofaDemo.material = makeMat("sofaDemoMat", "#0284c7"); storeSofaDemo.checkCollisions = true;
 
-  // 8. Mesa e Banqueta do Restaurante (10.3, 0, 2)
-  const restTable = BABYLON.MeshBuilder.CreateCylinder("restTable", { height: 0.08, diameter: 1.4 }, scene);
-  restTable.position.set(10.3, 0.78, 2); restTable.material = makeMat("restTabMat", "#fef3c7");
-  const restLeg = BABYLON.MeshBuilder.CreateCylinder("restLeg", { height: 0.78, diameter: 0.14 }, scene);
-  restLeg.position.set(10.3, 0.39, 2); restLeg.material = makeMat("restLegMat", "#451a03");
-  const restStool = BABYLON.MeshBuilder.CreateCylinder("restStool", { height: 0.48, diameter: 0.55 }, scene);
-  restStool.position.set(9.2, 0.24, 2); restStool.material = makeMat("restStoolMat", "#92400e");
+  // 8. Mesa e Banqueta do Restaurante (10.3, 0, 2) (COM COLISÃO)
+  const restTable = BABYLON.MeshBuilder.CreateCylinder("restTable", { height: 0.82, diameter: 1.4 }, scene);
+  restTable.position.set(10.3, 0.41, 2); restTable.material = makeMat("restTabMat", "#fef3c7"); restTable.checkCollisions = true;
+  const restStool = BABYLON.MeshBuilder.CreateCylinder("restStool", { height: 0.52, diameter: 0.58 }, scene);
+  restStool.position.set(9.2, 0.26, 2); restStool.material = makeMat("restStoolMat", "#92400e"); restStool.checkCollisions = true;
   const restPlate = BABYLON.MeshBuilder.CreateCylinder("restPlate", { height: 0.04, diameter: 0.42 }, scene);
   restPlate.position.set(10.0, 0.84, 2); restPlate.material = makeMat("restPlateMat", "#ffffff");
 
-  // 9. Cama do Hotel (-16, 0, -26.2)
-  const hotelBedFrame = BABYLON.MeshBuilder.CreateBox("hotelBedFrame", { width: 1.6, height: 0.42, depth: 2.2 }, scene);
-  hotelBedFrame.position.set(-16, 0.21, -26.2); hotelBedFrame.material = makeMat("hBedFrame", "#451a03");
+  // 9. Cama do Hotel (-16, 0, -26.2) (COM COLISÃO)
+  const hotelBedFrame = BABYLON.MeshBuilder.CreateBox("hotelBedFrame", { width: 1.65, height: 0.62, depth: 2.25 }, scene);
+  hotelBedFrame.position.set(-16, 0.31, -26.2); hotelBedFrame.material = makeMat("hBedFrame", "#451a03"); hotelBedFrame.checkCollisions = true;
   const hotelMattress = BABYLON.MeshBuilder.CreateBox("hotelMattress", { width: 1.48, height: 0.22, depth: 2.08 }, scene);
-  hotelMattress.position.set(-16, 0.52, -26.2); hotelMattress.material = makeMat("hMattress", "#f8fafc");
+  hotelMattress.position.set(-16, 0.65, -26.2); hotelMattress.material = makeMat("hMattress", "#f8fafc");
   const hotelPillow = BABYLON.MeshBuilder.CreateBox("hotelPillow", { width: 0.9, height: 0.14, depth: 0.42 }, scene);
-  hotelPillow.position.set(-16, 0.68, -27.0); hotelPillow.material = makeMat("hPillow", "#ddd6fe");
+  hotelPillow.position.set(-16, 0.8, -27.0); hotelPillow.material = makeMat("hPillow", "#ddd6fe");
 
-  // 10. Bancada da Fábrica de Eletrônicos (-34, 0, -11.5)
-  const factoryBench = BABYLON.MeshBuilder.CreateBox("factoryBench", { width: 5.5, height: 0.85, depth: 1.1 }, scene);
-  factoryBench.position.set(-34, 0.42, -11.5); factoryBench.material = makeMat("fBenchMat", "#334155"); factoryBench.checkCollisions = true;
+  // 10. Bancada da Fábrica de Eletrônicos (-34, 0, -11.5) (COM COLISÃO)
+  const factoryBench = BABYLON.MeshBuilder.CreateBox("factoryBench", { width: 5.5, height: 0.88, depth: 1.15 }, scene);
+  factoryBench.position.set(-34, 0.44, -11.5); factoryBench.material = makeMat("fBenchMat", "#334155"); factoryBench.checkCollisions = true;
   [-36, -34, -32].forEach((bx, bi) => {
     const circuitBox = BABYLON.MeshBuilder.CreateBox(`circuit-${bi}`, { width: 0.65, height: 0.16, depth: 0.5 }, scene);
-    circuitBox.position.set(bx, 0.92, -11.5); circuitBox.material = makeMat(`circMat-${bi}`, "#10b981");
+    circuitBox.position.set(bx, 0.94, -11.5); circuitBox.material = makeMat(`circMat-${bi}`, "#10b981");
   });
 
-  // 11. Bancada & Pneus da Oficina Mecânica (16, 0, -26.5)
-  const garageBench = BABYLON.MeshBuilder.CreateBox("garageBench", { width: 4.5, height: 0.85, depth: 0.9 }, scene);
-  garageBench.position.set(16, 0.42, -26.5); garageBench.material = makeMat("gBenchMat", "#0369a1"); garageBench.checkCollisions = true;
-  [14, 18].forEach((tx, ti) => {
-    const tire = BABYLON.MeshBuilder.CreateTorus(`tire-${ti}`, { diameter: 0.78, thickness: 0.26, tessellation: 20 }, scene);
-    tire.position.set(tx, 0.4, -25.6); tire.material = makeMat(`tireMat-${ti}`, "#18181b");
+  // 11. OFICINA MECÂNICA: CARRO NO BOX PARA TROCA DE PNEU + BANCADA DE FERRAMENTAS
+  const garageCar = buildDetailedCarMesh("garageCar", "#0284c7");
+  garageCar.position.set(16, 0, -24.8);
+  garageCar.rotation.y = Math.PI / 2;
+
+  const garageBench = BABYLON.MeshBuilder.CreateBox("garageBench", { width: 4.5, height: 0.88, depth: 0.95 }, scene);
+  garageBench.position.set(16, 0.44, -27.2); garageBench.material = makeMat("gBenchMat", "#0369a1"); garageBench.checkCollisions = true;
+
+  [13.4, 18.6].forEach((tx, ti) => {
+    const spareTire = BABYLON.MeshBuilder.CreateCylinder(`spareTire-${ti}`, { height: 0.28, diameter: 0.72, tessellation: 16 }, scene);
+    spareTire.position.set(tx, 0.14, -24.8); spareTire.material = makeMat(`spareTireMat-${ti}`, "#18181b"); spareTire.checkCollisions = true;
   });
 
-  // 12. Canteiros da Fazenda (0, 0, -37.2)
-  [-4.5, 0, 4.5].forEach((fx, fi) => {
-    const soil = BABYLON.MeshBuilder.CreateBox(`farmSoil-${fi}`, { width: 2.8, height: 0.16, depth: 1.8 }, scene);
-    soil.position.set(fx, 0.08, -37.2); soil.material = makeMat(`soilMat-${fi}`, "#451a03");
-    const crop = BABYLON.MeshBuilder.CreateBox(`farmCrop-${fi}`, { width: 2.4, height: 0.24, depth: 1.4 }, scene);
-    crop.position.set(fx, 0.22, -37.2); crop.material = makeMat(`cropMat-${fi}`, "#22c55e");
+  // 12. GRANDE LAVOURA DA FAZENDA (3 Canteiros Grandes 3.8m x 5.2m com Plantas 3D e Cerca)
+  const farmFenceMat = makeMat("farmFenceMat", "#78350f");
+  const leafGreenMat = makeMat("leafGreenMat", "#15803d");
+  const leafBrightMat = makeMat("leafBrightMat", "#22c55e");
+  const veggieTomatoMat = makeMat("veggieTomatoMat", "#ef4444");
+  const veggiePumpkinMat = makeMat("veggiePumpkinMat", "#f97316");
+
+  [-6.8, 6.8].forEach((fenceX, fSide) => {
+    const sideRail = BABYLON.MeshBuilder.CreateBox(`farmSideFence-${fSide}`, { width: 0.16, height: 0.75, depth: 6.0 }, scene);
+    sideRail.position.set(fenceX, 0.38, -39.2); sideRail.material = farmFenceMat; sideRail.checkCollisions = true;
   });
 
-  // 13. Caixa Eletrônico 3D (34, 0, 19.5)
-  const atmBody = BABYLON.MeshBuilder.CreateBox("atmMachine", { width: 1.3, height: 2.1, depth: 0.8 }, scene);
+  [-4.4, 0, 4.4].forEach((fx, fi) => {
+    const soil = BABYLON.MeshBuilder.CreateBox(`farmSoil-${fi}`, { width: 3.8, height: 0.18, depth: 5.2 }, scene);
+    soil.position.set(fx, 0.09, -39.2);
+    soil.material = makeMat(`soilMat-${fi}`, "#3f1d0b");
+    soil.receiveShadows = true;
+
+    for (let row = -1.9; row <= 1.9; row += 1.25) {
+      for (let col = -1.2; col <= 1.2; col += 1.2) {
+        const plantX = fx + col;
+        const plantZ = -39.2 + row;
+        const bush = BABYLON.MeshBuilder.CreateSphere(`plantBush-${fi}-${row}-${col}`, { diameter: 0.68, segments: 8 }, scene);
+        bush.position.set(plantX, 0.34, plantZ);
+        bush.scaling.set(1.15, 0.72, 1.15);
+        bush.material = (fi % 2 === 0) ? leafGreenMat : leafBrightMat;
+
+        const fruit = BABYLON.MeshBuilder.CreateSphere(`plantFruit-${fi}-${row}-${col}`, { diameter: 0.22, segments: 6 }, scene);
+        fruit.position.set(plantX + 0.14, 0.44, plantZ + 0.1);
+        fruit.material = (fi === 1) ? veggiePumpkinMat : veggieTomatoMat;
+      }
+    }
+  });
+
+  // 13. Caixa Eletrônico 3D (34, 0, 19.5) (COM COLISÃO)
+  const atmBody = BABYLON.MeshBuilder.CreateBox("atmMachine", { width: 1.35, height: 2.1, depth: 0.85 }, scene);
   atmBody.position.set(34, 1.05, 19.5); atmBody.material = makeMat("atmMat", "#1e293b"); atmBody.checkCollisions = true;
   const atmScreen = BABYLON.MeshBuilder.CreateBox("atmScreen", { width: 0.9, height: 0.65, depth: 0.08 }, scene);
   atmScreen.position.set(34, 1.35, 19.08);
@@ -828,21 +938,21 @@
   atmScreenMat.emissiveColor = new BABYLON.Color3(0.1, 0.6, 0.35);
   atmScreen.material = atmScreenMat;
 
-  // 14. Mesa de Escritório com Monitor, Cadeira e Carimbo (-34, 0, 12.6)
-  const officeDesk = BABYLON.MeshBuilder.CreateBox("officeDesk", { width: 3.2, height: 0.82, depth: 1.2 }, scene);
-  officeDesk.position.set(-34, 0.41, 12.6); officeDesk.material = makeMat("deskMat", "#78350f"); officeDesk.checkCollisions = true;
+  // 14. Mesa de Escritório com Monitor, Cadeira e Carimbo (-34, 0, 12.6) (COM COLISÃO)
+  const officeDesk = BABYLON.MeshBuilder.CreateBox("officeDesk", { width: 3.2, height: 0.85, depth: 1.2 }, scene);
+  officeDesk.position.set(-34, 0.42, 12.6); officeDesk.material = makeMat("deskMat", "#78350f"); officeDesk.checkCollisions = true;
   [-35, -33].forEach((ox, oi) => {
     const mon = BABYLON.MeshBuilder.CreateBox(`monStand-${oi}`, { width: 0.85, height: 0.56, depth: 0.1 }, scene);
     mon.position.set(ox - 0.25, 1.15, 12.8); mon.material = makeMat(`monMat-${oi}`, "#0f172a");
     const docs = BABYLON.MeshBuilder.CreateBox(`docStack-${oi}`, { width: 0.5, height: 0.08, depth: 0.65 }, scene);
     docs.position.set(ox + 0.35, 0.86, 12.5); docs.material = makeMat(`docMat-${oi}`, "#f8fafc");
-    const chair = BABYLON.MeshBuilder.CreateBox(`offChair-${oi}`, { width: 0.6, height: 0.46, depth: 0.6 }, scene);
-    chair.position.set(ox, 0.23, 11.7); chair.material = makeMat(`offChairMat-${oi}`, "#1e293b");
+    const chair = BABYLON.MeshBuilder.CreateBox(`offChair-${oi}`, { width: 0.62, height: 0.52, depth: 0.62 }, scene);
+    chair.position.set(ox, 0.26, 11.7); chair.material = makeMat(`offChairMat-${oi}`, "#1e293b"); chair.checkCollisions = true;
   });
 
-  // 15. Palco Cultural & Violão (0, 0, 21.2)
-  const cultureStage = BABYLON.MeshBuilder.CreateBox("cultureStage", { width: 6.4, height: 0.42, depth: 2.8 }, scene);
-  cultureStage.position.set(0, 0.21, 21.2); cultureStage.material = makeMat("stageMat", "#831843");
+  // 15. Palco Cultural & Violão (0, 0, 21.2) (COM COLISÃO)
+  const cultureStage = BABYLON.MeshBuilder.CreateBox("cultureStage", { width: 6.4, height: 0.48, depth: 2.8 }, scene);
+  cultureStage.position.set(0, 0.24, 21.2); cultureStage.material = makeMat("stageMat", "#831843"); cultureStage.checkCollisions = true;
   const stageMic = BABYLON.MeshBuilder.CreateCylinder("stageMic", { height: 1.45, diameter: 0.06 }, scene);
   stageMic.position.set(0.8, 1.12, 20.6); stageMic.material = makeMat("micMat", "#cbd5e1");
 
@@ -853,7 +963,7 @@
     crossbar.position.set(34, 1.8, 5 + gzOff); crossbar.material = goalMat;
     [-1.55, 1.55].forEach((gxOff, pi) => {
       const post = BABYLON.MeshBuilder.CreateBox(`goalPost-${gi}-${pi}`, { width: 0.14, height: 1.8, depth: 0.14 }, scene);
-      post.position.set(34 + gxOff, 0.9, 5 + gzOff); post.material = goalMat;
+      post.position.set(34 + gxOff, 0.9, 5 + gzOff); post.material = goalMat; post.checkCollisions = true;
     });
   });
   const soccerBall = BABYLON.MeshBuilder.CreateSphere("soccerBall", { diameter: 0.46, segments: 12 }, scene);
@@ -872,8 +982,8 @@
     mesh.position.set(lot.x, 0.04, lot.z); mesh.material = lotMat;
     lotMeshes[lot.id] = mesh;
 
-    const board = BABYLON.MeshBuilder.CreateBox(`${lot.id}-board`, { width: 2.8, height: 0.65, depth: 0.1 }, scene);
-    board.position.set(lot.x - 5.5, 1.3, lot.z - 6.8);
+    const board = BABYLON.MeshBuilder.CreateBox(`${lot.id}-board`, { width: 2.8, height: 0.65, depth: 0.12 }, scene);
+    board.position.set(lot.x - 5.5, 1.3, lot.z - 6.8); board.checkCollisions = true;
     const bMat = new BABYLON.StandardMaterial(`${lot.id}-bMat`, scene);
     bMat.diffuseTexture = createSignTexture(`LOTE #${lot.index + 1} • LIVRE`);
     board.material = bMat;
@@ -971,7 +1081,6 @@
     });
 
     // --- PROPS DE AÇÃO E PROFISSÕES ---
-    // 1. Violão
     const guitarProp = new BABYLON.TransformNode(`${prefix}-guitar`, scene);
     guitarProp.parent = root; guitarProp.position.set(0, 1.05, 0.26); guitarProp.rotation.z = 0.45;
     const gBody = BABYLON.MeshBuilder.CreateCylinder(`${prefix}-gBody`, { height: 0.12, diameter: 0.46 }, scene);
@@ -980,34 +1089,38 @@
     gNeck.parent = guitarProp; gNeck.position.set(0, 0.45, 0); gNeck.material = makeMat(`${prefix}-gnMat`, "#451a03");
     guitarProp.setEnabled(false);
 
-    // 2. Livro Aberto
     const bookProp = BABYLON.MeshBuilder.CreateBox(`${prefix}-book`, { width: 0.36, height: 0.06, depth: 0.28 }, scene);
     bookProp.parent = root; bookProp.position.set(0, 1.05, 0.38); bookProp.rotation.x = 0.45;
     bookProp.material = makeMat(`${prefix}-bookMat`, "#2563eb");
     bookProp.setEnabled(false);
 
-    // 3. Enxada da Fazenda
     const hoeProp = new BABYLON.TransformNode(`${prefix}-hoe`, scene);
     hoeProp.parent = rightArm; hoeProp.position.set(0, -0.48, 0.25);
-    const hoeHandle = BABYLON.MeshBuilder.CreateCylinder(`${prefix}-hoeH`, { height: 1.15, diameter: 0.05 }, scene);
+    const hoeHandle = BABYLON.MeshBuilder.CreateCylinder(`${prefix}-hoeH`, { height: 1.25, diameter: 0.05 }, scene);
     hoeHandle.parent = hoeProp; hoeHandle.rotation.x = Math.PI / 2; hoeHandle.material = makeMat(`${prefix}-hoeMat`, "#78350f");
-    const hoeBlade = BABYLON.MeshBuilder.CreateBox(`${prefix}-hoeB`, { width: 0.24, height: 0.18, depth: 0.04 }, scene);
-    hoeBlade.parent = hoeProp; hoeBlade.position.set(0, -0.06, 0.55); hoeBlade.material = makeMat(`${prefix}-hoeBMat`, "#94a3b8");
+    const hoeBlade = BABYLON.MeshBuilder.CreateBox(`${prefix}-hoeB`, { width: 0.28, height: 0.2, depth: 0.04 }, scene);
+    hoeBlade.parent = hoeProp; hoeBlade.position.set(0, -0.06, 0.6); hoeBlade.material = makeMat(`${prefix}-hoeBMat`, "#94a3b8");
     hoeProp.setEnabled(false);
 
-    // 4. Carimbo / Chave
+    // Chave de Roda em Cruz 3D para trocar pneu do carro na Oficina
+    const lugWrenchProp = new BABYLON.TransformNode(`${prefix}-lugWrench`, scene);
+    lugWrenchProp.parent = rightArm; lugWrenchProp.position.set(0, -0.52, 0.18);
+    const lwBar1 = BABYLON.MeshBuilder.CreateCylinder(`${prefix}-lw1`, { height: 0.58, diameter: 0.045 }, scene);
+    lwBar1.parent = lugWrenchProp; lwBar1.rotation.x = Math.PI / 2; lwBar1.material = makeMat(`${prefix}-lwMat`, "#cbd5e1", "#ffffff");
+    const lwBar2 = BABYLON.MeshBuilder.CreateCylinder(`${prefix}-lw2`, { height: 0.46, diameter: 0.045 }, scene);
+    lwBar2.parent = lugWrenchProp; lwBar2.rotation.z = Math.PI / 2; lwBar2.material = lwBar1.material;
+    lugWrenchProp.setEnabled(false);
+
     const stampProp = BABYLON.MeshBuilder.CreateCylinder(`${prefix}-stamp`, { height: 0.16, diameter: 0.1 }, scene);
     stampProp.parent = rightArm; stampProp.position.set(0, -0.52, 0.06);
     stampProp.material = makeMat(`${prefix}-stampMat`, "#dc2626");
     stampProp.setEnabled(false);
 
-    // 5. Caixa de Papelão (Supermercado Estoque)
     const cargoBoxProp = BABYLON.MeshBuilder.CreateBox(`${prefix}-cargoBox`, { width: 0.46, height: 0.36, depth: 0.38 }, scene);
     cargoBoxProp.parent = root; cargoBoxProp.position.set(0, 1.15, 0.38);
     cargoBoxProp.material = makeMat(`${prefix}-cargoMat`, "#d97706");
     cargoBoxProp.setEnabled(false);
 
-    // 6. Carrinho de Compras & Sacola (Clientes do Supermercado)
     const cartProp = new BABYLON.TransformNode(`${prefix}-cart`, scene);
     cartProp.parent = root; cartProp.position.set(0, 0.45, 0.72);
     const cartBasket = BABYLON.MeshBuilder.CreateBox(`${prefix}-cartB`, { width: 0.46, height: 0.34, depth: 0.56 }, scene);
@@ -1021,13 +1134,11 @@
     bagProp.material = makeMat(`${prefix}-bagMat`, "#16a34a");
     bagProp.setEnabled(false);
 
-    // 7. Rádio / Lanterna (Segurança Patrimonial)
-    const securityGearProp = BABYLON.MeshBuilder.CreateCylinder(`${prefix}-secGear`, { height: 0.24, diameter: 0.08 }, scene);
+    const securityGearProp = new BABYLON.MeshBuilder.CreateCylinder(`${prefix}-secGear`, { height: 0.24, diameter: 0.08 }, scene);
     securityGearProp.parent = rightArm; securityGearProp.position.set(0, -0.52, 0.08);
     securityGearProp.material = makeMat(`${prefix}-secMat`, "#09090b", "#38bdf8");
     securityGearProp.setEnabled(false);
 
-    // 8. Cãozinho na Guia (Passeador de Cães do Pet Shop)
     const walkerDogProp = new BABYLON.TransformNode(`${prefix}-walkDog`, scene);
     walkerDogProp.parent = root; walkerDogProp.position.set(0.55, 0, 0.85);
     const wdBody = BABYLON.MeshBuilder.CreateBox(`${prefix}-wdBody`, { width: 0.28, height: 0.24, depth: 0.46 }, scene);
@@ -1039,7 +1150,6 @@
     wdLeash.material = makeMat(`${prefix}-leashMat`, "#ef4444");
     walkerDogProp.setEnabled(false);
 
-    // 9. Seringa de Vacina / Injeção
     const syringeProp = BABYLON.MeshBuilder.CreateCylinder(`${prefix}-syringe`, { height: 0.24, diameter: 0.06 }, scene);
     syringeProp.parent = rightArm; syringeProp.position.set(0, -0.45, 0.14); syringeProp.rotation.x = Math.PI / 2;
     syringeProp.material = makeMat(`${prefix}-syrMat`, "#e0f2fe", "#ffffff");
@@ -1048,7 +1158,7 @@
     return {
       root, head, leftArm, rightArm, leftLeg, rightLeg, shirtMat, pantsMat, hardHat, safetyVest,
       props: {
-        guitarProp, bookProp, hoeProp, stampProp, cargoBoxProp,
+        guitarProp, bookProp, hoeProp, lugWrenchProp, stampProp, cargoBoxProp,
         cartProp, bagProp, securityGearProp, walkerDogProp, syringeProp
       }
     };
@@ -1070,7 +1180,7 @@
   const player = BABYLON.MeshBuilder.CreateBox("playerRoot", { width: 0.7, height: 1.8, depth: 0.7 }, scene);
   player.position.set(0, 1.0, 10);
   player.isVisible = false;
-  player.ellipsoid = new BABYLON.Vector3(0.38, 0.9, 0.38);
+  player.ellipsoid = new BABYLON.Vector3(0.36, 0.9, 0.36);
 
   let localAvatar = buildHumanAvatarMesh("local", 1);
   localAvatar.root.parent = player;
@@ -1087,7 +1197,7 @@
 
   let localPetMesh = null;
   let activeEditorMode = null;
-  let shoppingCarryType = ""; // "cart" ou "bag"
+  let shoppingCarryType = "";
   let shoppingCarryTimer = 0;
 
   function updateLocalAvatarAppearance() {
@@ -1303,7 +1413,7 @@
   }
 
   // =========================================================================
-  // 8. CONSTRUÇÃO COMPARTILHADA NA SALA COM EPIs OBRIGATÓRIOS ([B])
+  // 8. CONSTRUÇÃO COMPARTILHADA COM EPIs E COLISÃO SEM PRENDER O JOGADOR ([B])
   // =========================================================================
   const placedMeshesMap = new Map();
   const placedFurnitureMap = new Map();
@@ -1346,7 +1456,7 @@
           <span><strong>[${cat.key}]</strong> ${cat.name.split(" ")[0]} <b>(${count})</b></span>
         </div>`;
       }).join("");
-      hotbar.innerHTML = `<div style="width:100%;text-align:center;color:#fbbf24;font-weight:800;font-size:11px;">🦺 EPIs EQUIPADOS (CAPACETE + COLETE REFLETIVO) • MODO OBRA</div>${itemsHtml}<div style="width:100%;text-align:center;font-size:11px;color:#cbd5e1;"><strong>[ESPAÇO]</strong> Colocar/Pintar • <strong>[X]</strong> Remover • <strong>[C]</strong> Cor • <strong>[B]</strong> Fechar</div>`;
+      hotbar.innerHTML = `<div style="width:100%;text-align:center;color:#fbbf24;font-weight:800;font-size:11px;">🦺 EPIs EQUIPADOS • MODO OBRA</div>${itemsHtml}<div style="width:100%;text-align:center;font-size:11px;color:#cbd5e1;"><strong>[ESPAÇO]</strong> Colocar • <strong>[X]</strong> Remover • <strong>[C]</strong> Cor • <strong>[G]</strong> Desprender • <strong>[B]</strong> Fechar</div>`;
     } else {
       const itemsHtml = FURNITURE_KEYS.map((key, idx) => {
         const cat = FURNITURE_CATALOG[key];
@@ -1357,7 +1467,7 @@
           <span><strong>[${cat.key}]</strong> ${cat.name.split(" ")[0]} <b>(${count})</b></span>
         </div>`;
       }).join("");
-      hotbar.innerHTML = `<div style="width:100%;text-align:center;color:#d8b4fe;font-weight:800;font-size:11px;">MÓVEIS & ELETRODOMÉSTICOS</div>${itemsHtml}<div style="width:100%;text-align:center;font-size:11px;color:#cbd5e1;"><strong>[ESPAÇO]</strong> Posicionar • <strong>[X]</strong> Guardar • <strong>[M]</strong> Fechar</div>`;
+      hotbar.innerHTML = `<div style="width:100%;text-align:center;color:#d8b4fe;font-weight:800;font-size:11px;">MÓVEIS & ELETRODOMÉSTICOS</div>${itemsHtml}<div style="width:100%;text-align:center;font-size:11px;color:#cbd5e1;"><strong>[ESPAÇO]</strong> Posicionar • <strong>[X]</strong> Guardar • <strong>[G]</strong> Desprender • <strong>[M]</strong> Fechar</div>`;
     }
   }
 
@@ -1385,6 +1495,7 @@
           const mat = makeMat(`bmat-${k}`, blk.color || cat.color);
           if (blk.type === "janela") mat.alpha = 0.72;
           mesh.material = mat;
+          mesh.checkCollisions = (blk.type !== "porta" && blk.type !== "grama");
           placedMeshesMap.set(k, mesh);
         });
 
@@ -1394,6 +1505,7 @@
           const mesh = BABYLON.MeshBuilder.CreateBox(`furn-${k}`, { width: cat.width, height: cat.height, depth: cat.depth }, scene);
           mesh.position.set(f.gx, cat.height / 2, f.gz);
           mesh.material = makeMat(`fmat-${k}`, cat.color);
+          mesh.checkCollisions = true;
           placedFurnitureMap.set(k, mesh);
         });
       } else {
@@ -1408,6 +1520,16 @@
         ownedCarNode.setEnabled(true);
         ownedCarNode.position.set(lot.x + 5.2, 0, lot.z - 8.5);
       }
+    }
+  }
+
+  function nudgePlayerOutOfPlacedSpot(gx, gz) {
+    const dx = player.position.x - gx;
+    const dz = player.position.z - gz;
+    if (Math.abs(dx) < 0.95 && Math.abs(dz) < 0.95) {
+      player.position.x -= Math.sin(player.rotation.y) * 1.1;
+      player.position.z -= Math.cos(player.rotation.y) * 1.1;
+      player.position.y = 1.0;
     }
   }
 
@@ -1434,8 +1556,8 @@
   }
 
   async function placeOrPaintBlock() {
-    const gx = Math.round(player.position.x + Math.sin(player.rotation.y) * 1.45);
-    const gz = Math.round(player.position.z + Math.cos(player.rotation.y) * 1.45);
+    const gx = Math.round(player.position.x + Math.sin(player.rotation.y) * 1.65);
+    const gz = Math.round(player.position.z + Math.cos(player.rotation.y) * 1.65);
     const editable = getEditableLotAt(gx, gz);
     if (!editable) return notify("⚠️ Você só pode construir no seu terreno ou em um terreno onde foi contratado como Construtor!");
 
@@ -1463,6 +1585,7 @@
 
     blocks.push({ gx, gy, gz, type: toolKey, color: cat.color });
     playerState.inventory[toolKey] = count - 1;
+    nudgePlayerOutOfPlacedSpot(gx, gz);
     await saveLotToRoom(lot.id, { ...lData, blocks });
     modifyStats({ life: 1, econPoints: isContractor ? 8 : 4 });
     sfx.build(); renderHotbar();
@@ -1470,8 +1593,8 @@
   }
 
   async function placeFurnitureItem() {
-    const gx = Math.round(player.position.x + Math.sin(player.rotation.y) * 1.5);
-    const gz = Math.round(player.position.z + Math.cos(player.rotation.y) * 1.5);
+    const gx = Math.round(player.position.x + Math.sin(player.rotation.y) * 1.75);
+    const gz = Math.round(player.position.z + Math.cos(player.rotation.y) * 1.75);
     const editable = getEditableLotAt(gx, gz);
     if (!editable || editable.isContractor) return notify("⚠️ Apenas o proprietário pode posicionar móveis dentro do próprio lote.");
 
@@ -1483,6 +1606,7 @@
     const furn = (editable.lData.furniture || []).filter((f) => !(f.gx === gx && f.gz === gz));
     furn.push({ gx, gz, type: fKey });
     playerState.furnitureInventory[fKey] = count - 1;
+    nudgePlayerOutOfPlacedSpot(gx, gz);
     await saveLotToRoom(editable.lot.id, { ...editable.lData, furniture: furn });
     modifyStats({ life: cat.lifeBonus, econPoints: 10 });
     sfx.build(); renderHotbar();
@@ -1490,8 +1614,8 @@
   }
 
   async function removeLastItemAtCursor() {
-    const gx = Math.round(player.position.x + Math.sin(player.rotation.y) * 1.45);
-    const gz = Math.round(player.position.z + Math.cos(player.rotation.y) * 1.45);
+    const gx = Math.round(player.position.x + Math.sin(player.rotation.y) * 1.65);
+    const gz = Math.round(player.position.z + Math.cos(player.rotation.y) * 1.65);
     const editable = getEditableLotAt(gx, gz);
     if (!editable) return;
 
@@ -1533,7 +1657,11 @@
       p.guitarProp.setEnabled(act === "guitar_play");
       p.bookProp.setEnabled(act === "sit_read" || act === "teach_class");
       p.hoeProp.setEnabled(act === "farm_hoe");
-      p.stampProp.setEnabled(act === "office_type_stamp" || act === "prefecture_admin" || act === "mechanic_tire");
+      if (p.lugWrenchProp) {
+        p.lugWrenchProp.setEnabled(act === "mechanic_tire");
+        if (act === "mechanic_tire") p.lugWrenchProp.rotation.y = t * 10;
+      }
+      p.stampProp.setEnabled(act === "office_type_stamp" || act === "prefecture_admin");
       p.cargoBoxProp.setEnabled(act === "market_carry_box");
       p.cartProp.setEnabled(carryType === "cart");
       p.bagProp.setEnabled(carryType === "bag");
@@ -1550,13 +1678,16 @@
       return;
     }
 
-    av.root.rotation.x = act === "farm_harvest" ? 0.35 : 0;
+    av.root.rotation.x = act === "farm_harvest" ? 0.55 : (act === "mechanic_tire" ? 0.25 : 0);
     const isSitting = ["sit_study", "sit_eat", "sit_read", "office_type_stamp", "prefecture_admin", "pray_kneel"].includes(act);
-    av.root.position.y = isSitting ? -1.22 : (act === "farm_harvest" ? -1.28 : -0.95);
+    av.root.position.y = isSitting ? -1.22 : ((act === "farm_harvest" || act === "mechanic_tire") ? -1.36 : -0.95);
 
     if (isSitting) {
       av.leftLeg.rotation.x = -1.45;
       av.rightLeg.rotation.x = -1.45;
+    } else if (act === "farm_harvest" || act === "mechanic_tire") {
+      av.leftLeg.rotation.x = -1.2;
+      av.rightLeg.rotation.x = -1.2;
     } else if (act === "dog_walker") {
       av.leftLeg.rotation.x = Math.sin(t * 9) * 0.55;
       av.rightLeg.rotation.x = -Math.sin(t * 9) * 0.55;
@@ -1574,7 +1705,7 @@
         av.leftArm.rotation.x = -0.85;
         av.head.rotation.x = 0.25 + Math.sin(t * 4) * 0.06;
         break;
-      case "teach_class": // Professor na Escola Estadual Pérola
+      case "teach_class":
         av.leftArm.rotation.x = -0.95;
         av.rightArm.rotation.x = -1.35 + Math.sin(t * 10) * 0.35;
         av.head.rotation.y = Math.sin(t * 3) * 0.2;
@@ -1598,38 +1729,39 @@
           av.rightArm.rotation.x = -0.65 - Math.abs(Math.sin(t * 8)) * 0.75;
         }
         break;
-      case "market_carry_box": // Carregando caixas no Supermercado
+      case "market_carry_box":
         av.leftArm.rotation.x = -1.15;
         av.rightArm.rotation.x = -1.15;
         av.leftLeg.rotation.x = Math.sin(t * 8) * 0.45;
         av.rightLeg.rotation.x = -Math.sin(t * 8) * 0.45;
         break;
-      case "market_cashier": // Caixa Registradora do Supermercado
+      case "market_cashier":
         av.rightArm.rotation.x = -1.0 + Math.sin(t * 14) * 0.4;
         av.leftArm.rotation.x = -0.85;
         break;
-      case "security_guard": // Segurança Patrimonial com rádio/lanterna
+      case "security_guard":
         av.rightArm.rotation.x = -0.95;
         av.leftArm.rotation.x = 0.1;
         av.head.rotation.y = Math.sin(t * 2.5) * 0.35;
         break;
-      case "dog_walker": // Passeando com cãozinho na guia
+      case "dog_walker":
         av.rightArm.rotation.x = -0.65;
         av.leftArm.rotation.x = -Math.sin(t * 9) * 0.45;
         if (p && p.walkerDogProp) p.walkerDogProp.position.y = Math.abs(Math.sin(t * 12)) * 0.08;
         break;
-      case "vaccine_injection": // Recebendo ou aplicando injeção/vacina
+      case "vaccine_injection":
         av.rightArm.rotation.x = -1.25 + Math.sin(t * 6) * 0.2;
         av.leftArm.rotation.x = -0.45;
         break;
       case "farm_hoe":
-        av.rightArm.rotation.x = -0.5 - Math.abs(Math.sin(t * 6.5)) * 1.1;
-        av.leftArm.rotation.x = -0.4 - Math.abs(Math.sin(t * 6.5)) * 0.8;
-        av.root.rotation.x = Math.abs(Math.sin(t * 6.5)) * 0.18;
+        av.rightArm.rotation.x = -0.45 - Math.abs(Math.sin(t * 6.5)) * 1.25;
+        av.leftArm.rotation.x = -0.35 - Math.abs(Math.sin(t * 6.5)) * 0.95;
+        av.root.rotation.x = Math.abs(Math.sin(t * 6.5)) * 0.24;
         break;
       case "farm_harvest":
-        av.leftArm.rotation.x = -1.1 + Math.sin(t * 8) * 0.35;
-        av.rightArm.rotation.x = -1.1 + Math.cos(t * 8) * 0.35;
+        av.leftArm.rotation.x = -1.25 + Math.sin(t * 9) * 0.4;
+        av.rightArm.rotation.x = -1.25 + Math.cos(t * 9) * 0.4;
+        av.head.rotation.x = 0.25;
         break;
       case "guitar_play":
         av.leftArm.rotation.x = -1.15;
@@ -1642,9 +1774,8 @@
         av.rightArm.rotation.x = -1.05 + Math.cos(t * 15) * 0.25;
         break;
       case "mechanic_tire":
-        av.root.position.y = -1.12;
-        av.rightArm.rotation.x = -1.2 + Math.sin(t * 16) * 0.45;
-        av.leftArm.rotation.x = -0.9;
+        av.rightArm.rotation.x = -1.25 + Math.sin(t * 16) * 0.35;
+        av.leftArm.rotation.x = -1.1 + Math.cos(t * 16) * 0.3;
         break;
       case "car_wash":
         av.rightArm.rotation.x = -1.3 + Math.sin(t * 11) * 0.5;
@@ -1752,7 +1883,7 @@
     activeJob = {
       type: "faint_hospital", elapsed: 0, duration: 4.0, tickTimer: 0,
       onComplete: () => {
-        player.position.set(17, 1.0, 19.5);
+        player.position.set(17, 1.0, 18.2);
         const fee = Math.min(120, playerState.money);
         playerState.money = Math.round((playerState.money - fee) * 100) / 100;
         playerState.faintCount = (playerState.faintCount || 0) + 1;
@@ -1769,7 +1900,6 @@
     activeJob.tickTimer += delta;
     const t = activeJob.elapsed;
 
-    // Movimento especial de caminhada durante o turno (Passeador de Cães e Carregar Caixas)
     if (activeJob.type === "dog_walker") {
       const ang = t * 0.9;
       player.position.x = 22 + Math.cos(ang) * 4.5;
@@ -1777,7 +1907,7 @@
       player.rotation.y = Math.atan2(-Math.sin(ang), Math.cos(ang));
       if (activeJob.tickTimer >= 1.4) { activeJob.tickTimer = 0; sfx.petSound(); }
     } else if (activeJob.type === "market_carry_box") {
-      player.position.z = -9.8 + Math.sin(t * 2.5) * 1.4;
+      player.position.z = -8.6 + Math.sin(t * 2.5) * 0.8;
       player.rotation.y = Math.cos(t * 2.5) >= 0 ? 0 : Math.PI;
       if (activeJob.tickTimer >= 0.9) { activeJob.tickTimer = 0; sfx.workTick(); }
     } else if (activeJob.type === "market_cashier") {
@@ -1790,6 +1920,8 @@
       }
     } else if (activeJob.type === "farm_hoe") {
       if (activeJob.tickTimer >= 0.65) { activeJob.tickTimer = 0; sfx.hoeHit(); }
+    } else if (activeJob.type === "mechanic_tire") {
+      if (activeJob.tickTimer >= 0.45) { activeJob.tickTimer = 0; sfx.wrenchSound(); }
     } else if (activeJob.type === "guitar_play") {
       if (activeJob.tickTimer >= 0.9) { activeJob.tickTimer = 0; sfx.guitarStrum(); }
     } else if (activeJob.type === "sit_study" || activeJob.type === "sit_read" || activeJob.type === "teach_class") {
@@ -1944,7 +2076,7 @@
             stationLabel: `${roleTitle} #${idx + 1}`,
             type: opts.animType || "work",
             targetPos: pos,
-            faceAngle: opts.faceAngle || 0,
+            faceAngle: typeof pos.faceAngle === "number" ? pos.faceAngle : (opts.faceAngle || 0),
             duration: opts.duration || 4.2,
             requiresFormalClothes: Boolean(opts.formal),
             requiresDiploma: Boolean(opts.diploma),
@@ -1996,7 +2128,7 @@
       addActionBtn(body, "Sentar na Carteira e Estudar (+1 Presença)", "Senta na carteira escolar 3D e registra presença", "+1 Aula | +15 pts", () => {
         startInstantAction({
           type: "sit_study",
-          targetPos: { x: -16, z: -9.15 },
+          targetPos: { x: -16, z: -8.6 },
           faceAngle: Math.PI,
           duration: 3.2,
           startMsg: "📚 Estudando na Escola Estadual Pérola...",
@@ -2013,7 +2145,7 @@
         body,
         "escola_perola_prof",
         "Professor(a) — Escola Estadual Pérola (Exige Diploma)",
-        [{ x: -19.2, z: -10.1 }, { x: -18.0, z: -10.1 }],
+        [{ x: -19.2, z: -9.8 }, { x: -18.0, z: -9.8 }],
         420,
         70,
         3,
@@ -2076,7 +2208,7 @@
         body,
         "prefeitura_aux_adm",
         "Auxiliar Administrativo — Prefeitura Municipal",
-        [{ x: -18, z: 10.1 }, { x: -16, z: 10.1 }],
+        [{ x: -18, z: 9.8 }, { x: -16, z: 9.8 }],
         215,
         35,
         3,
@@ -2086,7 +2218,7 @@
         body,
         "prefeitura_seguranca",
         "Segurança / Guarda Municipal",
-        [{ x: -14.5, z: 10.5 }],
+        [{ x: -14.2, z: 10.2 }],
         225,
         35,
         6,
@@ -2126,7 +2258,7 @@
         body,
         "mercado_caixa",
         "Operador(a) de Caixa Registradora",
-        [{ x: 13.5, z: -9.1 }, { x: 15.5, z: -9.1 }],
+        [{ x: 13.5, z: -8.8 }, { x: 15.5, z: -8.8 }],
         195,
         30,
         4,
@@ -2136,7 +2268,7 @@
         body,
         "mercado_estoque",
         "Repositor(a) — Carregar Caixas de Estoque",
-        [{ x: 18.8, z: -9.8 }, { x: 19.6, z: -9.8 }],
+        [{ x: 17.8, z: -8.6 }, { x: 20.6, z: -8.6 }],
         185,
         28,
         10,
@@ -2151,7 +2283,7 @@
         body,
         "petshop_walker",
         "🐶 Passeador(a) de Cães (Leva o cãozinho na guia pela praça)",
-        [{ x: 24.5, z: 9.2 }, { x: 26.5, z: 9.2 }],
+        [{ x: 23.2, z: 9.2 }, { x: 26.8, z: 9.2 }],
         175,
         32,
         6,
@@ -2188,7 +2320,7 @@
       addActionBtn(body, "💉 Tomar Injeção / Vacina Imunizante", "Recebe aplicação de seringa 3D, cura virose e garante imunidade prolongada", "-R$ 25 | Cura + Imunidade", () => {
         if (playerState.money < 25) { sfx.alert(); return notify("⚠️ Saldo insuficiente."); }
         startInstantAction({
-          type: "vaccine_injection", targetPos: { x: 17, z: 19.6 }, faceAngle: Math.PI, duration: 3.0,
+          type: "vaccine_injection", targetPos: { x: 17, z: 18.4 }, faceAngle: Math.PI, duration: 3.0,
           startMsg: "💉 Aplicando injeção/vacina imunizante na Unidade de Saúde...",
           onComplete: () => {
             playerState.isSick = false;
@@ -2217,7 +2349,7 @@
       addActionBtn(body, "💉 Injeção Antiviral Rápida na Farmácia", "Aplicação intramuscular para imunidade e recuperação rápida", "-R$ 40 | Imunidade +18 VIDA", () => {
         if (playerState.money < 40) { sfx.alert(); return notify("⚠️ Saldo insuficiente."); }
         startInstantAction({
-          type: "vaccine_injection", targetPos: { x: 5, z: 11.5 }, faceAngle: 0, duration: 2.8,
+          type: "vaccine_injection", targetPos: { x: 5, z: 11.2 }, faceAngle: 0, duration: 2.8,
           startMsg: "💉 Aplicando injeção antiviral na Farmácia...",
           onComplete: () => {
             playerState.isSick = false;
@@ -2236,7 +2368,7 @@
         notify("😷 Proteção ativada!");
         modal.classList.add("hidden");
       });
-      renderStationWorkButtons(body, "farmacia_balcao", "Atendente / Farmacêutico", [{ x: 4, z: 11.5 }, { x: 6, z: 11.5 }], 220, 35, 4, { formal: true, lifeCost: -8 });
+      renderStationWorkButtons(body, "farmacia_balcao", "Atendente / Farmacêutico", [{ x: 4, z: 11.2 }, { x: 6, z: 11.2 }], 220, 35, 4, { formal: true, lifeCost: -8 });
       modal.classList.remove("hidden");
       return;
     }
@@ -2256,9 +2388,9 @@
         modifyStats({ money: amt });
         sfx.coin(); updateHUD(); openInteractionModal(target);
       });
-      renderStationWorkButtons(body, "banco_seguranca", "Segurança Patrimonial do Banco", [{ x: 31.5, z: 20.2 }, { x: 36.5, z: 20.2 }], 230, 36, 5, { animType: "security_guard", lifeCost: -9, faceAngle: Math.PI });
-      renderStationWorkButtons(body, "banco_guiche", "Atendimento Bancário (Traje Formal)", [{ x: 33, z: 20 }, { x: 35, z: 20 }], 200, 30, 3, { formal: true, lifeCost: -8 });
-      renderStationWorkButtons(body, "banco_analista", "Analista Financeiro (Diploma + Traje Formal)", [{ x: 34, z: 20 }], 380, 60, 3, { diploma: true, formal: true, lifeCost: -7 });
+      renderStationWorkButtons(body, "banco_seguranca", "Segurança Patrimonial do Banco", [{ x: 31.5, z: 18.8 }, { x: 36.5, z: 18.8 }], 230, 36, 5, { animType: "security_guard", lifeCost: -9, faceAngle: Math.PI });
+      renderStationWorkButtons(body, "banco_guiche", "Atendimento Bancário (Traje Formal)", [{ x: 33, z: 18.5 }, { x: 35, z: 18.5 }], 200, 30, 3, { formal: true, lifeCost: -8 });
+      renderStationWorkButtons(body, "banco_analista", "Analista Financeiro (Diploma + Traje Formal)", [{ x: 34, z: 18.5 }], 380, 60, 3, { diploma: true, formal: true, lifeCost: -7 });
       modal.classList.remove("hidden");
       return;
     }
@@ -2285,7 +2417,7 @@
         });
       });
 
-      renderStationWorkButtons(body, "loja_roupas", "Consultor(a) de Moda", [{ x: -6, z: 11.5 }, { x: -4, z: 11.5 }], 190, 30, 3, { formal: true, lifeCost: -8 });
+      renderStationWorkButtons(body, "loja_roupas", "Consultor(a) de Moda", [{ x: -6, z: 11.2 }, { x: -4, z: 11.2 }], 190, 30, 3, { formal: true, lifeCost: -8 });
       modal.classList.remove("hidden");
       return;
     }
@@ -2429,20 +2561,33 @@
     }
 
     if (target.id === "fabrica") {
-      renderStationWorkButtons(body, "fabrica_linha", "Bancada da Linha de Montagem", [{ x: -36, z: -10.5 }, { x: -34, z: -10.5 }, { x: -32, z: -10.5 }], 210, 35, 10, { animType: "factory_bench", faceAngle: Math.PI });
+      renderStationWorkButtons(body, "fabrica_linha", "Bancada da Linha de Montagem", [{ x: -36, z: -10.3 }, { x: -34, z: -10.3 }, { x: -32, z: -10.3 }], 210, 35, 10, { animType: "factory_bench", faceAngle: Math.PI });
     } else if (target.id === "fazenda") {
-      renderStationWorkButtons(body, "fazenda_canteiro", "Capinar Canteiro com Enxada", [{ x: -4.5, z: -38.3 }, { x: 0, z: -38.3 }, { x: 4.5, z: -38.3 }], 185, 30, 10, { animType: "farm_hoe", faceAngle: 0 });
-      addActionBtn(body, "Colher Hortaliças Frescas", "Agacha no canteiro e colhe alimentos gratuitos", "Gratuito | Comida OK | +10 VIDA", () => {
+      renderStationWorkButtons(body, "fazenda_canteiro", "Capinar Canteiro com Enxada (Grande Lavoura)", [{ x: -4.4, z: -36.5 }, { x: 0, z: -36.5 }, { x: 4.4, z: -36.5 }], 185, 30, 10, { animType: "farm_hoe", faceAngle: Math.PI });
+      addActionBtn(body, "Agachar e Colher Hortaliças Frescas", "Agacha-se na grande lavoura e colhe hortaliças com as mãos", "Gratuito | Comida OK | +10 VIDA", () => {
         startInstantAction({
-          type: "farm_harvest", targetPos: { x: 0, z: -38.3 }, faceAngle: 0, duration: 3.0,
-          startMsg: "🥬 Colhendo hortaliças frescas no canteiro...",
+          type: "farm_harvest", targetPos: { x: 0, z: -36.8 }, faceAngle: Math.PI, duration: 3.4,
+          startMsg: "🥬 Agachado(a) colhendo hortaliças frescas na grande lavoura...",
           onComplete: () => { playerState.ateToday = true; modifyStats({ life: 10 }); sfx.heal(); }
         });
       });
     } else if (target.id === "oficina") {
-      renderStationWorkButtons(body, "oficina_box", "Trocar Pneus & Manutenção", [{ x: 14, z: -25.0 }, { x: 18, z: -25.0 }], 235, 38, 12, { animType: "mechanic_tire", faceAngle: Math.PI });
+      // 2 vagas bem posicionadas ao lado das rodas do carro estacionado no box da oficina
+      renderStationWorkButtons(
+        body,
+        "oficina_box",
+        "Trocar Pneu do Carro com Chave de Roda",
+        [
+          { x: 14.8, z: -23.5, faceAngle: Math.PI },
+          { x: 17.2, z: -23.5, faceAngle: Math.PI }
+        ],
+        235,
+        38,
+        12,
+        { animType: "mechanic_tire" }
+      );
     } else if (target.id === "moveis") {
-      renderStationWorkButtons(body, "moveis_doca", "Entrega de Móveis", [{ x: 32, z: -25.5 }, { x: 36, z: -25.5 }], 180, 28, 9, { faceAngle: Math.PI });
+      renderStationWorkButtons(body, "moveis_doca", "Entrega de Móveis", [{ x: 32, z: -25.2 }, { x: 36, z: -25.2 }], 180, 28, 9, { faceAngle: Math.PI });
       Object.values(FURNITURE_CATALOG).forEach((item) => {
         const owned = (playerState.furnitureInventory && playerState.furnitureInventory[item.id]) || 0;
         addActionBtn(body, `Comprar ${item.name} (Mochila: ${owned})`, "Use [M] no seu terreno", `-R$ ${item.price}`, () => {
@@ -2453,10 +2598,34 @@
         });
       });
     } else if (target.id === "carros") {
-      renderStationWorkButtons(body, "carros_lava", "Lavagem Automotiva", [{ x: -35.3, z: -27.8 }, { x: -32.7, z: -27.8 }], 160, 24, 9, { animType: "car_wash", faceAngle: Math.PI / 2 });
-      renderStationWorkButtons(body, "carros_vendas", "Consultor(a) de Vendas (Com Diploma)", [{ x: -35, z: -25.5 }, { x: -33, z: -25.5 }], 360, 55, 4, { diploma: true, formal: true, lifeCost: -8, faceAngle: Math.PI });
+      renderStationWorkButtons(
+        body,
+        "carros_lava",
+        "Lavagem Automotiva (3 Carros em Exposição)",
+        [
+          { x: -38.6, z: -27.4, faceAngle: Math.PI / 2 },
+          { x: -32.2, z: -27.4, faceAngle: -Math.PI / 2 }
+        ],
+        160,
+        24,
+        9,
+        { animType: "car_wash" }
+      );
+      renderStationWorkButtons(
+        body,
+        "carros_vendas",
+        "Consultor(a) de Vendas (Com Diploma)",
+        [
+          { x: -35.6, z: -25.0, faceAngle: Math.PI },
+          { x: -32.4, z: -25.0, faceAngle: Math.PI }
+        ],
+        360,
+        55,
+        4,
+        { diploma: true, formal: true, lifeCost: -8 }
+      );
       if (!playerState.hasCar) {
-        addActionBtn(body, "Comprar Carro Próprio", "Estaciona na frente do seu terreno", "-R$ 3.500 | +120 pts", () => {
+        addActionBtn(body, "Comprar Carro Próprio (Modelo Esportivo Vermelho)", "Estaciona na frente do seu terreno", "-R$ 3.500 | +120 pts", () => {
           if (!playerState.ownedLotId) return notify("⚠️ Compre um terreno primeiro!");
           if (playerState.money < 3500) { sfx.alert(); return notify("⚠️ Saldo insuficiente."); }
           playerState.hasCar = true; modifyStats({ money: -3500, econPoints: 120, life: 10 });
@@ -2464,8 +2633,8 @@
         });
       }
     } else if (target.id === "escritorio") {
-      renderStationWorkButtons(body, "escritorio_mesa", "Digitar & Carimbar Documentos (Traje Formal)", [{ x: -35, z: 11.7 }, { x: -33, z: 11.7 }], 200, 30, 3, { animType: "office_type_stamp", formal: true, lifeCost: -8, faceAngle: 0 });
-      renderStationWorkButtons(body, "escritorio_gestor", "Gestor(a) Contábil (Diploma + Traje Formal)", [{ x: -34, z: 11.7 }], 390, 65, 3, { animType: "office_type_stamp", diploma: true, formal: true, lifeCost: -7, faceAngle: 0 });
+      renderStationWorkButtons(body, "escritorio_mesa", "Digitar & Carimbar Documentos (Traje Formal)", [{ x: -35, z: 11.1 }, { x: -33, z: 11.1 }], 200, 30, 3, { animType: "office_type_stamp", formal: true, lifeCost: -8, faceAngle: 0 });
+      renderStationWorkButtons(body, "escritorio_gestor", "Gestor(a) Contábil (Diploma + Traje Formal)", [{ x: -34, z: 11.1 }], 390, 65, 3, { animType: "office_type_stamp", diploma: true, formal: true, lifeCost: -7, faceAngle: 0 });
     } else if (target.id === "deposito") {
       Object.values(MATERIALS_CATALOG).forEach((item) => {
         const owned = playerState.inventory[item.id] || 0;
@@ -2479,7 +2648,7 @@
       addActionBtn(body, "Sentar à Mesa: Prato Feito + Água Mineral", "Senta na mesa do restaurante e faz a refeição do dia", "-R$ 45 | +22 VIDA", () => {
         if (playerState.money < 45) return notify("⚠️ Saldo insuficiente.");
         startInstantAction({
-          type: "sit_eat", targetPos: { x: 9.2, z: 2 }, faceAngle: Math.PI / 2, duration: 3.4,
+          type: "sit_eat", targetPos: { x: 8.6, z: 2 }, faceAngle: Math.PI / 2, duration: 3.4,
           startMsg: "🍽️ Sentado(a) à mesa almoçando e bebendo água...",
           onComplete: () => {
             playerState.ateToday = true; playerState.drankToday = true; playerState.isWeak = false;
@@ -2491,7 +2660,7 @@
       addActionBtn(body, "Deitar na Cama e Dormir (Protegido do Ladrão Noturno)", "Deita na cama 3D do Hotel e amanhece renovado", "-R$ 60 | +25 VIDA", () => {
         if (playerState.money < 60) return notify("⚠️ Saldo insuficiente.");
         startInstantAction({
-          type: "sleep_bed", targetPos: { x: -16, z: -26.2 }, faceAngle: 0, duration: 3.8,
+          type: "sleep_bed", targetPos: { x: -16, z: -24.5 }, faceAngle: Math.PI, duration: 3.8,
           startMsg: "😴 Deitado(a) na cama do Hotel dormindo...",
           onComplete: () => { simHour = 7.0; modifyStats({ money: -60, life: 25 }); sfx.heal(); }
         });
@@ -2499,7 +2668,7 @@
     } else if (target.id === "cultura") {
       addActionBtn(body, "Subir ao Palco e Tocar Violão", "Sobe no palco cultural e toca acordes ao vivo", "Gratuito | +18 VIDA", () => {
         startInstantAction({
-          type: "guitar_play", targetPos: { x: 0, z: 21.0 }, faceAngle: Math.PI, duration: 4.0,
+          type: "guitar_play", targetPos: { x: 0, z: 19.3 }, faceAngle: Math.PI, duration: 4.0,
           startMsg: "🎸 Tocando violão no palco do Centro Cultural...",
           onComplete: () => { modifyStats({ life: 18, econPoints: 15 }); }
         });
@@ -2526,7 +2695,7 @@
       const book = BOOK_TITLES[Math.floor(Math.random() * BOOK_TITLES.length)];
       addActionBtn(body, `Sentar e Ler "${book}" no Banco`, "Senta-se no banco da praça com livro na mão", "Gratuito | +14 VIDA", () => {
         startInstantAction({
-          type: "sit_read", targetPos: { x: target.x, z: target.z }, faceAngle: target.sitAngle, duration: 3.4,
+          type: "sit_read", targetPos: { x: target.x + Math.sin(target.sitAngle) * 0.75, z: target.z + Math.cos(target.sitAngle) * 0.75 }, faceAngle: target.sitAngle, duration: 3.4,
           startMsg: `📖 Lendo "${book}" no banco da praça...`,
           onComplete: () => { modifyStats({ life: 14, econPoints: 10 }); }
         });
@@ -2826,7 +2995,7 @@
   };
 
   // =========================================================================
-  // 14. CONTROLES DE TECLADO E LOOP PRINCIPAL 3D (MULTIPLAYER SINCRONIZADO)
+  // 14. CONTROLES DE TECLADO (INCLUINDO [G] DESPRENDER) E LOOP PRINCIPAL 3D
   // =========================================================================
   const keys = Object.create(null);
   let nearbyTarget = null;
@@ -2841,6 +3010,12 @@
     if (!started || activeJob) return;
 
     if (k === "e" && nearbyTarget) openInteractionModal(nearbyTarget);
+    if (k === "g") {
+      player.position.x -= Math.sin(player.rotation.y) * 1.4;
+      player.position.z -= Math.cos(player.rotation.y) * 1.4;
+      player.position.y = 1.0;
+      notify("🔓 Posição desbloqueada!");
+    }
     if (k === "p" && playerState.pet) {
       modifyStats({ life: 5 });
       sfx.petSound();
@@ -3009,8 +3184,8 @@
       broadcastMyPosition(isMoving);
 
       if (activeEditorMode) {
-        const gx = Math.round(player.position.x + Math.sin(player.rotation.y) * 1.45);
-        const gz = Math.round(player.position.z + Math.cos(player.rotation.y) * 1.45);
+        const gx = Math.round(player.position.x + Math.sin(player.rotation.y) * 1.65);
+        const gz = Math.round(player.position.z + Math.cos(player.rotation.y) * 1.65);
         if (getEditableLotAt(gx, gz)) {
           ghostBox.isVisible = true;
           ghostBox.position.set(gx, 0.5, gz);
