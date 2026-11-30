@@ -120,27 +120,27 @@
   ];
 
   const BUILDINGS = [
-    { id: "escola", name: "ESCOLA ESTADUAL PÉROLA", tag: "25 AULAS, DIPLOMA & DOCÊNCIA", x: -16, z: -15, width: 11, depth: 8, height: 5.5, color: "#e6b84c", roofColor: "#2b3a42", description: "Sente-se na carteira para estudar e conquistar seu Diploma Oficial, ou trabalhe como Professor(a) na lousa da Escola Estadual Pérola!" },
-    { id: "mercado", name: "SUPERMERCADO CENTRAL", tag: "CAIXA, ESTOQUE & CARRINHO", x: 16, z: -15, width: 11, depth: 8, height: 4.5, color: "#d96b43", roofColor: "#334155", description: "Compre com carrinho ou sacola, trabalhe carregando caixas de estoque ou opere a caixa registradora!" },
+    { id: "escola", name: "ESCOLA ESTADUAL PÉROLA", tag: "1 AULA/DIA, DIPLOMA & DOCÊNCIA", x: -16, z: -15, width: 11, depth: 8, height: 5.5, color: "#e6b84c", roofColor: "#2b3a42", description: "Assista a 1 aula por ciclo Dia/Noite para somar 25 presenças e conquistar seu Diploma Oficial, ou trabalhe como Professor(a)!" },
+    { id: "mercado", name: "SUPERMERCADO CENTRAL", tag: "CAIXA, ESTOQUE & CARRINHO", x: 16, z: -15, width: 11, depth: 8, height: 4.5, color: "#d96b43", roofColor: "#334155", description: "Compre com carrinho ou sacola, trabalhe carregando caixas de estoque ou opere a caixa registradora (1 turno/dia)!" },
     { id: "restaurante", name: "RESTAURANTE & ÁGUA", tag: "ALIMENTAÇÃO & HIDRATAÇÃO", x: 16, z: 2, width: 9, depth: 7, height: 4.6, color: "#ea580c", roofColor: "#431407", description: "Sente-se à mesa do restaurante para fazer sua refeição completa e beber água mineral diariamente!" },
-    { id: "farmacia", name: "FARMÁCIA & DROGARIA", tag: "SAÚDE, ANTIGRIPAL & VACINA", x: 5, z: 16, width: 8, depth: 7, height: 4.8, color: "#10b981", roofColor: "#064e3b", description: "Compre antigripal, máscara, tome injeção imunizante ou trabalhe no balcão!" },
-    { id: "roupas", name: "LOJA DE ROUPAS & ESTILO", tag: "MODA, REPARO & EMPREGO", x: -5, z: 16, width: 8, depth: 7, height: 4.8, color: "#ec4899", roofColor: "#831843", description: "Renove roupas velhas/rasgadas, compre trajes executivos ou trabalhe na loja!" },
-    { id: "petshop", name: "PET SHOP & PASSEADOR", tag: "ADOÇÃO & PASSEIO COM CÃES", x: 26, z: 14, width: 8, depth: 7, height: 4.6, color: "#f97316", roofColor: "#7c2d12", description: "Adote um pet 3D ou trabalhe como Passeador(a) de Cães levando o cãozinho na guia pela praça!" },
+    { id: "farmacia", name: "FARMÁCIA & DROGARIA", tag: "SAÚDE, ANTIGRIPAL & VACINA", x: 5, z: 16, width: 8, depth: 7, height: 4.8, color: "#10b981", roofColor: "#064e3b", description: "Compre antigripal, máscara, tome injeção imunizante ou trabalhe no balcão (1 turno/dia)!" },
+    { id: "roupas", name: "LOJA DE ROUPAS & ESTILO", tag: "MODA, REPARO & EMPREGO", x: -5, z: 16, width: 8, depth: 7, height: 4.8, color: "#ec4899", roofColor: "#831843", description: "Renove roupas velhas/rasgadas, compre trajes executivos ou trabalhe na loja (1 turno/dia)!" },
+    { id: "petshop", name: "PET SHOP & PASSEADOR", tag: "ADOÇÃO & PASSEIO COM CÃES", x: 26, z: 14, width: 8, depth: 7, height: 4.6, color: "#f97316", roofColor: "#7c2d12", description: "Adote um pet 3D ou trabalhe como Passeador(a) de Cães levando o cãozinho na guia pela praça (1 turno/dia)!" },
     { id: "construtora", name: "CONSTRUTORA & ENGENHARIA", tag: "PROFISSÃO CONSTRUTOR & EPIs", x: 34, z: -6, width: 10, depth: 7, height: 5.2, color: "#eab308", roofColor: "#422006", description: "Registre-se como Construtor(a) Civil (com uso obrigatório de EPIs na obra) ou trabalhe em obras públicas!" },
     { id: "deposito", name: "DEPÓSITO & CONSTRUÇÃO", tag: "MATERIAIS DE OBRA (INV. 1)", x: 34, z: -18, width: 11, depth: 8, height: 4.8, color: "#f59e0b", roofColor: "#1e293b", description: "Compre tijolos, telhas, portas, janelas, cercas de segurança e tintas para sua casa." },
-    { id: "moveis", name: "LOJA DE MÓVEIS & LAR", tag: "EMPREGO & MÓVEIS (INV. 2)", x: 34, z: -32, width: 11, depth: 8, height: 5.0, color: "#9333ea", roofColor: "#3b0764", description: "Trabalhe carregando móveis (2 vagas) ou compre cama, sofá, geladeira e TV!" },
-    { id: "carros", name: "CONCESSIONÁRIA & AUTO", tag: "3 CARROS EM EXPOSIÇÃO & VENDAS", x: -34, z: -34, width: 12, depth: 8, height: 5.2, color: "#dc2626", roofColor: "#450a0a", description: "Lave os 3 carros em exposição, venda veículos (2 vagas com Diploma) ou compre seu carro próprio!" },
-    { id: "fabrica", name: "FÁBRICA DE ELETRÔNICOS", tag: "INDÚSTRIA & BANCADAS (3 VAGAS)", x: -34, z: -18, width: 12, depth: 9, height: 6.0, color: "#475569", roofColor: "#0f172a", description: "Opere a bancada eletrônica da linha de montagem com 3 postos de trabalho simultâneos." },
-    { id: "oficina", name: "OFICINA MECÂNICA", tag: "TROCA DE PNEU NO CARRO (2 VAGAS)", x: 16, z: -32, width: 11, depth: 8, height: 4.8, color: "#0284c7", roofColor: "#0f172a", description: "Trabalhe como mecânico(a) trocando os pneus do carro no box com chave de roda (2 vagas disponíveis)." },
-    { id: "hotel", name: "HOTEL & POUSADA", tag: "HOSPEDAGEM, CAMA & REFEIÇÃO", x: -16, z: -32, width: 10, depth: 8, height: 6.2, color: "#8b5cf6", roofColor: "#1e1b4b", description: "Deite-se na cama do Hotel para dormir protegido do ladrão noturno!" },
+    { id: "moveis", name: "LOJA DE MÓVEIS & LAR", tag: "EMPREGO & MÓVEIS (INV. 2)", x: 34, z: -32, width: 11, depth: 8, height: 5.0, color: "#9333ea", roofColor: "#3b0764", description: "Trabalhe carregando móveis (1 turno/dia) ou compre cama, sofá, geladeira e TV!" },
+    { id: "carros", name: "CONCESSIONÁRIA & AUTO", tag: "3 CARROS EM EXPOSIÇÃO & VENDAS", x: -34, z: -34, width: 12, depth: 8, height: 5.2, color: "#dc2626", roofColor: "#450a0a", description: "Lave os 3 carros em exposição, venda veículos (com Diploma) ou compre seu carro próprio!" },
+    { id: "fabrica", name: "FÁBRICA DE ELETRÔNICOS", tag: "INDÚSTRIA & BANCADAS (3 VAGAS)", x: -34, z: -18, width: 12, depth: 9, height: 6.0, color: "#475569", roofColor: "#0f172a", description: "Opere a bancada eletrônica da linha de montagem com 3 postos de trabalho simultâneos (1 turno/dia)." },
+    { id: "oficina", name: "OFICINA MECÂNICA", tag: "TROCA DE PNEU NO CARRO (2 VAGAS)", x: 16, z: -32, width: 11, depth: 8, height: 4.8, color: "#0284c7", roofColor: "#0f172a", description: "Trabalhe como mecânico(a) trocando os pneus do carro no box com chave de roda (1 turno/dia)." },
+    { id: "hotel", name: "HOTEL & POUSADA", tag: "HOSPEDAGEM, CAMA & REFEIÇÃO", x: -16, z: -32, width: 10, depth: 8, height: 6.2, color: "#8b5cf6", roofColor: "#1e1b4b", description: "Deite-se na cama do Hotel para dormir protegido do ladrão noturno e amanhecer no próximo dia!" },
     { id: "banco", name: "BANCO & SEGURANÇA", tag: "POUPANÇA, CAIXA & VIGILÂNCIA", x: 34, z: 25, width: 11, depth: 8, height: 5.8, color: "#0f766e", roofColor: "#134e4a", description: "Guarde dinheiro na Poupança (+3%/dia), trabalhe nos guichês ou atue como Segurança Patrimonial!" },
-    { id: "escritorio", name: "ESCRITÓRIO ADMINISTRATIVO", tag: "GESTÃO & CONTABILIDADE (2 VAGAS)", x: -34, z: 18, width: 11, depth: 8, height: 5.6, color: "#334155", roofColor: "#0f172a", description: "Sente-se na mesa para digitar no computador e carimbar documentos em 2 postos simultâneos!" },
+    { id: "escritorio", name: "ESCRITÓRIO ADMINISTRATIVO", tag: "GESTÃO & CONTABILIDADE (2 VAGAS)", x: -34, z: 18, width: 11, depth: 8, height: 5.6, color: "#334155", roofColor: "#0f172a", description: "Sente-se na mesa para digitar no computador e carimbar documentos (1 turno/dia)!" },
     { id: "cultura", name: "CENTRO CULTURAL & MÚSICA", tag: "ARTE, VIOLÃO & PALCO", x: 0, z: 26, width: 11, depth: 7, height: 5.2, color: "#db2777", roofColor: "#831843", description: "Suba ao palco cultural para tocar violão e celebrar a cultura comunitária." },
-    { id: "prefeitura", name: "PREFEITURA MUNICIPAL", tag: "AUXILIAR ADM., SEGURANÇA & CESTA", x: -17, z: 16, width: 10, depth: 8, height: 6, color: "#5b8fb9", roofColor: "#1e293b", description: "Trabalhe como Auxiliar Administrativo (2 vagas), Segurança Municipal ou solicite Cesta Básica de emergência!" },
+    { id: "prefeitura", name: "PREFEITURA MUNICIPAL", tag: "AUXILIAR ADM., SEGURANÇA & CESTA", x: -17, z: 16, width: 10, depth: 8, height: 6, color: "#5b8fb9", roofColor: "#1e293b", description: "Trabalhe como Auxiliar Administrativo, Segurança Municipal (1 turno/dia) ou solicite Cesta Básica de emergência!" },
     { id: "hospital", name: "UNIDADE DE SAÚDE", tag: "SAÚDE, INJEÇÃO & EMERGÊNCIA", x: 17, z: 25, width: 10, depth: 8, height: 5, color: "#e2e8f0", roofColor: "#b91c1c", description: "Check-up gratuito, aplicação de Injeção/Vacina imunizante ou atendimento de emergência." },
     { id: "igreja", name: "IGREJA & AÇÃO SOCIAL", tag: "FÉ, VALORES & CONVIVÊNCIA", x: -34, z: 2, width: 8, depth: 11, height: 6.5, color: "#f8fafc", roofColor: "#7c2d12", description: "Espaço voluntário de espiritualidade, oração, reflexão e solidariedade comunitária." },
     { id: "esporte", name: "ARENA ESPORTE & LAZER", tag: "ESPORTE & FUTEBOL", x: 34, z: 5, width: 10, depth: 10, height: 0.12, isFlatArena: true, color: "#16a34a", roofColor: "#15803d", description: "Entre em campo livremente para chutar a bola no gol e recuperar sua disposição física!" },
-    { id: "fazenda", name: "FAZENDA & AGRICULTURA", tag: "GRANDE LAVOURA & HORTALIÇAS (3 VAGAS)", x: 0, z: -32, width: 10, depth: 7, height: 5.0, color: "#b91c1c", roofColor: "#fefce8", description: "Trabalhe capinando com enxada na grande lavoura (3 canteiros amplos) ou agache-se para colher hortaliças frescas." }
+    { id: "fazenda", name: "FAZENDA & AGRICULTURA", tag: "GRANDE LAVOURA & HORTALIÇAS (3 VAGAS)", x: 0, z: -32, width: 10, depth: 7, height: 5.0, color: "#b91c1c", roofColor: "#fefce8", description: "Trabalhe capinando com enxada na grande lavoura (1 turno/dia) ou agache-se para colher hortaliças frescas." }
   ];
 
   const FOUNTAIN_DRINKER = {
@@ -295,6 +295,8 @@
     hasMask: false,
     faintCount: 0,
     dayCount: 1,
+    lastSchoolDay: 0,
+    lastWorkDay: 0,
     sessionsAttended: 1,
     life: GAME_CONFIG.initialLife,
     econPoints: GAME_CONFIG.initialEconPoints,
@@ -405,13 +407,13 @@
     padding: 9px 14px; border-radius: 12px; color: #f8fafc;
     font-family: Inter, sans-serif; font-size: 12px; font-weight: 600;
     display: flex; flex-direction: column; gap: 4px; backdrop-filter: blur(8px);
-    box-shadow: 0 8px 20px rgba(0,0,0,0.3); max-width: 280px;
+    box-shadow: 0 8px 20px rgba(0,0,0,0.3); max-width: 295px;
   `;
   statusStrip.innerHTML = `
     <div style="display:flex;align-items:center;gap:8px;font-weight:700;">
       <span id="time-icon">☀️</span><span id="time-clock">Dia 1 • 08:00</span>
     </div>
-    <div id="hud-school-freq" style="color:#93c5fd;">🎓 E.E. Pérola: 0/25 aulas</div>
+    <div id="hud-school-freq" style="color:#93c5fd;">🎓 Aula hoje: ⏳ (0/25) | Trab. hoje: ⏳</div>
     <div id="hud-bank-info" style="color:#6ee7b7;">🏦 Poupança: R$ 0,00</div>
     <div id="hud-meal-reminder" style="color:#fbbf24;">🍽️ Comida & Água: Pendente</div>
     <div id="hud-virus-alert" style="color:#f472b6;display:none;">🦠 Alerta Viral na Cidade!</div>
@@ -467,10 +469,12 @@
 
     const freqEl = document.getElementById("hud-school-freq");
     if (freqEl) {
+      const aulaHoje = playerState.lastSchoolDay >= playerState.dayCount ? "✅" : "⏳";
+      const trabHoje = playerState.lastWorkDay >= playerState.dayCount ? "✅" : "⏳";
       freqEl.style.color = playerState.hasDiploma ? "#4ade80" : "#93c5fd";
       freqEl.textContent = playerState.hasDiploma
-        ? `🎓 Diploma E.E. Pérola! (${playerState.schoolAttendance}/25)`
-        : `🎓 E.E. Pérola: ${playerState.schoolAttendance}/25 aulas`;
+        ? `🎓 Diploma Oficial! | Trab. hoje: ${trabHoje}`
+        : `🎓 Aula hoje: ${aulaHoje} (${playerState.schoolAttendance}/25) | Trab: ${trabHoje}`;
     }
 
     const bankEl = document.getElementById("hud-bank-info");
@@ -547,7 +551,6 @@
     return mat;
   }
 
-  // Função para construir carros 3D bem desenhados (chassi, cabine, para-brisas, 4 rodas com calotas, faróis e lanternas)
   function buildDetailedCarMesh(prefix, bodyHex, glassHex = "#bae6fd") {
     const carNode = new BABYLON.TransformNode(`${prefix}-root`, scene);
     const bodyMat = makeMat(`${prefix}-bodyMat`, bodyHex, "#ffffff");
@@ -567,33 +570,26 @@
     tailLightMat.diffuseColor = new BABYLON.Color3(0.95, 0.1, 0.1);
     tailLightMat.emissiveColor = new BABYLON.Color3(0.55, 0.05, 0.05);
 
-    // Chassi principal inferior (com colisão)
     const chassis = BABYLON.MeshBuilder.CreateBox(`${prefix}-chassis`, { width: 1.95, height: 0.56, depth: 3.9 }, scene);
     chassis.parent = carNode; chassis.position.set(0, 0.58, 0); chassis.material = bodyMat; chassis.checkCollisions = true;
 
-    // Capô dianteiro levemente inclinado
     const hood = BABYLON.MeshBuilder.CreateBox(`${prefix}-hood`, { width: 1.88, height: 0.16, depth: 1.15 }, scene);
     hood.parent = carNode; hood.position.set(0, 0.88, 1.25); hood.rotation.x = 0.07; hood.material = bodyMat;
 
-    // Porta-malas traseiro
     const trunk = BABYLON.MeshBuilder.CreateBox(`${prefix}-trunk`, { width: 1.88, height: 0.16, depth: 0.75 }, scene);
     trunk.parent = carNode; trunk.position.set(0, 0.88, -1.45); trunk.material = bodyMat;
 
-    // Teto e colunas da cabine
     const cabinRoof = BABYLON.MeshBuilder.CreateBox(`${prefix}-roof`, { width: 1.66, height: 0.12, depth: 1.75 }, scene);
     cabinRoof.parent = carNode; cabinRoof.position.set(0, 1.42, -0.15); cabinRoof.material = bodyMat;
 
-    // Vidros / Cabine translúcida
     const cabinGlass = BABYLON.MeshBuilder.CreateBox(`${prefix}-glass`, { width: 1.62, height: 0.52, depth: 1.85 }, scene);
     cabinGlass.parent = carNode; cabinGlass.position.set(0, 1.12, -0.12); cabinGlass.material = glassMat;
 
-    // Para-choques dianteiro e traseiro
     const frontBumper = BABYLON.MeshBuilder.CreateBox(`${prefix}-fBumper`, { width: 2.02, height: 0.22, depth: 0.2 }, scene);
     frontBumper.parent = carNode; frontBumper.position.set(0, 0.42, 1.95); frontBumper.material = darkMat;
     const rearBumper = BABYLON.MeshBuilder.CreateBox(`${prefix}-rBumper`, { width: 2.02, height: 0.22, depth: 0.2 }, scene);
     rearBumper.parent = carNode; rearBumper.position.set(0, 0.42, -1.95); rearBumper.material = darkMat;
 
-    // Grade frontal + Faróis + Lanternas
     const grille = BABYLON.MeshBuilder.CreateBox(`${prefix}-grille`, { width: 0.85, height: 0.22, depth: 0.06 }, scene);
     grille.parent = carNode; grille.position.set(0, 0.62, 1.96); grille.material = darkMat;
 
@@ -604,12 +600,10 @@
       const tl = BABYLON.MeshBuilder.CreateBox(`${prefix}-tl-${i}`, { width: 0.42, height: 0.18, depth: 0.08 }, scene);
       tl.parent = carNode; tl.position.set(lx, 0.68, -1.95); tl.material = tailLightMat;
 
-      // Retrovisores laterais
       const mirror = BABYLON.MeshBuilder.CreateBox(`${prefix}-mir-${i}`, { width: 0.2, height: 0.12, depth: 0.14 }, scene);
       mirror.parent = carNode; mirror.position.set(lx * 1.45, 0.96, 0.62); mirror.material = bodyMat;
     });
 
-    // 4 Rodas (Pneus de borracha + Calotas metálicas)
     const wheelCoords = [
       { x: -0.96, z: 1.22 },
       { x: 0.96, z: 1.22 },
@@ -788,8 +782,6 @@
   // =========================================================================
   // ADEREÇOS 3D DINÂMICOS COM COLISÃO TOTAL, 3 CARROS NA CONCESSIONÁRIA & OFICINA
   // =========================================================================
-
-  // 1. Carteira Escolar + Quadro Negro do Professor na Escola Estadual Pérola (-16, 0, -9.6)
   const schoolDeskGroup = new BABYLON.TransformNode("schoolDesk", scene);
   schoolDeskGroup.position.set(-16, 0, -9.6);
   const sChairSeat = BABYLON.MeshBuilder.CreateBox("sChairSeat", { width: 0.65, height: 0.1, depth: 0.65 }, scene);
@@ -804,7 +796,6 @@
   const blackboard = BABYLON.MeshBuilder.CreateBox("blackboardPerola", { width: 2.6, height: 1.25, depth: 0.14 }, scene);
   blackboard.position.set(-19.2, 1.5, -10.8); blackboard.material = makeMat("bbMat", "#064e3b"); blackboard.checkCollisions = true;
 
-  // 2. Supermercado Central: Caixas Registradoras + Pilha de Caixas de Estoque (COM COLISÃO)
   const marketCashCounter = BABYLON.MeshBuilder.CreateBox("marketCashCounter", { width: 3.4, height: 0.88, depth: 0.95 }, scene);
   marketCashCounter.position.set(14.5, 0.44, -9.8); marketCashCounter.material = makeMat("mCashMat", "#1e293b"); marketCashCounter.checkCollisions = true;
   [13.5, 15.5].forEach((cx, ci) => {
@@ -814,7 +805,6 @@
   const stockPallet = BABYLON.MeshBuilder.CreateBox("stockPallet", { width: 1.6, height: 0.75, depth: 1.2 }, scene);
   stockPallet.position.set(19.2, 0.38, -9.8); stockPallet.material = makeMat("palletMat", "#b45309"); stockPallet.checkCollisions = true;
 
-  // 3. Pet Shop: Cãozinho 3D residente na loja (COM COLISÃO)
   const shopDog = new BABYLON.TransformNode("shopResidentDog", scene);
   shopDog.position.set(24.5, 0, 9.4);
   const sdBody = BABYLON.MeshBuilder.CreateBox("sdBody", { width: 0.42, height: 0.5, depth: 0.65 }, scene);
@@ -824,7 +814,6 @@
   const sdTag = createFloatingLabelMesh("sdTag", "🐶 Totó (Pet Shop)", "rgba(234,88,12,0.88)");
   sdTag.parent = shopDog; sdTag.position.y = 1.05;
 
-  // 4. Prefeitura Municipal: Balcão Administrativo & Carimbos (-17, 0, 10.8) (COM COLISÃO)
   const prefDesk = BABYLON.MeshBuilder.CreateBox("prefDesk", { width: 3.4, height: 0.85, depth: 1.1 }, scene);
   prefDesk.position.set(-17, 0.42, 10.8); prefDesk.material = makeMat("prefDeskMat", "#1e3a8a"); prefDesk.checkCollisions = true;
   [-18, -16].forEach((px, pi) => {
@@ -834,11 +823,9 @@
     pDocs.position.set(px + 0.35, 0.86, 10.7); pDocs.material = makeMat(`pDocMat-${pi}`, "#f8fafc");
   });
 
-  // 5. Unidade de Saúde: Maca/Cadeira de Vacinação & Injeção (17, 0, 19.6) (COM COLISÃO)
   const clinicChair = BABYLON.MeshBuilder.CreateBox("clinicChair", { width: 0.9, height: 0.65, depth: 1.2 }, scene);
   clinicChair.position.set(17, 0.32, 19.6); clinicChair.material = makeMat("clinicMat", "#38bdf8"); clinicChair.checkCollisions = true;
 
-  // 6. 3 CARROS BEM DESENHADOS NA CONCESSIONÁRIA (-34, 0, -27.4) + CARRO PRÓPRIO
   const dealerShowcaseCars = [
     { x: -37.2, z: -27.4, color: "#2563eb" },
     { x: -34.0, z: -27.4, color: "#e2e8f0" },
@@ -853,11 +840,9 @@
   const ownedCarNode = buildDetailedCarMesh("ownedCarNode", "#dc2626");
   ownedCarNode.setEnabled(false);
 
-  // 7. Sofá na Loja de Móveis (COM COLISÃO)
   const storeSofaDemo = BABYLON.MeshBuilder.CreateBox("storeSofaDemo", { width: 2.0, height: 0.85, depth: 0.95 }, scene);
   storeSofaDemo.position.set(34, 0.42, -26.5); storeSofaDemo.material = makeMat("sofaDemoMat", "#0284c7"); storeSofaDemo.checkCollisions = true;
 
-  // 8. Mesa e Banqueta do Restaurante (10.3, 0, 2) (COM COLISÃO)
   const restTable = BABYLON.MeshBuilder.CreateCylinder("restTable", { height: 0.82, diameter: 1.4 }, scene);
   restTable.position.set(10.3, 0.41, 2); restTable.material = makeMat("restTabMat", "#fef3c7"); restTable.checkCollisions = true;
   const restStool = BABYLON.MeshBuilder.CreateCylinder("restStool", { height: 0.52, diameter: 0.58 }, scene);
@@ -865,7 +850,6 @@
   const restPlate = BABYLON.MeshBuilder.CreateCylinder("restPlate", { height: 0.04, diameter: 0.42 }, scene);
   restPlate.position.set(10.0, 0.84, 2); restPlate.material = makeMat("restPlateMat", "#ffffff");
 
-  // 9. Cama do Hotel (-16, 0, -26.2) (COM COLISÃO)
   const hotelBedFrame = BABYLON.MeshBuilder.CreateBox("hotelBedFrame", { width: 1.65, height: 0.62, depth: 2.25 }, scene);
   hotelBedFrame.position.set(-16, 0.31, -26.2); hotelBedFrame.material = makeMat("hBedFrame", "#451a03"); hotelBedFrame.checkCollisions = true;
   const hotelMattress = BABYLON.MeshBuilder.CreateBox("hotelMattress", { width: 1.48, height: 0.22, depth: 2.08 }, scene);
@@ -873,7 +857,6 @@
   const hotelPillow = BABYLON.MeshBuilder.CreateBox("hotelPillow", { width: 0.9, height: 0.14, depth: 0.42 }, scene);
   hotelPillow.position.set(-16, 0.8, -27.0); hotelPillow.material = makeMat("hPillow", "#ddd6fe");
 
-  // 10. Bancada da Fábrica de Eletrônicos (-34, 0, -11.5) (COM COLISÃO)
   const factoryBench = BABYLON.MeshBuilder.CreateBox("factoryBench", { width: 5.5, height: 0.88, depth: 1.15 }, scene);
   factoryBench.position.set(-34, 0.44, -11.5); factoryBench.material = makeMat("fBenchMat", "#334155"); factoryBench.checkCollisions = true;
   [-36, -34, -32].forEach((bx, bi) => {
@@ -881,7 +864,6 @@
     circuitBox.position.set(bx, 0.94, -11.5); circuitBox.material = makeMat(`circMat-${bi}`, "#10b981");
   });
 
-  // 11. OFICINA MECÂNICA: CARRO NO BOX PARA TROCA DE PNEU + BANCADA DE FERRAMENTAS
   const garageCar = buildDetailedCarMesh("garageCar", "#0284c7");
   garageCar.position.set(16, 0, -24.8);
   garageCar.rotation.y = Math.PI / 2;
@@ -894,7 +876,6 @@
     spareTire.position.set(tx, 0.14, -24.8); spareTire.material = makeMat(`spareTireMat-${ti}`, "#18181b"); spareTire.checkCollisions = true;
   });
 
-  // 12. GRANDE LAVOURA DA FAZENDA (3 Canteiros Grandes 3.8m x 5.2m com Plantas 3D e Cerca)
   const farmFenceMat = makeMat("farmFenceMat", "#78350f");
   const leafGreenMat = makeMat("leafGreenMat", "#15803d");
   const leafBrightMat = makeMat("leafBrightMat", "#22c55e");
@@ -928,7 +909,6 @@
     }
   });
 
-  // 13. Caixa Eletrônico 3D (34, 0, 19.5) (COM COLISÃO)
   const atmBody = BABYLON.MeshBuilder.CreateBox("atmMachine", { width: 1.35, height: 2.1, depth: 0.85 }, scene);
   atmBody.position.set(34, 1.05, 19.5); atmBody.material = makeMat("atmMat", "#1e293b"); atmBody.checkCollisions = true;
   const atmScreen = BABYLON.MeshBuilder.CreateBox("atmScreen", { width: 0.9, height: 0.65, depth: 0.08 }, scene);
@@ -938,7 +918,6 @@
   atmScreenMat.emissiveColor = new BABYLON.Color3(0.1, 0.6, 0.35);
   atmScreen.material = atmScreenMat;
 
-  // 14. Mesa de Escritório com Monitor, Cadeira e Carimbo (-34, 0, 12.6) (COM COLISÃO)
   const officeDesk = BABYLON.MeshBuilder.CreateBox("officeDesk", { width: 3.2, height: 0.85, depth: 1.2 }, scene);
   officeDesk.position.set(-34, 0.42, 12.6); officeDesk.material = makeMat("deskMat", "#78350f"); officeDesk.checkCollisions = true;
   [-35, -33].forEach((ox, oi) => {
@@ -950,13 +929,11 @@
     chair.position.set(ox, 0.26, 11.7); chair.material = makeMat(`offChairMat-${oi}`, "#1e293b"); chair.checkCollisions = true;
   });
 
-  // 15. Palco Cultural & Violão (0, 0, 21.2) (COM COLISÃO)
   const cultureStage = BABYLON.MeshBuilder.CreateBox("cultureStage", { width: 6.4, height: 0.48, depth: 2.8 }, scene);
   cultureStage.position.set(0, 0.24, 21.2); cultureStage.material = makeMat("stageMat", "#831843"); cultureStage.checkCollisions = true;
   const stageMic = BABYLON.MeshBuilder.CreateCylinder("stageMic", { height: 1.45, diameter: 0.06 }, scene);
   stageMic.position.set(0.8, 1.12, 20.6); stageMic.material = makeMat("micMat", "#cbd5e1");
 
-  // 16. Traves de Futebol e Bola na Arena Esportiva (34, 0, 5)
   const goalMat = makeMat("goalMat", "#ffffff");
   [-4.2, 4.2].forEach((gzOff, gi) => {
     const crossbar = BABYLON.MeshBuilder.CreateBox(`goalTop-${gi}`, { width: 3.2, height: 0.14, depth: 0.14 }, scene);
@@ -971,7 +948,6 @@
   soccerBall.material = makeMat("ballMat", "#ffffff", "#ffffff");
   let ballVel = new BABYLON.Vector3(0, 0, 0);
 
-  // Lotes Residenciais Vila Nova
   const lotMat = makeMat("lotMat", "#65a30d");
   const lotOwnedMat = makeMat("lotOwnedMat", "#a3e635");
   const lotMeshes = {};
@@ -990,7 +966,6 @@
     lotSigns[lot.id] = bMat;
   });
 
-  // Nuvem de Vírus / Gripe Sazonal 3D
   let virusCloudActive = false;
   let virusAngle = 0;
   let virusImmunityTimer = 0;
@@ -1005,7 +980,6 @@
   vCore.material = vMat;
   virusCloud.setEnabled(false);
 
-  // Ladrão Noturno 3D
   const thiefRoot = new BABYLON.TransformNode("nightThief", scene);
   thiefRoot.position.set(12, 0, 12);
   const thiefBody = BABYLON.MeshBuilder.CreateBox("thiefBody", { width: 0.58, height: 0.72, depth: 0.32 }, scene);
@@ -1032,7 +1006,6 @@
     const torso = BABYLON.MeshBuilder.CreateBox(`${prefix}-torso`, { width: preset.gender === "F" ? 0.5 : 0.58, height: 0.68, depth: 0.28 }, scene);
     torso.parent = root; torso.position.y = 1.12; torso.material = shirtMat;
 
-    // EPI: Colete Refletivo Laranja de Segurança do Trabalho
     const safetyVest = BABYLON.MeshBuilder.CreateBox(`${prefix}-vest`, { width: preset.gender === "F" ? 0.54 : 0.62, height: 0.64, depth: 0.31 }, scene);
     safetyVest.parent = root; safetyVest.position.y = 1.12;
     safetyVest.material = makeMat(`${prefix}-vestMat`, "#f97316", "#ffffff");
@@ -1052,7 +1025,6 @@
       bun.parent = head; bun.position.set(0, 0.24, -0.14); bun.material = hairMat;
     }
 
-    // EPI: Capacete Amarelo de Segurança
     const hardHat = BABYLON.MeshBuilder.CreateSphere(`${prefix}-hat`, { diameter: 0.5, slice: 0.55 }, scene);
     hardHat.parent = head; hardHat.position.set(0, 0.09, 0);
     hardHat.material = makeMat(`${prefix}-hatMat`, "#eab308", "#ffffff");
@@ -1080,7 +1052,6 @@
       shoe.parent = legNode; shoe.position.set(0, -0.71, 0.04); shoe.material = shoeMat;
     });
 
-    // --- PROPS DE AÇÃO E PROFISSÕES ---
     const guitarProp = new BABYLON.TransformNode(`${prefix}-guitar`, scene);
     guitarProp.parent = root; guitarProp.position.set(0, 1.05, 0.26); guitarProp.rotation.z = 0.45;
     const gBody = BABYLON.MeshBuilder.CreateCylinder(`${prefix}-gBody`, { height: 0.12, diameter: 0.46 }, scene);
@@ -1102,7 +1073,6 @@
     hoeBlade.parent = hoeProp; hoeBlade.position.set(0, -0.06, 0.6); hoeBlade.material = makeMat(`${prefix}-hoeBMat`, "#94a3b8");
     hoeProp.setEnabled(false);
 
-    // Chave de Roda em Cruz 3D para trocar pneu do carro na Oficina
     const lugWrenchProp = new BABYLON.TransformNode(`${prefix}-lugWrench`, scene);
     lugWrenchProp.parent = rightArm; lugWrenchProp.position.set(0, -0.52, 0.18);
     const lwBar1 = BABYLON.MeshBuilder.CreateCylinder(`${prefix}-lw1`, { height: 0.58, diameter: 0.045 }, scene);
@@ -1134,7 +1104,7 @@
     bagProp.material = makeMat(`${prefix}-bagMat`, "#16a34a");
     bagProp.setEnabled(false);
 
-    const securityGearProp = new BABYLON.MeshBuilder.CreateCylinder(`${prefix}-secGear`, { height: 0.24, diameter: 0.08 }, scene);
+    const securityGearProp = BABYLON.MeshBuilder.CreateCylinder(`${prefix}-secGear`, { height: 0.24, diameter: 0.08 }, scene);
     securityGearProp.parent = rightArm; securityGearProp.position.set(0, -0.52, 0.08);
     securityGearProp.material = makeMat(`${prefix}-secMat`, "#09090b", "#38bdf8");
     securityGearProp.setEnabled(false);
@@ -1825,13 +1795,17 @@
   }
 
   async function tryLockAndStartWork({ stationId, stationLabel, type, targetPos, faceAngle, duration = 4.0, requiresFormalClothes = false, requiresDiploma = false, startMsg, onComplete }) {
+    if (playerState.lastWorkDay >= playerState.dayCount) {
+      sfx.alert();
+      return notify(`⚠️ Você já cumpriu seu turno de trabalho do Dia ${playerState.dayCount}! Aguarde amanhecer o Dia ${playerState.dayCount + 1}.`);
+    }
     if (playerState.life < 20 || playerState.isWeak) {
       sfx.alert();
       return notify("⚠️ Você está FRACO(A) demais para trabalhar! Coma e beba água primeiro.");
     }
     if (requiresDiploma && !playerState.hasDiploma) {
       sfx.alert();
-      return notify("🎓 Este cargo exige o Diploma Oficial da Escola Estadual Pérola (25 aulas + 3º Quiz)!");
+      return notify("🎓 Este cargo exige o Diploma Oficial da Escola Estadual Pérola (25 dias de aula + 3º Quiz)!");
     }
     if (requiresFormalClothes && playerState.clothesDurability < 25) {
       sfx.alert();
@@ -1955,7 +1929,9 @@
     if (!playerState.ateToday || !playerState.drankToday) {
       playerState.isWeak = true;
       modifyStats({ life: -15 });
-      notify("🥵 Novo dia sem comer ou beber água! Você ficou FRACO(A) (-15 VIDA).");
+      notify(`🌅 Dia ${playerState.dayCount} começou, mas você não comeu/bebeu ontem (-15 VIDA)! Aula e Trabalho diários liberados.`);
+    } else {
+      notify(`🌅 Amanheceu o Dia ${playerState.dayCount}! Sua aula diária e seu turno de trabalho foram liberados.`);
     }
     playerState.ateToday = false;
     playerState.drankToday = false;
@@ -1982,12 +1958,17 @@
     if (playerState.savings > 0) {
       const interest = Math.round(playerState.savings * 0.03 * 100) / 100;
       playerState.savings = Math.round((playerState.savings + interest) * 100) / 100;
-      notify(`🌅 Poupança rendeu +R$ ${interest.toFixed(2)}!`);
     }
     if (playerState.loanDebt > 0) {
       playerState.loanDebt = Math.round(playerState.loanDebt * 1.02 * 100) / 100;
     }
     updateHUD();
+  }
+
+  function advanceToNextMorning() {
+    simHour = 7.0;
+    lastCheckedHour = 7;
+    onNewDayStarts();
   }
 
   function updateDayNightAndEvents(delta) {
@@ -2061,15 +2042,23 @@
   }
 
   function renderStationWorkButtons(body, baseId, roleTitle, posList, rewardMoney, rewardPts, clothesWear, opts = {}) {
+    const jaTrabalhouHoje = playerState.lastWorkDay >= playerState.dayCount;
+
     posList.forEach((pos, idx) => {
       const sid = `${baseId}_${idx}`;
       const occ = roomWorldState.stations[sid];
       const isBusy = occ && occ.uid !== playerState.uid && (Date.now() - occ.ts) < 12000;
+      const locked = isBusy || jaTrabalhouHoje;
+
       addActionBtn(
         body,
         `${roleTitle} — Vaga #${idx + 1}`,
-        isBusy ? `Ocupado agora por ${occ.name}` : "Posto livre! Clique para iniciar turno",
-        isBusy ? `OCUPADO (${occ.name.split(" ")[0]})` : `+R$ ${rewardMoney} | +${rewardPts} pts`,
+        jaTrabalhouHoje
+          ? `Limite de 1 turno por ciclo Dia/Noite atingido (volte no Dia ${playerState.dayCount + 1})`
+          : (isBusy ? `Ocupado agora por ${occ.name}` : "Posto livre! Clique para iniciar seu turno diário"),
+        jaTrabalhouHoje
+          ? "1/1 HOJE"
+          : (isBusy ? `OCUPADO (${occ.name.split(" ")[0]})` : `+R$ ${rewardMoney} | +${rewardPts} pts`),
         () => {
           tryLockAndStartWork({
             stationId: sid,
@@ -2082,14 +2071,15 @@
             requiresDiploma: Boolean(opts.diploma),
             startMsg: `💼 Trabalhando em ${roleTitle} (Vaga #${idx + 1})...`,
             onComplete: () => {
+              playerState.lastWorkDay = playerState.dayCount;
               playerState.clothesDurability = Math.max(0, playerState.clothesDurability - clothesWear);
               modifyStats({ money: rewardMoney, econPoints: rewardPts, life: opts.lifeCost || -10 });
               sfx.coin();
-              notify(`💵 Turno concluído: +R$ ${rewardMoney},00 e +${rewardPts} pts!`);
+              notify(`💵 Turno do Dia ${playerState.dayCount} concluído: +R$ ${rewardMoney},00 e +${rewardPts} pts!`);
             }
           });
         },
-        isBusy
+        locked
       );
     });
   }
@@ -2120,26 +2110,44 @@
     }
 
     if (target.id === "escola") {
+      const jaEstudouHoje = playerState.lastSchoolDay >= playerState.dayCount;
+
       const info = document.createElement("div");
       info.className = "quiz-box";
-      info.innerHTML = `<strong>📊 Escola Estadual Pérola — Frequência: ${playerState.schoolAttendance} / 25 aulas</strong><br><small>${playerState.hasDiploma ? "🎓 Diploma Oficial Conquistado! Você já pode lecionar como Professor(a) na Escola Estadual Pérola." : "Sente-se na carteira para assistir às 25 aulas e conclua os 3 Quizzes para emitir seu Diploma Oficial!"}</small>`;
+      info.innerHTML = `<strong>📊 Escola Estadual Pérola — Frequência: ${playerState.schoolAttendance} / 25 aulas</strong><br><small>${playerState.hasDiploma ? "🎓 Diploma Oficial Conquistado! Você já pode lecionar como Professor(a) na Escola Estadual Pérola." : "Limite de 1 aula por ciclo Dia/Noite do jogo. Conclua os 25 dias de aula e os 3 Quizzes para emitir seu Diploma Oficial!"}</small>`;
       body.appendChild(info);
 
-      addActionBtn(body, "Sentar na Carteira e Estudar (+1 Presença)", "Senta na carteira escolar 3D e registra presença", "+1 Aula | +15 pts", () => {
-        startInstantAction({
-          type: "sit_study",
-          targetPos: { x: -16, z: -8.6 },
-          faceAngle: Math.PI,
-          duration: 3.2,
-          startMsg: "📚 Estudando na Escola Estadual Pérola...",
-          onComplete: () => {
-            playerState.schoolAttendance += 1;
-            modifyStats({ econPoints: 15, life: 2 });
-            sfx.success();
-            notify(`🎓 Aula assistida na Escola Estadual Pérola! Frequência: ${playerState.schoolAttendance}/25.`);
+      addActionBtn(
+        body,
+        jaEstudouHoje
+          ? `Aula do Dia ${playerState.dayCount} Concluída (Volte no Dia ${playerState.dayCount + 1})`
+          : "Sentar na Carteira e Estudar (+1 Presença Diária)",
+        jaEstudouHoje
+          ? "Você já assistiu à sua aula deste ciclo Dia/Noite."
+          : "Senta na carteira escolar 3D e registra a presença de hoje",
+        jaEstudouHoje ? "1/1 HOJE" : "+1 Aula | +15 pts",
+        () => {
+          if (playerState.lastSchoolDay >= playerState.dayCount) {
+            sfx.alert();
+            return notify(`⚠️ Você já assistiu à aula do Dia ${playerState.dayCount}! Aguarde amanhecer o Dia ${playerState.dayCount + 1}.`);
           }
-        });
-      });
+          startInstantAction({
+            type: "sit_study",
+            targetPos: { x: -16, z: -8.6 },
+            faceAngle: Math.PI,
+            duration: 3.2,
+            startMsg: "📚 Estudando na Escola Estadual Pérola...",
+            onComplete: () => {
+              playerState.schoolAttendance += 1;
+              playerState.lastSchoolDay = playerState.dayCount;
+              modifyStats({ econPoints: 15, life: 2 });
+              sfx.success();
+              notify(`🎓 Aula do Dia ${playerState.dayCount} concluída! Frequência: ${playerState.schoolAttendance}/25.`);
+            }
+          });
+        },
+        jaEstudouHoje
+      );
 
       renderStationWorkButtons(
         body,
@@ -2474,11 +2482,11 @@
         addActionBtn(body, "Mobiliar Minha Casa [Tecla M]", "Posiciona cama, sofá, geladeira, fogão e TV", "Tecla [M]", () => {
           activeEditorMode = "furniture"; renderHotbar(); modal.classList.add("hidden");
         });
-        addActionBtn(body, "Descansar / Dormir na Minha Casa", "Passa a noite protegido do ladrão noturno", "Gratuito | +25 VIDA", () => {
+        addActionBtn(body, "Descansar / Dormir na Minha Casa (Avança para o Próximo Dia)", "Passa a noite protegido do ladrão noturno e libera novo dia", "Gratuito | +25 VIDA", () => {
           startInstantAction({
             type: "sleep_bed", targetPos: { x: target.x, z: target.z }, faceAngle: 0, duration: 3.4,
-            startMsg: "😴 Descansando na sua residência...",
-            onComplete: () => { simHour = 7.0; modifyStats({ life: 25 }); sfx.heal(); }
+            startMsg: "😴 Descansando na sua residência até amanhecer...",
+            onComplete: () => { advanceToNextMorning(); modifyStats({ life: 25 }); sfx.heal(); }
           });
         });
 
@@ -2572,7 +2580,6 @@
         });
       });
     } else if (target.id === "oficina") {
-      // 2 vagas bem posicionadas ao lado das rodas do carro estacionado no box da oficina
       renderStationWorkButtons(
         body,
         "oficina_box",
@@ -2657,12 +2664,12 @@
         });
       });
     } else if (target.id === "hotel") {
-      addActionBtn(body, "Deitar na Cama e Dormir (Protegido do Ladrão Noturno)", "Deita na cama 3D do Hotel e amanhece renovado", "-R$ 60 | +25 VIDA", () => {
+      addActionBtn(body, "Deitar na Cama e Dormir (Avança para o Próximo Dia)", "Deita na cama 3D do Hotel, protege do ladrão noturno e libera novo dia", "-R$ 60 | +25 VIDA", () => {
         if (playerState.money < 60) return notify("⚠️ Saldo insuficiente.");
         startInstantAction({
           type: "sleep_bed", targetPos: { x: -16, z: -24.5 }, faceAngle: Math.PI, duration: 3.8,
-          startMsg: "😴 Deitado(a) na cama do Hotel dormindo...",
-          onComplete: () => { simHour = 7.0; modifyStats({ money: -60, life: 25 }); sfx.heal(); }
+          startMsg: "😴 Deitado(a) na cama do Hotel dormindo até amanhecer...",
+          onComplete: () => { advanceToNextMorning(); modifyStats({ money: -60, life: 25 }); sfx.heal(); }
         });
       });
     } else if (target.id === "cultura") {
@@ -3056,7 +3063,6 @@
     const isModalOpen = !document.getElementById("action-modal").classList.contains("hidden");
     const nowSec = performance.now() / 1000;
 
-    // Física da Bola de Futebol na Arena Esportiva
     if (ballVel.lengthSquared() > 0.001) {
       soccerBall.position.addInPlace(ballVel.scale(delta));
       ballVel.y -= 9.8 * delta;
@@ -3081,7 +3087,6 @@
       }
     }
 
-    // Sincronização visual de poses, props e EPIs dos colegas online
     remotePlayers.forEach((rp) => {
       rp.root.position = BABYLON.Vector3.Lerp(rp.root.position, rp.targetPos, 0.2);
       rp.root.rotation.y = rp.targetRot;
