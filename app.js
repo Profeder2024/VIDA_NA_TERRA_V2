@@ -7,6 +7,7 @@
   const FIREBASE_CONFIG = {
     apiKey: "AIzaSyCS2fCO5E-CEM0RTGuykwGPQc5Pe3eP-O0",
     authDomain: "vida-na-terra-babylon3d.firebaseapp.com",
+    databaseURL: "https://vida-na-terra-babylon3d-default-rtdb.firebaseio.com",
     projectId: "vida-na-terra-babylon3d",
     storageBucket: "vida-na-terra-babylon3d.firebasestorage.app",
     messagingSenderId: "378879110267",
@@ -385,7 +386,7 @@
   }
 
   let firebaseSyncTimer = null;
-  function saveProgress() {
+  function flushSaveProgressNow() {
     if (!firebaseReady || !db || !currentUser || !currentRoomId) return;
     const breakdown = calculateFinalGrade();
     const docId = `${currentRoomId}_${currentUser.uid}`;
@@ -399,19 +400,31 @@
       updatedAt: new Date().toISOString()
     };
 
-    clearTimeout(firebaseSyncTimer);
-    firebaseSyncTimer = setTimeout(() => {
-      db.collection(FIREBASE_COLLECTION).doc(docId).set(payload, { merge: true })
-        .then(() => {
-          const cloudEl = document.getElementById("hud-cloud-status");
-          if (cloudEl) {
-            cloudEl.textContent = "☁️ Firebase: Sincronizado";
-            cloudEl.style.color = "#4ade80";
-          }
-        })
-        .catch(() => {});
-    }, 1000);
+    db.collection(FIREBASE_COLLECTION).doc(docId).set(payload, { merge: true })
+      .then(() => {
+        const cloudEl = document.getElementById("hud-cloud-status");
+        if (cloudEl) {
+          cloudEl.textContent = "☁️ Firebase: Sincronizado";
+          cloudEl.style.color = "#4ade80";
+        }
+      })
+      .catch(() => {});
   }
+
+  function saveProgress(immediate = false) {
+    if (!firebaseReady || !db || !currentUser || !currentRoomId) return;
+    clearTimeout(firebaseSyncTimer);
+    if (immediate) {
+      flushSaveProgressNow();
+    } else {
+      // Agrupa alterações rápidas para economizar cota de gravações do Firestore
+      firebaseSyncTimer = setTimeout(flushSaveProgressNow, 4000);
+    }
+  }
+
+  window.addEventListener("beforeunload", () => {
+    flushSaveProgressNow();
+  });
 
   const statusStrip = document.createElement("div");
   statusStrip.style.cssText = `
@@ -436,7 +449,7 @@
   `;
   document.body.appendChild(statusStrip);
 
-  function updateHUD() {
+  function updateHUD(immediateSave = false) {
     const eq = calculateBalanceIndex();
     const grade = calculateFinalGrade();
 
@@ -524,11 +537,11 @@
     }
 
     updateLocalAvatarAppearance();
-    saveProgress();
+    saveProgress(immediateSave);
   }
 
   let triggerFaintCallback = null;
-  function modifyStats({ money = 0, life = 0, econPoints = 0 }) {
+  function modifyStats({ money = 0, life = 0, econPoints = 0, immediateSave = false }) {
     playerState.money = Math.max(0, Math.round((playerState.money + money) * 100) / 100);
     playerState.life = Math.max(0, Math.min(100, playerState.life + life));
     playerState.econPoints = Math.max(0, playerState.econPoints + econPoints);
@@ -539,7 +552,7 @@
       playerState.isWeak = true;
     }
 
-    updateHUD();
+    updateHUD(immediateSave);
     if (playerState.life <= 0 && typeof triggerFaintCallback === "function") {
       triggerFaintCallback();
     }
@@ -752,7 +765,7 @@
     bulb.position.set(bInfo.x * 1.42, 4.25, bInfo.z * 1.42); bulb.material = lampBulbMat;
   });
 
-  // PRÉDIOS DA CIDADE (INCLUINDO CRUZ E PLACA DA IGREJA VOLTADAS PARA A PRAÇA)
+  // PRÉDIOS DA CIDADE
   const windowMat = new BABYLON.StandardMaterial("winMat", scene);
   windowMat.diffuseColor = BABYLON.Color3.FromHexString("#bae6fd");
   windowMat.emissiveColor = new BABYLON.Color3(0.15, 0.28, 0.38);
@@ -771,7 +784,6 @@
       roof.material = makeMat(`${b.id}-roofMat`, b.roofColor);
 
       if (b.id === "igreja") {
-        // Fachada Leste voltada diretamente para a Praça (x = -34 + 4 = -30, olhando para +X)
         const eastFaceX = b.x + (b.width / 2) + 0.08;
 
         const door = BABYLON.MeshBuilder.CreateBox("igreja-door", { width: 0.14, height: 2.5, depth: 1.8 }, scene);
@@ -784,7 +796,6 @@
           win.material = windowMat;
         });
 
-        // Placa "IGREJA & AÇÃO SOCIAL" voltada para a Praça (+X) com texto legível
         const sign = BABYLON.MeshBuilder.CreateBox("igreja-sign", { width: 5.8, height: 0.95, depth: 0.14 }, scene);
         sign.position.set(eastFaceX + 0.05, 4.3, b.z);
         sign.rotation.y = -Math.PI / 2;
@@ -792,7 +803,6 @@
         signMat.diffuseTexture = createSignTexture("IGREJA");
         sign.material = signMat;
 
-        // Cruz 3D dourada no topo da fachada voltada para a Praça (+X)
         const crossGroup = new BABYLON.TransformNode("igreja-cross", scene);
         crossGroup.position.set(eastFaceX - 0.1, b.height + 1.5, b.z);
         const crossMat = makeMat("crossGoldMat", "#eab308", "#ffffff");
@@ -830,7 +840,7 @@
   });
 
   // =========================================================================
-  // ADEREÇOS 3D DINÂMICOS COM COLISÃO TOTAL, 3 CARROS NA CONCESSIONÁRIA & OFICINA
+  // ADEREÇOS 3D DINÂMICOS COM COLISÃO TOTAL
   // =========================================================================
   const schoolDeskGroup = new BABYLON.TransformNode("schoolDesk", scene);
   schoolDeskGroup.position.set(-16, 0, -9.6);
@@ -1301,7 +1311,9 @@
       if (!snap.exists) return;
       const data = snap.data();
       roomWorldState.lots = data.lots || {};
-      roomWorldState.stations = data.stations || {};
+      if (!rtdb) {
+        roomWorldState.stations = data.stations || {};
+      }
       syncWorldVisualsFromRoom();
       updateHUD();
     });
@@ -1330,13 +1342,19 @@
       });
 
     if (rtdb) {
+      // Estações de trabalho em tempo real (desocupam automaticamente se aluno fechar a aba e não gastam cota do Firestore)
+      rtdb.ref(`salas/${roomId}/stations`).on("value", (snap) => {
+        roomWorldState.stations = snap.val() || {};
+      });
+
       const presenceRef = rtdb.ref(`salas/${roomId}/players`);
       presenceRef.child(playerState.uid).onDisconnect().remove();
 
       presenceRef.on("value", (snap) => {
         const all = snap.val() || {};
         const activeUids = new Set(Object.keys(all));
-        document.getElementById("online-count").textContent = activeUids.size;
+        const onlineEl = document.getElementById("online-count");
+        if (onlineEl) onlineEl.textContent = activeUids.size;
 
         remotePlayers.forEach((rp, uid) => {
           if (!activeUids.has(uid)) {
@@ -1382,7 +1400,7 @@
   function broadcastMyPosition(isMoving) {
     if (!firebaseReady || !rtdb || !currentRoomId || !playerState.uid) return;
     const now = performance.now();
-    if (now - lastPosBroadcast < 120) return;
+    if (now - lastPosBroadcast < 140) return;
     lastPosBroadcast = now;
 
     rtdb.ref(`salas/${currentRoomId}/players/${playerState.uid}`).set({
@@ -1868,7 +1886,7 @@
     }
 
     const existing = roomWorldState.stations[stationId];
-    if (existing && existing.uid !== playerState.uid && (Date.now() - existing.ts) < 25000) {
+    if (existing && existing.uid !== playerState.uid && (Date.now() - (existing.ts || 0)) < 30000) {
       sfx.alert();
       return notify(`⚠️ O posto "${stationLabel}" está ocupado por ${existing.name} no momento!`);
     }
@@ -1876,8 +1894,14 @@
     currentLockedStationId = stationId;
     const lockObj = { uid: playerState.uid, name: playerState.name, ts: Date.now() };
     roomWorldState.stations[stationId] = lockObj;
-    if (firebaseReady && db && currentRoomId) {
-      await db.collection("vida_na_terra_salas").doc(currentRoomId).set({
+
+    // Usa o Realtime Database para travar/destravar vagas instantaneamente (com limpeza automática ao desconectar)
+    if (firebaseReady && rtdb && currentRoomId) {
+      const stRef = rtdb.ref(`salas/${currentRoomId}/stations/${stationId}`);
+      stRef.onDisconnect().remove();
+      stRef.set(lockObj).catch(() => {});
+    } else if (firebaseReady && db && currentRoomId) {
+      db.collection("vida_na_terra_salas").doc(currentRoomId).set({
         stations: { [stationId]: lockObj }
       }, { merge: true }).catch(() => {});
     }
@@ -1890,13 +1914,16 @@
     notify(startMsg);
   }
 
-  async function releaseCurrentStation() {
+  function releaseCurrentStation() {
     if (!currentLockedStationId) return;
     const sid = currentLockedStationId;
     currentLockedStationId = null;
     delete roomWorldState.stations[sid];
-    if (firebaseReady && db && currentRoomId) {
-      await db.collection("vida_na_terra_salas").doc(currentRoomId).set({
+
+    if (firebaseReady && rtdb && currentRoomId) {
+      rtdb.ref(`salas/${currentRoomId}/stations/${sid}`).remove().catch(() => {});
+    } else if (firebaseReady && db && currentRoomId) {
+      db.collection("vida_na_terra_salas").doc(currentRoomId).set({
         stations: { [sid]: firebase.firestore.FieldValue.delete() }
       }, { merge: true }).catch(() => {});
     }
@@ -1918,7 +1945,7 @@
         playerState.faintCount = (playerState.faintCount || 0) + 1;
         playerState.life = 35;
         playerState.isWeak = true;
-        updateHUD();
+        updateHUD(true);
         notify(`🏥 Atendimento de emergência concluído (taxa R$ ${fee.toFixed(2)}). Vá comer, beber água ou ir à Farmácia!`);
       }
     };
@@ -2019,7 +2046,7 @@
     if (playerState.loanDebt > 0) {
       playerState.loanDebt = Math.round(playerState.loanDebt * 1.02 * 100) / 100;
     }
-    updateHUD();
+    updateHUD(true);
   }
 
   function advanceToNextMorning() {
@@ -2109,7 +2136,7 @@
     posList.forEach((pos, idx) => {
       const sid = `${baseId}_${idx}`;
       const occ = roomWorldState.stations[sid];
-      const isBusy = occ && occ.uid !== playerState.uid && (Date.now() - occ.ts) < 25000;
+      const isBusy = occ && occ.uid !== playerState.uid && (Date.now() - (occ.ts || 0)) < 30000;
       const locked = isBusy || atingiuLimiteDiario || jaFezEsteEmpregoHoje;
 
       let subText = `Turno longo de ${tripledDuration.toFixed(0)}s • Restam ${GAME_CONFIG.maxWorkShiftsPerDay - turnosHoje} emprego(s) hoje`;
@@ -2147,7 +2174,7 @@
               const list = getWorkedJobsToday();
               if (!list.includes(baseId)) list.push(baseId);
               playerState.clothesDurability = Math.max(0, playerState.clothesDurability - clothesWear);
-              modifyStats({ money: rewardMoney, econPoints: rewardPts, life: opts.lifeCost || -10 });
+              modifyStats({ money: rewardMoney, econPoints: rewardPts, life: opts.lifeCost || -10, immediateSave: true });
               sfx.coin();
               notify(`💵 Emprego ${list.length}/${GAME_CONFIG.maxWorkShiftsPerDay} do Dia ${playerState.dayCount} concluído: +R$ ${rewardMoney},00 e +${rewardPts} pts!`);
             }
@@ -2214,7 +2241,7 @@
             onComplete: () => {
               playerState.schoolAttendance += 1;
               playerState.lastSchoolDay = playerState.dayCount;
-              modifyStats({ econPoints: 15, life: 2 });
+              modifyStats({ econPoints: 15, life: 2, immediateSave: true });
               sfx.success();
               notify(`🎓 Aula do Dia ${playerState.dayCount} concluída! Frequência: ${playerState.schoolAttendance}/25.`);
             }
@@ -2257,12 +2284,12 @@
                 if (opt.correct) {
                   playerState.completedMissions.push(qz.id);
                   playerState.educationLevel = qz.cert;
-                  modifyStats({ econPoints: qz.rewardPoints, life: 5 });
+                  modifyStats({ econPoints: qz.rewardPoints, life: 5, immediateSave: true });
                   sfx.success();
                   if (qz.id === "quiz-nivel-3") {
                     playerState.hasDiploma = true;
                     playerState.diplomaDate = new Date().toLocaleDateString("pt-BR");
-                    updateHUD();
+                    updateHUD(true);
                     modal.classList.add("hidden");
                     sendRoomChat("conquistou o DIPLOMA OFICIAL da Escola Estadual Pérola! 🎓🎉", true);
                     openDiplomaModal();
@@ -2378,7 +2405,7 @@
             if (playerState.money < p.price) { sfx.alert(); return notify("⚠️ Saldo insuficiente."); }
             const petName = prompt(`Qual nome você quer dar para seu ${p.name}?`, "Rex") || "Amigão";
             playerState.pet = { typeId: p.id, name: petName.slice(0, 16), fedToday: true, healthy: true };
-            modifyStats({ money: -p.price, life: 10, econPoints: 20 });
+            modifyStats({ money: -p.price, life: 10, econPoints: 20, immediateSave: true });
             sfx.petSound();
             sendRoomChat(`adotou um pet chamado ${playerState.pet.name}! 🐾`, true);
             modal.classList.add("hidden");
@@ -2461,14 +2488,14 @@
         if (amt <= 0) return notify("⚠️ Sem saldo na carteira.");
         modifyStats({ money: -amt, econPoints: 8 });
         playerState.savings = Math.round((playerState.savings + amt) * 100) / 100;
-        sfx.coin(); updateHUD(); openInteractionModal(target);
+        sfx.coin(); updateHUD(true); openInteractionModal(target);
       });
       addActionBtn(body, "Sacar R$ 200 da Poupança", `Saldo Poupança: R$ ${playerState.savings.toFixed(2)}`, "Sacar R$ 200", () => {
         const amt = Math.min(200, playerState.savings);
         if (amt <= 0) return notify("⚠️ Poupança zerada.");
         playerState.savings = Math.round((playerState.savings - amt) * 100) / 100;
         modifyStats({ money: amt });
-        sfx.coin(); updateHUD(); openInteractionModal(target);
+        sfx.coin(); updateHUD(true); openInteractionModal(target);
       });
       renderStationWorkButtons(body, "banco_seguranca", "Segurança Patrimonial do Banco", [{ x: 31.5, z: 18.8 }, { x: 36.5, z: 18.8 }], 230, 36, 5, { animType: "security_guard", lifeCost: -9, faceAngle: Math.PI });
       renderStationWorkButtons(body, "banco_guiche", "Atendimento Bancário (Traje Formal)", [{ x: 33, z: 18.5 }, { x: 35, z: 18.5 }], 200, 30, 3, { formal: true, lifeCost: -8 });
@@ -2513,7 +2540,7 @@
         () => {
           if (playerState.isBuilder) return notify("👷 Você já possui registro de Construtor(a)!");
           playerState.isBuilder = true;
-          updateHUD();
+          updateHUD(true);
           sfx.success();
           sendRoomChat("registrou-se como Construtor(a) Civil e está aceitando obras! 👷", true);
           openInteractionModal(target);
@@ -2535,7 +2562,7 @@
           if (playerState.ownedLotId) return notify("⚠️ Você já possui um terreno!");
           if (playerState.money < 950) { sfx.alert(); return notify("⚠️ Saldo insuficiente (R$ 950,00)."); }
           playerState.ownedLotId = target.id;
-          modifyStats({ money: -950, econPoints: 50, life: 5 });
+          modifyStats({ money: -950, econPoints: 50, life: 5, immediateSave: true });
           await saveLotToRoom(target.id, {
             ownerUid: playerState.uid,
             ownerName: playerState.name,
@@ -2580,7 +2607,7 @@
             const pay = Number(box.querySelector("#inp-build-pay").value) || 0;
             const bObj = builders.find((b) => b.uid === bUid);
             if (!bObj || pay <= 0 || playerState.money < pay) { sfx.alert(); return notify("⚠️ Saldo insuficiente ou valor inválido."); }
-            modifyStats({ money: -pay, econPoints: 20 });
+            modifyStats({ money: -pay, econPoints: 20, immediateSave: true });
             await saveLotToRoom(target.id, { ...lData, contractorUid: bObj.uid, contractorName: bObj.name });
             if (firebaseReady && db && currentRoomId) {
               await db.collection("vida_na_terra_salas").doc(currentRoomId).collection("ofertas").add({
@@ -2620,7 +2647,7 @@
             if (playerState.ownedLotId) return notify("⚠️ Você já possui um terreno!");
             if (playerState.money < lData.forSalePrice) { sfx.alert(); return notify("⚠️ Saldo insuficiente."); }
             const price = lData.forSalePrice;
-            modifyStats({ money: -price, econPoints: 45 });
+            modifyStats({ money: -price, econPoints: 45, immediateSave: true });
             playerState.ownedLotId = target.id;
             await saveLotToRoom(target.id, {
               ...lData, ownerUid: playerState.uid, ownerName: playerState.name, forSalePrice: 0, contractorUid: "", contractorName: ""
@@ -2709,7 +2736,7 @@
         addActionBtn(body, "Comprar Carro Próprio (Modelo Esportivo Vermelho)", "Estaciona na frente do seu terreno", "-R$ 3.500 | +120 pts", () => {
           if (!playerState.ownedLotId) return notify("⚠️ Compre um terreno primeiro!");
           if (playerState.money < 3500) { sfx.alert(); return notify("⚠️ Saldo insuficiente."); }
-          playerState.hasCar = true; modifyStats({ money: -3500, econPoints: 120, life: 10 });
+          playerState.hasCar = true; modifyStats({ money: -3500, econPoints: 120, life: 10, immediateSave: true });
           syncWorldVisualsFromRoom(); sfx.success(); modal.classList.add("hidden");
         });
       }
@@ -2796,12 +2823,12 @@
     }
 
     if (offer.type === "pix") {
-      modifyStats({ money: offer.amount });
+      modifyStats({ money: offer.amount, immediateSave: true });
       sfx.coin();
       notify(`💸 Você recebeu um PIX de R$ ${offer.amount.toFixed(2)} de ${offer.fromName} (${offer.reason || "Transferência"})!`);
     } else if (offer.type === "lot_sold") {
       playerState.ownedLotId = null;
-      modifyStats({ money: offer.amount, econPoints: 30 });
+      modifyStats({ money: offer.amount, econPoints: 30, immediateSave: true });
       sfx.coin();
       notify(`🏡 ${offer.fromName} comprou seu imóvel (${offer.lotName}) por R$ ${offer.amount.toFixed(2)}!`);
     } else if (offer.type === "loan_offer") {
@@ -2810,7 +2837,7 @@
         playerState.peerDebt += offer.totalToRepay;
         playerState.peerCreditorUid = offer.fromUid;
         playerState.peerCreditorName = offer.fromName;
-        modifyStats({ money: offer.amount });
+        modifyStats({ money: offer.amount, immediateSave: true });
         sfx.coin();
         sendRoomChat(`aceitou empréstimo de R$ ${offer.amount.toFixed(2)} de ${offer.fromName}. 🤝`, true);
       } else if (firebaseReady && db && currentRoomId) {
@@ -2838,7 +2865,7 @@
         playerState.peerDebt = 0;
         playerState.peerCreditorUid = "";
         playerState.peerCreditorName = "";
-        modifyStats({ money: -val, econPoints: 25 });
+        modifyStats({ money: -val, econPoints: 25, immediateSave: true });
         if (firebaseReady && db && currentRoomId) {
           await db.collection("vida_na_terra_salas").doc(currentRoomId).collection("ofertas").add({
             type: "pix", fromUid: playerState.uid, fromName: playerState.name, toUid, amount: val, reason: "Pagamento de empréstimo"
@@ -2871,7 +2898,7 @@
         const toUid = box.querySelector("#peer-select").value;
         const amt = Number(box.querySelector("#peer-amount").value) || 0;
         if (amt <= 0 || playerState.money < amt) { sfx.alert(); return notify("⚠️ Saldo insuficiente."); }
-        modifyStats({ money: -amt });
+        modifyStats({ money: -amt, immediateSave: true });
         if (firebaseReady && db && currentRoomId) {
           await db.collection("vida_na_terra_salas").doc(currentRoomId).collection("ofertas").add({
             type: "pix", fromUid: playerState.uid, fromName: playerState.name, toUid, amount: amt, reason: "PIX entre colegas"
@@ -2886,7 +2913,7 @@
         const toUid = box.querySelector("#peer-select").value;
         const amt = Number(box.querySelector("#peer-amount").value) || 0;
         if (amt <= 0 || playerState.money < amt) { sfx.alert(); return notify("⚠️ Saldo insuficiente."); }
-        modifyStats({ money: -amt });
+        modifyStats({ money: -amt, immediateSave: true });
         if (firebaseReady && db && currentRoomId) {
           await db.collection("vida_na_terra_salas").doc(currentRoomId).collection("ofertas").add({
             type: "loan_offer", fromUid: playerState.uid, fromName: playerState.name, toUid,
@@ -3008,7 +3035,7 @@
     started = true;
     if (welcomeScreen) welcomeScreen.classList.add("hidden");
     attachMultiplayerListeners(roomId);
-    updateHUD();
+    updateHUD(true);
     sendRoomChat("entrou na cidade! 👋", true);
     canvas.focus();
     notify(`🏙️ Bem-vindo(a) à sala "${roomName}", ${playerState.name}!`);
@@ -3055,7 +3082,10 @@
 
   document.getElementById("logout-btn").onclick = () => auth && auth.signOut();
   document.getElementById("refresh-rooms-btn").onclick = loadRoomsList;
-  document.getElementById("btn-sair-sala").onclick = () => location.reload();
+  document.getElementById("btn-sair-sala").onclick = () => {
+    flushSaveProgressNow();
+    location.reload();
+  };
 
   document.getElementById("create-room-btn").onclick = async () => {
     const rName = document.getElementById("new-room-name").value.trim() || `Sala de ${playerState.name.split(" ")[0]}`;
@@ -3215,8 +3245,11 @@
         const fin = activeJob;
         activeJob = null;
         resetAvatarPose();
-        releaseCurrentStation();
-        fin.onComplete();
+        try {
+          fin.onComplete();
+        } finally {
+          releaseCurrentStation();
+        }
       }
     } else if (started && !isModalOpen) {
       const forward = camera.getForwardRay().direction;
