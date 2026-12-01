@@ -15,7 +15,9 @@
     select, button { padding: 10px 14px; border-radius: 10px; border: 1px solid rgba(255,255,255,0.2); font-size: 14px; font-weight: 600; cursor: pointer; }
     select { background: #0f172a; color: #f8fafc; min-width: 240px; }
     .btn-primary { background: #0284c7; color: #fff; border: none; }
+    .btn-google { background: #f8fafc; color: #0f172a; border: none; font-weight: 700; }
     .btn-export { background: #10b981; color: #052e16; border: none; }
+    .btn-danger { background: #dc2626; color: #fff; border: none; }
     .btn-back { background: #334155; color: #f8fafc; text-decoration: none; padding: 10px 14px; border-radius: 10px; font-size: 14px; font-weight: 600; }
     .card { background: #1e293b; border-radius: 16px; padding: 20px; border: 1px solid rgba(255,255,255,0.1); overflow-x: auto; }
     table { width: 100%; border-collapse: collapse; font-size: 14px; }
@@ -26,6 +28,9 @@
     .badge-grade.high { background: #16a34a; }
     .badge-grade.low { background: #dc2626; }
     .empty { text-align: center; padding: 36px; color: #94a3b8; }
+    .auth-banner { background: rgba(2, 132, 199, 0.15); border: 1px solid #0284c7; padding: 14px 18px; border-radius: 12px; margin-bottom: 20px; display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; }
+    .auth-banner.denied { background: rgba(220, 38, 38, 0.2); border-color: #ef4444; color: #fecaca; }
+    .hidden { display: none !important; }
   </style>
   <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
   <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
@@ -36,17 +41,23 @@
     <header>
       <div>
         <h1>🎓 Painel Avaliativo do Professor (Nota 0–100)</h1>
-        <p class="sub">Acompanhamento em tempo real • Educação (20), Vivência (20), Saúde/Pet (15), Finanças (25) e Moradia (20)</p>
+        <p class="sub">Acesso restrito • Educação (20), Vivência (20), Saúde/Pet (15), Finanças (25) e Moradia (20)</p>
       </div>
       <div class="controls">
         <a href="./index.html" class="btn-back">← Voltar ao Jogo</a>
-        <select id="room-select"><option value="">Carregando salas...</option></select>
-        <button id="btn-refresh" class="btn-primary">Atualizar</button>
-        <button id="btn-csv" class="btn-export">Exportar CSV</button>
+        <select id="room-select" class="hidden"><option value="">Selecione a sala...</option></select>
+        <button id="btn-refresh" class="btn-primary hidden">Atualizar</button>
+        <button id="btn-csv" class="btn-export hidden">Exportar CSV</button>
+        <button id="btn-del-room" class="btn-danger hidden">Excluir Sala</button>
       </div>
     </header>
 
-    <div class="card">
+    <div id="auth-banner" class="auth-banner">
+      <span id="auth-status-text">🔒 Área restrita. Entre com a conta institucional autorizada do Professor.</span>
+      <button id="btn-login-prof" class="btn-google">Entrar com Google</button>
+    </div>
+
+    <div id="panel-card" class="card hidden">
       <table>
         <thead>
           <tr>
@@ -61,13 +72,15 @@
           </tr>
         </thead>
         <tbody id="students-tbody">
-          <tr><td colspan="8" class="empty">Selecione uma sala acima para visualizar as notas.</td></tr>
+          <tr><td colspan="8" class="empty">Carregando...</td></tr>
         </tbody>
       </table>
     </div>
   </div>
 
   <script>
+    const PROFESSOR_EMAIL = "eder.horst.silva@escola.pr.gov.br";
+
     const FIREBASE_CONFIG = {
       apiKey: "AIzaSyCS2fCO5E-CEM0RTGuykwGPQc5Pe3eP-O0",
       authDomain: "vida-na-terra-babylon3d.firebaseapp.com",
@@ -79,24 +92,84 @@
     };
 
     firebase.initializeApp(FIREBASE_CONFIG);
+    const auth = firebase.auth();
     const db = firebase.firestore();
     let currentList = [];
 
-    async function loadRooms() {
-      const sel = document.getElementById("room-select");
-      const snap = await db.collection("vida_na_terra_salas").orderBy("createdAt", "desc").limit(30).get();
-      if (snap.empty) {
-        sel.innerHTML = `<option value="">Nenhuma sala encontrada</option>`;
+    document.getElementById("btn-login-prof").onclick = async () => {
+      try {
+        const provider = new firebase.auth.GoogleAuthProvider();
+        provider.setCustomParameters({ prompt: "select_account" });
+        await auth.signInWithPopup(provider);
+      } catch (err) {
+        alert("Erro ao fazer login: " + err.message);
+      }
+    };
+
+    function setAuthorizedUI(authorized) {
+      document.getElementById("room-select").classList.toggle("hidden", !authorized);
+      document.getElementById("btn-refresh").classList.toggle("hidden", !authorized);
+      document.getElementById("btn-csv").classList.toggle("hidden", !authorized);
+      document.getElementById("btn-del-room").classList.toggle("hidden", !authorized);
+      document.getElementById("panel-card").classList.toggle("hidden", !authorized);
+    }
+
+    auth.onAuthStateChanged(async (user) => {
+      const banner = document.getElementById("auth-banner");
+      const bannerText = document.getElementById("auth-status-text");
+      const loginBtn = document.getElementById("btn-login-prof");
+
+      if (!user) {
+        setAuthorizedUI(false);
+        banner.classList.remove("denied");
+        bannerText.textContent = "🔒 Área restrita. Entre com a conta institucional autorizada do Professor.";
+        loginBtn.textContent = "Entrar com Google";
         return;
       }
-      sel.innerHTML = "";
-      snap.forEach((doc) => {
-        const opt = document.createElement("option");
-        opt.value = doc.id;
-        opt.textContent = doc.data().name || doc.id;
-        sel.appendChild(opt);
-      });
-      loadStudents(sel.value);
+
+      const emailLogged = (user.email || "").toLowerCase().trim();
+      if (emailLogged !== PROFESSOR_EMAIL) {
+        setAuthorizedUI(false);
+        banner.classList.add("denied");
+        bannerText.textContent = `⛔ Acesso negado para ${emailLogged}. Este painel é exclusivo do Prof. Eder.`;
+        loginBtn.textContent = "Entrar com outra conta";
+        await auth.signOut();
+        return;
+      }
+
+      banner.classList.remove("denied");
+      bannerText.textContent = `✅ Professor autenticado: ${user.displayName || emailLogged}`;
+      loginBtn.textContent = "Sair";
+      loginBtn.onclick = () => auth.signOut();
+      setAuthorizedUI(true);
+      loadRooms();
+    });
+
+    async function loadRooms() {
+      const sel = document.getElementById("room-select");
+      const tbody = document.getElementById("students-tbody");
+      try {
+        const snap = await db.collection("vida_na_terra_salas").limit(50).get();
+        if (snap.empty) {
+          sel.innerHTML = `<option value="">Nenhuma sala criada ainda</option>`;
+          tbody.innerHTML = `<tr><td colspan="8" class="empty">Nenhuma sala encontrada no banco de dados.</td></tr>`;
+          return;
+        }
+        const rooms = [];
+        snap.forEach((doc) => rooms.push({ id: doc.id, ...doc.data() }));
+        rooms.sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0));
+
+        sel.innerHTML = "";
+        rooms.forEach((r) => {
+          const opt = document.createElement("option");
+          opt.value = r.id;
+          opt.textContent = `${r.name || r.id} (${r.creatorName || "Turma"})`;
+          sel.appendChild(opt);
+        });
+        loadStudents(sel.value);
+      } catch (err) {
+        tbody.innerHTML = `<tr><td colspan="8" class="empty" style="color:#f87171;">⚠️ Erro ao carregar salas: ${err.message}</td></tr>`;
+      }
     }
 
     async function loadStudents(roomId) {
@@ -104,36 +177,50 @@
       if (!roomId) return;
       tbody.innerHTML = `<tr><td colspan="8" class="empty">Buscando dados dos alunos...</td></tr>`;
 
-      const snap = await db.collection("vida_na_terra_alunos").where("roomId", "==", roomId).get();
-      currentList = [];
-      snap.forEach((doc) => currentList.push(doc.data()));
-      currentList.sort((a, b) => (b.finalGrade || 0) - (a.finalGrade || 0));
+      try {
+        const snap = await db.collection("vida_na_terra_alunos").where("roomId", "==", roomId).get();
+        currentList = [];
+        snap.forEach((doc) => currentList.push(doc.data()));
+        currentList.sort((a, b) => (b.finalGrade || 0) - (a.finalGrade || 0));
 
-      if (currentList.length === 0) {
-        tbody.innerHTML = `<tr><td colspan="8" class="empty">Nenhum aluno registrado nesta sala ainda.</td></tr>`;
-        return;
+        if (currentList.length === 0) {
+          tbody.innerHTML = `<tr><td colspan="8" class="empty">Nenhum aluno registrado nesta sala ainda.</td></tr>`;
+          return;
+        }
+
+        tbody.innerHTML = currentList.map((s, i) => {
+          const g = s.finalGrade || 0;
+          const cls = g >= 70 ? "high" : (g < 40 ? "low" : "");
+          const b = s.gradeBreakdown || { edu: 0, vivencia: 0, saude: 0, financas: 0, moradia: 0 };
+          const totalCash = (s.money || 0) + (s.savings || 0);
+          return `<tr>
+            <td><strong>#${i + 1}</strong></td>
+            <td><strong>${s.name || "Aluno"}</strong> ${s.hasDiploma ? "🎓" : ""}<br><small style="color:#94a3b8">${s.email || ""}</small></td>
+            <td>${s.educationLevel || "Estudante"}<br><small style="color:#38bdf8">${s.schoolAttendance || 0}/25 aulas</small></td>
+            <td>Dia ${s.dayCount || 1}</td>
+            <td>${s.life ?? 0}/100</td>
+            <td>${totalCash.toLocaleString("pt-BR", { style: "currency", currency: "BRL" })}</td>
+            <td><small>${b.edu}/20 • ${b.vivencia}/20 • ${b.saude}/15 • ${b.financas}/25 • ${b.moradia}/20</small></td>
+            <td><span class="badge-grade ${cls}">${g} / 100</span></td>
+          </tr>`;
+        }).join("");
+      } catch (err) {
+        tbody.innerHTML = `<tr><td colspan="8" class="empty" style="color:#f87171;">⚠️ Erro ao carregar alunos: ${err.message}</td></tr>`;
       }
-
-      tbody.innerHTML = currentList.map((s, i) => {
-        const g = s.finalGrade || 0;
-        const cls = g >= 70 ? "high" : (g < 40 ? "low" : "");
-        const b = s.gradeBreakdown || { edu: 0, vivencia: 0, saude: 0, financas: 0, moradia: 0 };
-        const totalCash = (s.money || 0) + (s.savings || 0);
-        return `<tr>
-          <td><strong>#${i + 1}</strong></td>
-          <td><strong>${s.name || "Aluno"}</strong> ${s.hasDiploma ? "🎓" : ""}<br><small style="color:#94a3b8">${s.email || ""}</small></td>
-          <td>${s.educationLevel || "Estudante"}<br><small style="color:#38bdf8">${s.schoolAttendance || 0}/25 aulas</small></td>
-          <td>Dia ${s.dayCount || 1}</td>
-          <td>${s.life ?? 0}/100</td>
-          <td>${totalCash.toLocaleString("pt-BR", { style: "currency", currency: "BRL" })}</td>
-          <td><small>${b.edu}/20 • ${b.vivencia}/20 • ${b.saude}/15 • ${b.financas}/25 • ${b.moradia}/20</small></td>
-          <td><span class="badge-grade ${cls}">${g} / 100</span></td>
-        </tr>`;
-      }).join("");
     }
 
     document.getElementById("room-select").onchange = (e) => loadStudents(e.target.value);
-    document.getElementById("btn-refresh").onclick = () => loadStudents(document.getElementById("room-select").value);
+    document.getElementById("btn-refresh").onclick = () => loadRooms();
+
+    document.getElementById("btn-del-room").onclick = async () => {
+      const sel = document.getElementById("room-select");
+      const roomId = sel.value;
+      if (!roomId) return;
+      if (!confirm(`Tem certeza que deseja excluir a sala "${sel.options[sel.selectedIndex].text}"?`)) return;
+      await db.collection("vida_na_terra_salas").doc(roomId).delete();
+      loadRooms();
+    };
+
     document.getElementById("btn-csv").onclick = () => {
       if (!currentList.length) return alert("Sem alunos para exportar.");
       const rows = [["Posicao", "Nome", "Email", "Aulas", "Dias", "Vida", "SaldoTotal", "NotaFinal"]];
@@ -146,8 +233,6 @@
       a.download = "notas_vida_na_terra.csv";
       a.click();
     };
-
-    loadRooms();
   </script>
 </body>
 </html>
