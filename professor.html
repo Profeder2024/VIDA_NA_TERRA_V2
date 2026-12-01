@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Painel Avaliativo do Professor (0–100) • Vida na Terra 3D</title>
+  <style>
+    * { box-sizing: border-box; font-family: Inter, system-ui, -apple-system, sans-serif; }
+    body { margin: 0; background: #0f172a; color: #f8fafc; padding: 24px; }
+    .container { max-width: 1180px; margin: 0 auto; }
+    header { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 16px; margin-bottom: 24px; background: #1e293b; padding: 20px; border-radius: 16px; border: 1px solid rgba(255,255,255,0.1); }
+    h1 { margin: 0; font-size: 22px; color: #38bdf8; }
+    .sub { margin: 4px 0 0; font-size: 13px; color: #94a3b8; }
+    .controls { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; }
+    select, button { padding: 10px 14px; border-radius: 10px; border: 1px solid rgba(255,255,255,0.2); font-size: 14px; font-weight: 600; cursor: pointer; }
+    select { background: #0f172a; color: #f8fafc; min-width: 240px; }
+    .btn-primary { background: #0284c7; color: #fff; border: none; }
+    .btn-export { background: #10b981; color: #052e16; border: none; }
+    .btn-back { background: #334155; color: #f8fafc; text-decoration: none; padding: 10px 14px; border-radius: 10px; font-size: 14px; font-weight: 600; }
+    .card { background: #1e293b; border-radius: 16px; padding: 20px; border: 1px solid rgba(255,255,255,0.1); overflow-x: auto; }
+    table { width: 100%; border-collapse: collapse; font-size: 14px; }
+    th, td { padding: 12px 14px; text-align: left; border-bottom: 1px solid rgba(255,255,255,0.08); }
+    th { color: #94a3b8; font-size: 12px; text-transform: uppercase; letter-spacing: 0.04em; }
+    tr:hover { background: rgba(255,255,255,0.03); }
+    .badge-grade { background: #0284c7; color: #fff; padding: 4px 10px; border-radius: 999px; font-weight: 800; }
+    .badge-grade.high { background: #16a34a; }
+    .badge-grade.low { background: #dc2626; }
+    .empty { text-align: center; padding: 36px; color: #94a3b8; }
+  </style>
+  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div>
+        <h1>🎓 Painel Avaliativo do Professor (Nota 0–100)</h1>
+        <p class="sub">Acompanhamento em tempo real • Educação (20), Vivência (20), Saúde/Pet (15), Finanças (25) e Moradia (20)</p>
+      </div>
+      <div class="controls">
+        <a href="./index.html" class="btn-back">← Voltar ao Jogo</a>
+        <select id="room-select"><option value="">Carregando salas...</option></select>
+        <button id="btn-refresh" class="btn-primary">Atualizar</button>
+        <button id="btn-csv" class="btn-export">Exportar CSV</button>
+      </div>
+    </header>
+
+    <div class="card">
+      <table>
+        <thead>
+          <tr>
+            <th>#</th>
+            <th>Estudante</th>
+            <th>Formação / Aulas</th>
+            <th>Dias</th>
+            <th>Vida</th>
+            <th>Saldo + Poupança</th>
+            <th>Detalhamento (Edu/Viv/Sau/Fin/Mor)</th>
+            <th>Nota Final</th>
+          </tr>
+        </thead>
+        <tbody id="students-tbody">
+          <tr><td colspan="8" class="empty">Selecione uma sala acima para visualizar as notas.</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <script>
+    const FIREBASE_CONFIG = {
+      apiKey: "AIzaSyCS2fCO5E-CEM0RTGuykwGPQc5Pe3eP-O0",
+      authDomain: "vida-na-terra-babylon3d.firebaseapp.com",
+      databaseURL: "https://vida-na-terra-babylon3d-default-rtdb.firebaseio.com",
+      projectId: "vida-na-terra-babylon3d",
+      storageBucket: "vida-na-terra-babylon3d.firebasestorage.app",
+      messagingSenderId: "378879110267",
+      appId: "1:378879110267:web:708b417b89aaa686e306de"
+    };
+
+    firebase.initializeApp(FIREBASE_CONFIG);
+    const db = firebase.firestore();
+    let currentList = [];
+
+    async function loadRooms() {
+      const sel = document.getElementById("room-select");
+      const snap = await db.collection("vida_na_terra_salas").orderBy("createdAt", "desc").limit(30).get();
+      if (snap.empty) {
+        sel.innerHTML = `<option value="">Nenhuma sala encontrada</option>`;
+        return;
+      }
+      sel.innerHTML = "";
+      snap.forEach((doc) => {
+        const opt = document.createElement("option");
+        opt.value = doc.id;
+        opt.textContent = doc.data().name || doc.id;
+        sel.appendChild(opt);
+      });
+      loadStudents(sel.value);
+    }
+
+    async function loadStudents(roomId) {
+      const tbody = document.getElementById("students-tbody");
+      if (!roomId) return;
+      tbody.innerHTML = `<tr><td colspan="8" class="empty">Buscando dados dos alunos...</td></tr>`;
+
+      const snap = await db.collection("vida_na_terra_alunos").where("roomId", "==", roomId).get();
+      currentList = [];
+      snap.forEach((doc) => currentList.push(doc.data()));
+      currentList.sort((a, b) => (b.finalGrade || 0) - (a.finalGrade || 0));
+
+      if (currentList.length === 0) {
+        tbody.innerHTML = `<tr><td colspan="8" class="empty">Nenhum aluno registrado nesta sala ainda.</td></tr>`;
+        return;
+      }
+
+      tbody.innerHTML = currentList.map((s, i) => {
+        const g = s.finalGrade || 0;
+        const cls = g >= 70 ? "high" : (g < 40 ? "low" : "");
+        const b = s.gradeBreakdown || { edu: 0, vivencia: 0, saude: 0, financas: 0, moradia: 0 };
+        const totalCash = (s.money || 0) + (s.savings || 0);
+        return `<tr>
+          <td><strong>#${i + 1}</strong></td>
+          <td><strong>${s.name || "Aluno"}</strong> ${s.hasDiploma ? "🎓" : ""}<br><small style="color:#94a3b8">${s.email || ""}</small></td>
+          <td>${s.educationLevel || "Estudante"}<br><small style="color:#38bdf8">${s.schoolAttendance || 0}/25 aulas</small></td>
+          <td>Dia ${s.dayCount || 1}</td>
+          <td>${s.life ?? 0}/100</td>
+          <td>${totalCash.toLocaleString("pt-BR", { style: "currency", currency: "BRL" })}</td>
+          <td><small>${b.edu}/20 • ${b.vivencia}/20 • ${b.saude}/15 • ${b.financas}/25 • ${b.moradia}/20</small></td>
+          <td><span class="badge-grade ${cls}">${g} / 100</span></td>
+        </tr>`;
+      }).join("");
+    }
+
+    document.getElementById("room-select").onchange = (e) => loadStudents(e.target.value);
+    document.getElementById("btn-refresh").onclick = () => loadStudents(document.getElementById("room-select").value);
+    document.getElementById("btn-csv").onclick = () => {
+      if (!currentList.length) return alert("Sem alunos para exportar.");
+      const rows = [["Posicao", "Nome", "Email", "Aulas", "Dias", "Vida", "SaldoTotal", "NotaFinal"]];
+      currentList.forEach((s, i) => {
+        rows.push([i + 1, `"${s.name || ""}"`, s.email || "", s.schoolAttendance || 0, s.dayCount || 1, s.life || 0, ((s.money || 0) + (s.savings || 0)).toFixed(2), s.finalGrade || 0]);
+      });
+      const blob = new Blob([rows.map((r) => r.join(";")).join("\n")], { type: "text/csv;charset=utf-8;" });
+      const a = document.createElement("a");
+      a.href = URL.createObjectURL(blob);
+      a.download = "notas_vida_na_terra.csv";
+      a.click();
+    };
+
+    loadRooms();
+  </script>
+</body>
+</html>
